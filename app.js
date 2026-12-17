@@ -116,6 +116,35 @@ mainNav.querySelectorAll("a").forEach(link => {
   });
 });
 
+// Native Fullscreen Image Viewer
+const viewer = document.getElementById("img-viewer");
+const openViewerBtn = document.getElementById("open-viewer");
+const closeViewerBtn = document.getElementById("close-viewer");
+const toggleZoomBtn = document.getElementById("toggle-zoom");
+const viewerStage = document.getElementById("viewer-stage");
+
+if (viewer && openViewerBtn) {
+  openViewerBtn.addEventListener("click", () => {
+    viewerStage.classList.remove("zoomed");
+    toggleZoomBtn.classList.remove("active");
+    viewer.showModal();
+  });
+
+  closeViewerBtn.addEventListener("click", () => viewer.close());
+
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+
+  function toggleScale() {
+    const isZoomed = viewerStage.classList.toggle("zoomed");
+    toggleZoomBtn.classList.toggle("active", isZoomed);
+  }
+
+  toggleZoomBtn.addEventListener("click", toggleScale);
+  viewerStage.addEventListener("click", toggleScale);
+}
+
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -165,6 +194,7 @@ const dict = {
     p3_p: "Сервісні акаунти чи автономні агенти виконують масові зміни або обходять етап погодження без спрацювання класичного моніторингу.",
     prev_eye: "ПУЛЬТ ОПЕРАТОРА",
     prev_title: "Причинний ланцюжок, черга перевірок та жива телеметрія на одному екрані",
+    zoom_hint: "Натисніть, щоб відкрити на весь екран ↗",
     bench_eye: "ПЕРЕВІРЕНА АРХІТЕКТУРА",
     bench_title: "Створено для доказової точності та мінімального навантаження",
     b1: "Бізнес-контролів CCM для цін, активів, погоджень та повернень",
@@ -212,38 +242,3 @@ document.getElementById("lang-btn").addEventListener("click", () => {
     el.textContent = lang === "uk" ? dict.uk[el.dataset.i18n] : orig[el.dataset.i18n];
   });
 });
-
-// Fullscreen Lightbox for Console Screenshot
-const lightbox = document.getElementById("lightbox");
-const openLightboxBtn = document.getElementById("open-lightbox");
-const closeLightboxBtn = document.getElementById("lightbox-close");
-
-function openLightbox() {
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-if (openLightboxBtn && lightbox) {
-  openLightboxBtn.addEventListener("click", openLightbox);
-  openLightboxBtn.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      openLightbox();
-    }
-  });
-  closeLightboxBtn.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
-  });
-}
-Используйте код с осторожностью.
