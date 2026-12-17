@@ -124,9 +124,14 @@ const toggleZoomBtn = document.getElementById("toggle-zoom");
 const viewerStage = document.getElementById("viewer-stage");
 
 if (viewer && openViewerBtn) {
-  openViewerBtn.addEventListener("click", () => {
+  function resetZoom() {
     viewerStage.classList.remove("zoomed");
     toggleZoomBtn.classList.remove("active");
+    toggleZoomBtn.textContent = "100% Scale";
+  }
+
+  openViewerBtn.addEventListener("click", () => {
+    resetZoom();
     viewer.showModal();
   });
 
@@ -139,6 +144,7 @@ if (viewer && openViewerBtn) {
   function toggleScale() {
     const isZoomed = viewerStage.classList.toggle("zoomed");
     toggleZoomBtn.classList.toggle("active", isZoomed);
+    toggleZoomBtn.textContent = isZoomed ? "Fit Screen" : "100% Scale";
   }
 
   toggleZoomBtn.addEventListener("click", toggleScale);
