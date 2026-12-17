@@ -1,4 +1,4 @@
-// Add images to the screenshots/ folder. No HTML changes or build required.
+// Add images to the screenshots/ folder. Run node render.mjs after editing this file.
 // Copy the example inside the brackets and remove the leading //.
 // Use only public, redacted screenshots. Use a new filename for each revision.
 const productScreenshots = [

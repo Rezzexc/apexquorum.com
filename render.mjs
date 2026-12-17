@@ -1,12 +1,18 @@
 // Run node render.mjs after editing copy. The host serves plain HTML.
 import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+// Invalidate cached assets independently on each static build.
+function asset(name) {
+  const bytes = readFileSync(name);
+  return name + '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0,12);
+}
 const t=(en,uk)=>`<span lang="en">${en}</span><span lang="uk">${uk}</span>`;
 const link=(href,en,uk,cls='')=>`<a class="${cls}" href="${href}">${t(en,uk)}</a>`;
 const nav=[
  ['cases','Blind Spots','Ризики'],['console','Console','Консоль'],['benchmarks','Benchmarks','Виміри'],
  ['editions','Editions','Редакції'],['faq','FAQ','Запитання']
 ];
-const logo=readFileSync('apexquorum.svg','utf8').replace('<svg ','<svg aria-hidden="true" ');
+const logo=readFileSync('apexquorum.svg','utf8').replace('width="240" height="240"','width="44" height="44"').replace('<svg ','<svg aria-hidden="true" ');
 const brand=`<a class="brand" href="index.html" aria-label="ApexQuorum">${logo}<span>PEXQUORUM</span></a>`;
 const pilot=link('index.html#pilot','Request a pilot','Замовити пілот','primary');
 const head=(label,en,uk,lead,leadUk)=>`<div class="intro"><small>${label}</small><h1>${t(en,uk)}</h1><p>${t(lead,leadUk)}</p></div>`;
@@ -99,7 +105,7 @@ for(const [key,body] of Object.entries(pages)){
  writeFileSync(key+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} | ApexQuorum</title>
-<link rel="icon" href="apexquorum.svg"><link rel="stylesheet" href="style.css">${body.includes("data-view")?'<script defer src="screenshots.js"></script>':''}<script defer src="app.js"></script></head>
+<link rel="icon" href="apexquorum.svg"><link rel="stylesheet" href="${asset('style.css')}">${body.includes("data-view")?'<script defer src="'+asset('screenshots.js')+'"></script>':''}<script defer src="${asset('app.js')}"></script></head>
 <body><header><div class="wrap top">${brand}
 <nav id="nav">${links}${pilot}</nav>
 <button id="lang" aria-label="English / Українська">UA</button><button id="menu" aria-label="Menu / Меню" aria-controls="nav" aria-expanded="false">☰</button></div></header>
