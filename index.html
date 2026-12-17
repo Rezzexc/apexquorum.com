@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ApexQuorum — Cross-System Business Controls &amp; Anomaly Detection</title>
-  <meta name="description" content="Self-hosted cross-system audit, Continuous Controls Monitoring (CCM) and behavioral anomaly detection for enterprise workflows." />
+  <meta name="description" content="Self-hosted cross-system audit, Continuous Controls Monitoring (CCM) and behavioral anomaly detection for ERP, Helpdesk, and Web APIs." />
   <link rel="icon" type="image/png" href="ApexQuorum-preview.png" />
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
@@ -18,21 +18,29 @@
         <img src="ApexQuorum-preview.png" alt="ApexQuorum Logo" class="brand-logo" />
         <span class="brand-word">pexQuorum</span>
       </a>
-      <nav class="nav">
+
+      <nav class="nav" id="main-nav">
         <a href="#problem" data-i18n="nav_problem">Blind Spots</a>
-        <a href="#preview" data-i18n="nav_preview">Live Console</a>
+        <a href="#preview" data-i18n="nav_preview">Console</a>
+        <a href="#benchmarks" data-i18n="nav_bench">Benchmarks</a>
         <a href="#editions" data-i18n="nav_editions">Editions</a>
-        <a href="#security" data-i18n="nav_security">Security</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <a href="#pilot" class="nav-cta" data-i18n="nav_pilot">Request Pilot</a>
-        <button id="lang-btn" class="btn-lang" type="button">UK</button>
       </nav>
+
+      <div class="header-controls">
+        <button id="lang-btn" class="btn-lang" type="button" aria-label="Switch language">UK</button>
+        <button id="menu-btn" class="btn-menu" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
+      <div class="container">
+        <div class="hero-center reveal">
           <div class="badge" data-i18n="hero_badge">ON-PREMISES · DOCKER COMPOSE · DETERMINISTIC CCM + ML</div>
           <h1 data-i18n="hero_title">Catch hidden margin leaks &amp; cross-system workflow breaks.</h1>
           <p class="lead" data-i18n="hero_lead">
@@ -42,19 +50,14 @@
             <a href="#pilot" class="btn btn-primary" data-i18n="cta_pilot">Request 14-Day Pilot</a>
             <a href="#editions" class="btn btn-secondary" data-i18n="cta_editions">View Editions</a>
           </div>
-          <div class="metrics">
-            <div><strong class="counter" data-target="8">8</strong><span data-i18n="m_controls">Deterministic CCM Controls</span></div>
-            <div><strong>&lt; 100 MB</strong><span data-i18n="m_ram">Analytics Worker Footprint</span></div>
-            <div><strong>Zero PII</strong><span data-i18n="m_pii">Customer Data Stripped</span></div>
-          </div>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="terminal-wrap reveal">
           <div class="terminal-window">
             <div class="terminal-bar">
               <div class="dots">
                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="live-indicator">LIVE TRACE</span>
+                <span class="live-indicator">DIVERGENCE FIELD · LIVE TRACE</span>
               </div>
               <div class="scenario-tabs" role="tablist">
                 <button class="tab-btn active" data-scene="asset" type="button">Asset Swap</button>
@@ -67,20 +70,20 @@
               <div class="scanline"></div>
               <div class="lane">
                 <span class="lane-name" id="lane1-name">Helpdesk / Zammad</span>
-                <div class="lane-track"><button id="node1" class="node ok" style="left: 14%;" type="button" aria-label="Step 1"></button></div>
+                <div class="lane-track"><button id="node1" class="node ok" style="left: 16%;" type="button" aria-label="Step 1"></button></div>
               </div>
               <div class="lane">
                 <span class="lane-name" id="lane2-name">Approval Gate</span>
-                <div class="lane-track"><button id="node2" class="node ok" style="left: 48%;" type="button" aria-label="Step 2"></button></div>
+                <div class="lane-track"><button id="node2" class="node ok" style="left: 50%;" type="button" aria-label="Step 2"></button></div>
               </div>
               <div class="lane">
                 <span class="lane-name" id="lane3-name">Inventory / ERP</span>
                 <div class="lane-track"><button id="node3" class="node warn active-node" style="left: 84%;" type="button" aria-label="Step 3"></button></div>
               </div>
-              <svg class="trace-lines" viewBox="0 0 400 132" preserveAspectRatio="none" aria-hidden="true">
-                <line id="line1" class="trace-dash" x1="56" y1="22" x2="192" y2="66" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4" />
-                <line id="line2" class="trace-dash" x1="192" y1="66" x2="336" y2="110" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" />
-                <circle id="pulse-dot" cx="56" cy="22" r="3.5" fill="#ffffff" />
+              <svg class="trace-lines" viewBox="0 0 400 138" preserveAspectRatio="none" aria-hidden="true">
+                <line id="line1" class="trace-dash" x1="64" y1="23" x2="200" y2="69" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4" />
+                <line id="line2" class="trace-dash" x1="200" y1="69" x2="336" y2="115" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" />
+                <circle id="pulse-dot" cx="64" cy="23" r="4" fill="#ffffff" />
               </svg>
             </div>
 
@@ -127,12 +130,39 @@
           <h2 data-i18n="prev_title">Full causal chain, queue, and live telemetry on a single screen</h2>
         </div>
         <div class="screenshot-frame reveal">
-          <img src="Overview.png" alt="ApexQuorum Divergence Field Dashboard" class="dashboard-img" />
+          <img src="Overview.jpg" alt="ApexQuorum Divergence Field Dashboard" class="dashboard-img" />
         </div>
       </div>
     </section>
 
-    <section id="editions" class="section">
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-i18n="bench_eye">VERIFIED ARCHITECTURE</div>
+          <h2 data-i18n="bench_title">Engineered for deterministic accuracy &amp; minimal footprint</h2>
+        </div>
+        <div class="grid-4">
+          <div class="stat-card reveal">
+            <strong>8 Rules</strong>
+            <span data-i18n="b1">Continuous Controls Monitoring (CCM) covering prices, assets, approvals &amp; refunds</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>473 Tests</strong>
+            <span data-i18n="b2">Unit, integration, Python analytics &amp; browser end-to-end checks passing in CI</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>97.5 MB</strong>
+            <span data-i18n="b3">Peak analytics worker RAM footprint tested at sustained 50 events/sec throughput</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>Zero PII</strong>
+            <span data-i18n="b4">Customer personal fields stripped on ingestion; PostgreSQL RLS &amp; AES-256-GCM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="editions" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow" data-i18n="ed_eye">LICENSING &amp; EDITIONS</div>
@@ -170,40 +200,40 @@
               <li data-i18n="ed3_l2">Custom thresholds &amp; onboarding support</li>
               <li data-i18n="ed3_l3">One-time historical audit option available</li>
             </ul>
-            <div class="price">Custom / Add-on</div>
+            <div class="price">Custom <span>/ Add-on</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="security" class="section section-alt">
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="sec_eye">TRUST &amp; GOVERNANCE</div>
-          <h2 data-i18n="sec_title">Security and privacy built into the architecture</h2>
+          <div class="eyebrow" data-i18n="faq_eye">QUESTIONS &amp; GUARANTEES</div>
+          <h2 data-i18n="faq_title">Frequently asked questions</h2>
         </div>
-        <div class="grid-2">
-          <div class="sec-item reveal">
-            <h4 data-i18n="s1_h">100% On-Premises Deployment</h4>
-            <p data-i18n="s1_p">Runs entirely inside your own Docker infrastructure. Your operational logs never leave your network perimeter.</p>
-          </div>
-          <div class="sec-item reveal">
-            <h4 data-i18n="s2_h">Customer PII Stripped at Ingestion</h4>
-            <p data-i18n="s2_p">End-customer names, emails, phone numbers, and card details are stripped before storage while preserving internal operator accountability.</p>
-          </div>
-          <div class="sec-item reveal">
-            <h4 data-i18n="s3_h">PostgreSQL RLS &amp; Encrypted Secrets</h4>
-            <p data-i18n="s3_p">Strict organization isolation via Row-Level Security, AES-256-GCM encrypted notification tokens, and immutable configuration audit trails.</p>
-          </div>
-          <div class="sec-item reveal">
-            <h4 data-i18n="s4_h">Human-in-the-Loop Governance</h4>
-            <p data-i18n="s4_p">ApexQuorum never blocks live transactions automatically—every finding links directly to source records for verified human review.</p>
-          </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary data-i18n="q1">Will ApexQuorum slow down or block our live ERP / store transactions?</summary>
+            <p data-i18n="a1">No. Events are ingested asynchronously via signed webhooks or adapters. ApexQuorum operates in strict human-in-the-loop audit mode—it never blocks customer orders or internal operations automatically.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q2">Do our logs or customer personal data leave our server?</summary>
+            <p data-i18n="a2">Never. ApexQuorum runs 100% on-premises inside your own Docker Compose environment. End-customer PII (names, phones, emails, payment details) is stripped at ingestion while preserving internal employee accountability.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q3">How do we connect systems that are not in the built-in presets?</summary>
+            <p data-i18n="a3">Alongside ready templates for 1C / BAS, Jira, Odoo ERP, Shopify / WooCommerce, and Keycloak, any service can send JSON events to our universal HMAC-signed HTTP Collector with built-in payload validation.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q4">Can we test ApexQuorum without installing anything on production?</summary>
+            <p data-i18n="a4">Yes. During the 14-day pilot, you can run a one-time historical audit on an anonymized 7–14 day export inside an isolated container without touching your production infrastructure.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="pilot" class="section">
+    <section id="pilot" class="section section-alt">
       <div class="container pilot-box reveal">
         <div>
           <div class="eyebrow" data-i18n="p_eye">GET STARTED</div>
