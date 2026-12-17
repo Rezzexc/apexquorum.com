@@ -1,12 +1,12 @@
 const scenes = {
   asset: {
     lanes: ["Helpdesk / Zammad", "Approval Gate", "Inventory / ERP"],
-    pos: [14, 48, 84],
+    pos: [16, 50, 84],
     tag: "CCM-A01 · DIVERGENCE",
     notes: [
       "14:02:10 · Ticket #4012 opened by user_19 for Laptop NB-007",
       "14:08:44 · Supervisor approved Asset #7 in Approval API",
-      "14:15:03 · Divergence: Operator issued Asset #8 instead of #7"
+      "14:15:03 · Divergence: Operator issued Asset #8 instead of approved Asset #7"
     ]
   },
   price: {
@@ -21,7 +21,7 @@ const scenes = {
   },
   agent: {
     lanes: ["AI Agent Bot", "Policy Gate", "ERP Write API"],
-    pos: [15, 45, 86],
+    pos: [15, 48, 85],
     tag: "CCM-P03 · AGENT BURST",
     notes: [
       "03:14:01 · Service account agent-bot-01 initiated batch session",
@@ -62,13 +62,13 @@ function loadScene(key) {
   selectNode(2);
 }
 
-// Animate glowing packet moving along the trace lines
+// Animate glowing packet moving along trace lines
 let progress = 0;
 function animatePacket() {
   const s = scenes[currentScene];
-  const x1 = s.pos[0] * 4, y1 = 22;
-  const x2 = s.pos[1] * 4, y2 = 66;
-  const x3 = s.pos[2] * 4, y3 = 110;
+  const x1 = s.pos[0] * 4, y1 = 23;
+  const x2 = s.pos[1] * 4, y2 = 69;
+  const x3 = s.pos[2] * 4, y3 = 115;
 
   progress += 0.008;
   if (progress > 1) progress = 0;
@@ -102,7 +102,21 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 
 [n1, n2, n3].forEach((node, idx) => node.addEventListener("click", () => selectNode(idx)));
 
-// Smooth scroll reveal
+// Mobile menu toggle
+const menuBtn = document.getElementById("menu-btn");
+const mainNav = document.getElementById("main-nav");
+menuBtn.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -110,7 +124,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
@@ -130,18 +144,16 @@ document.getElementById("pilot-form").addEventListener("submit", (e) => {
 const dict = {
   uk: {
     nav_problem: "Проблема",
-    nav_preview: "Інтерфейс",
+    nav_preview: "Консоль",
+    nav_bench: "Показники",
     nav_editions: "Редакції",
-    nav_security: "Безпека",
+    nav_faq: "Питання",
     nav_pilot: "Запит на пілот",
     hero_badge: "ON-PREMISES · DOCKER COMPOSE · DETERMINISTIC CCM + ML",
     hero_title: "Виявляйте приховані втрати маржі та міжсистемні збої процесів.",
     hero_lead: "Звичайні API-логи показують HTTP 200, поки ціни падають перед оформленням, активи видають без погодження, а боти перевищують ліміти. ApexQuorum склеює події з ERP, Helpdesk та Web API у доказові ланцюжки.",
     cta_pilot: "Замовити пілот на 14 днів",
     cta_editions: "Обрати редакцію",
-    m_controls: "Бізнес-контролів CCM",
-    m_ram: "Пам'яті Worker аналітики",
-    m_pii: "Без ПДн покупців у БД",
     sim_hint: "Інтерактивний прев'ю-стенд: перемикайте сценарії вище або клікайте по точках на доріжках.",
     prob_eye: "СЛІПА ЗОНА",
     prob_title: "Кожен сервіс пише свій лог. Ніхто не контролює стики між ними.",
@@ -153,6 +165,12 @@ const dict = {
     p3_p: "Сервісні акаунти чи автономні агенти виконують масові зміни або обходять етап погодження без спрацювання класичного моніторингу.",
     prev_eye: "ПУЛЬТ ОПЕРАТОРА",
     prev_title: "Причинний ланцюжок, черга перевірок та жива телеметрія на одному екрані",
+    bench_eye: "ПЕРЕВІРЕНА АРХІТЕКТУРА",
+    bench_title: "Створено для доказової точності та мінімального навантаження",
+    b1: "Бізнес-контролів CCM для цін, активів, погоджень та повернень",
+    b2: "Модульних, інтеграційних, Python та браузерних тестів пройдено",
+    b3: "Пікове споживання RAM аналітичного Worker при 50 подіях/с",
+    b4: "ПДн покупців відсікаються на вході; ізоляція PostgreSQL RLS",
     ed_eye: "ЛІЦЕНЗУВАННЯ ТА РЕДАКЦІЇ",
     ed_title: "Автономні пакети на базі єдиного ядра",
     ed1_p: "Для невеликих команд: до 2 підключених АІС, базові контролі цін і активів, Divergence Field, простір SIGNAL та зберігання до 30 днів.",
@@ -167,16 +185,16 @@ const dict = {
     ed3_l1: "Готові профілі 1C/BAS, Shopify та AI Agent",
     ed3_l2: "Адаптація порогів та супровід впровадження",
     ed3_l3: "Доступний формат разового ретроспективного аудиту",
-    sec_eye: "ДОВІРА ТА КОНТРОЛЬ",
-    sec_title: "Безпека та приватність закладені в архітектуру",
-    s1_h: "100% On-Premises у вашому контурі",
-    s1_p: "Працює всередині вашої Docker-інфраструктури. Телеметрія не залишає периметр підприємства.",
-    s2_h: "Обрізання ПДн клієнтів при прийманні",
-    s2_p: "ПІБ, email, телефони та платіжні дані покупців відсікаються до збереження, при цьому зберігається відповідальність внутрішніх виконавців.",
-    s3_h: "PostgreSQL RLS та шифрування секретів",
-    s3_p: "Жорстка ізоляція організацій на рівні рядків БД, шифрування токенів AES-256-GCM та незмінний журнал аудиту налаштувань.",
-    s4_h: "Рішення залишається за людиною",
-    s4_p: "ApexQuorum не блокує транзакції автоматично — кожна знахідка містить прямі посилання на першоджерела для перевірки людиною.",
+    faq_eye: "ПИТАННЯ ТА ГАРАНТІЇ",
+    faq_title: "Часті запитання",
+    q1: "Чи не сповільнить і не заблокує ApexQuorum роботу нашої 1С чи магазину?",
+    a1: "Ні. Події надходять асинхронно через підписані вебхуки або адаптери. Система працює виключно в режимі аудиту з участю людини й ніколи не блокує замовлення чи операції автоматично.",
+    q2: "Чи залишають логи або персональні дані клієнтів наш сервер?",
+    a2: "Ніколи. ApexQuorum розгортається на 100% у вашому контурі Docker Compose. Персональні дані кінцевих покупців (ПІБ, телефони, email, картки) обрізаються на вході.",
+    q3: "Як підключити систему, якої немає в готових шаблонах?",
+    a3: "Окрім готових профілів для 1C / BAS, Jira, Odoo ERP, Shopify / WooCommerce та Keycloak, будь-яка система може надсилати події через універсальний HMAC-підписаний HTTP Collector.",
+    q4: "Чи можна протестувати систему без встановлення на робочий сервер?",
+    a4: "Так. У межах 14-денного пілоту ми можемо провести разовий ретроспективний аудит на знеособленій вигрузці за 7–14 днів в ізольованому контейнері.",
     p_eye: "ПОЧАТОК РОБОТИ",
     p_title: "Замовте 14-денний пілот або історичний аудит",
     p_desc: "Перевірте ApexQuorum на знеособленій вигрузці за 7–14 днів або в ізольованому Docker-контейнері без втручання у роботу ваших систем.",
