@@ -1,273 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexQuorum — Cross-System Business Controls &amp; Anomaly Detection</title>
-  <meta name="description" content="Self-hosted cross-system audit, Continuous Controls Monitoring (CCM) and behavioral anomaly detection for ERP, Helpdesk, and Web APIs." />
-  <link rel="icon" type="image/svg+xml" href="apexquorum.svg" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#" class="brand" aria-label="ApexQuorum Home">
-        <img src="apexquorum.svg" alt="ApexQuorum Logo" class="brand-logo" />
-        <span class="brand-word">PEXQUORUM</span>
-      </a>
-
-      <nav class="nav" id="main-nav">
-        <a href="#problem" data-i18n="nav_problem">Blind Spots</a>
-        <a href="#preview" data-i18n="nav_preview">Console</a>
-        <a href="#benchmarks" data-i18n="nav_bench">Benchmarks</a>
-        <a href="#editions" data-i18n="nav_editions">Editions</a>
-        <a href="#faq" data-i18n="nav_faq">FAQ</a>
-        <a href="#pilot" class="nav-cta" data-i18n="nav_pilot">Request Pilot</a>
-      </nav>
-
-      <div class="header-controls">
-        <button id="lang-btn" class="btn-lang" type="button" aria-label="Switch language">UK</button>
-        <button id="menu-btn" class="btn-menu" type="button" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-center reveal">
-          <div class="badge" data-i18n="hero_badge">ON-PREMISES · DOCKER COMPOSE · DETERMINISTIC CCM + ML</div>
-          <h1 data-i18n="hero_title">Catch hidden margin leaks &amp; cross-system workflow breaks.</h1>
-          <p class="lead" data-i18n="hero_lead">
-            Standard API logs show HTTP 200 while prices drop right before checkout, inventory leaves storage without approval, or automated agents exceed limits. ApexQuorum correlates events across ERP, Helpdesk, and Web APIs into verifiable evidence chains.
-          </p>
-          <div class="hero-actions">
-            <a href="#pilot" class="btn btn-primary" data-i18n="cta_pilot">Request 14-Day Pilot</a>
-            <a href="#editions" class="btn btn-secondary" data-i18n="cta_editions">View Editions</a>
-          </div>
-        </div>
-
-        <div class="terminal-wrap reveal">
-          <div class="terminal-window">
-            <div class="terminal-bar">
-              <div class="dots">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="live-indicator">DIVERGENCE FIELD · LIVE TRACE</span>
-              </div>
-              <div class="scenario-tabs" role="tablist">
-                <button class="tab-btn active" data-scene="asset" type="button">Asset Swap</button>
-                <button class="tab-btn" data-scene="price" type="button">Price Drop</button>
-                <button class="tab-btn" data-scene="agent" type="button">AI Agent</button>
-              </div>
-            </div>
-
-            <div class="field-preview">
-              <div class="scanline"></div>
-              <div class="lane">
-                <span class="lane-name" id="lane1-name">Helpdesk / Zammad</span>
-                <div class="lane-track"><button id="node1" class="node ok" style="left: 16%;" type="button" aria-label="Step 1"></button></div>
-              </div>
-              <div class="lane">
-                <span class="lane-name" id="lane2-name">Approval Gate</span>
-                <div class="lane-track"><button id="node2" class="node ok" style="left: 50%;" type="button" aria-label="Step 2"></button></div>
-              </div>
-              <div class="lane">
-                <span class="lane-name" id="lane3-name">Inventory / ERP</span>
-                <div class="lane-track"><button id="node3" class="node warn active-node" style="left: 84%;" type="button" aria-label="Step 3"></button></div>
-              </div>
-              <svg class="trace-lines" viewBox="0 0 400 138" preserveAspectRatio="none" aria-hidden="true">
-                <line id="line1" class="trace-dash" x1="64" y1="23" x2="200" y2="69" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4" />
-                <line id="line2" class="trace-dash" x1="200" y1="69" x2="336" y2="115" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" />
-                <circle id="pulse-dot" cx="64" cy="23" r="4" fill="#ffffff" />
-              </svg>
-            </div>
-
-            <div class="hint-bar" data-i18n="sim_hint">Interactive preview: switch scenarios above or click any glowing node to inspect evidence.</div>
-            <div class="terminal-footer">
-              <span class="tag-warn" id="scene-tag">CCM-A01 · DIVERGENCE</span>
-              <span id="evidence-text">14:15:03 · Divergence: Operator issued Asset #8 instead of approved Asset #7</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="problem" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="prob_eye">THE BLIND SPOT</div>
-          <h2 data-i18n="prob_title">Each service logs its own action. Nobody watches the handoffs.</h2>
-        </div>
-        <div class="grid-3">
-          <article class="card reveal">
-            <div class="card-step">SCENARIO 01</div>
-            <h3 data-i18n="p1_h">Pre-Checkout Price Manipulation</h3>
-            <p data-i18n="p1_p">A catalog price drops by 35% for 12 seconds while a specific order is placed, then reverts. Both the catalog and order services report normal status.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-step">SCENARIO 02</div>
-            <h3 data-i18n="p2_h">Unapproved Inventory &amp; Split Write-Offs</h3>
-            <p data-i18n="p2_p">Equipment leaves storage with a mismatched serial number, or write-offs are split into multiple chunks just below the supervisor approval threshold.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-step">SCENARIO 03</div>
-            <h3 data-i18n="p3_h">Runaway Scripts &amp; AI Agents</h3>
-            <p data-i18n="p3_p">Service accounts or automated agents perform bulk edits or bypass human approval gates without triggering traditional infrastructure alerts.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="preview" class="section section-alt">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="prev_eye">OPERATOR CONSOLE</div>
-          <h2 data-i18n="prev_title">Full causal chain, queue, and live telemetry on a single screen</h2>
-        </div>
-        <div class="screenshot-frame reveal" id="open-lightbox" role="button" tabindex="0" aria-label="Open full-size screenshot">
-          <img src="Overview.jpg" alt="ApexQuorum Divergence Field Dashboard" class="dashboard-img" />
-          <div class="zoom-badge" data-i18n="zoom_hint">Click to view full size ↗</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="benchmarks" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="bench_eye">VERIFIED ARCHITECTURE</div>
-          <h2 data-i18n="bench_title">Engineered for deterministic accuracy &amp; minimal footprint</h2>
-        </div>
-        <div class="grid-4">
-          <div class="stat-card reveal">
-            <strong>8 Rules</strong>
-            <span data-i18n="b1">Continuous Controls Monitoring (CCM) covering prices, assets, approvals &amp; refunds</span>
-          </div>
-          <div class="stat-card reveal">
-            <strong>473 Tests</strong>
-            <span data-i18n="b2">Unit, integration, Python analytics &amp; browser end-to-end checks passing in CI</span>
-          </div>
-          <div class="stat-card reveal">
-            <strong>97.5 MB</strong>
-            <span data-i18n="b3">Peak analytics worker RAM footprint tested at sustained 50 events/sec throughput</span>
-          </div>
-          <div class="stat-card reveal">
-            <strong>Zero PII</strong>
-            <span data-i18n="b4">Customer personal fields stripped on ingestion; PostgreSQL RLS &amp; AES-256-GCM</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="editions" class="section section-alt">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="ed_eye">LICENSING &amp; EDITIONS</div>
-          <h2 data-i18n="ed_title">Self-hosted packages built on a single core</h2>
-        </div>
-        <div class="grid-3">
-          <article class="card reveal">
-            <div class="card-step">CORE EDITION</div>
-            <h3>ApexQuorum Core</h3>
-            <p data-i18n="ed1_p">Ideal for small teams: up to 2 connected systems, price &amp; asset integrity checks, Divergence Field, SIGNAL workspace, and 30-day retention.</p>
-            <ul class="feat-list">
-              <li data-i18n="ed1_l1">Docker Compose single-command setup</li>
-              <li data-i18n="ed1_l2">Core CCM rules &amp; timeline correlation</li>
-              <li data-i18n="ed1_l3">PostgreSQL RLS tenant isolation</li>
-            </ul>
-            <div class="price">$99 <span>/ year</span></div>
-          </article>
-          <article class="card card-featured reveal">
-            <div class="card-step">ENTERPRISE EDITION</div>
-            <h3>ApexQuorum Enterprise</h3>
-            <p data-i18n="ed2_p">Full cross-system audit suite: unlimited systems, all 8 CCM controls, ML calibration, 90-day historical batch audit, Telegram alerts &amp; Auditor role.</p>
-            <ul class="feat-list">
-              <li data-i18n="ed2_l1">All 8 CCM controls + Maintenance Allowlists</li>
-              <li data-i18n="ed2_l2">Model calibration &amp; MAGI consensus mode</li>
-              <li data-i18n="ed2_l3">Telegram alerts &amp; audit-logged report export</li>
-            </ul>
-            <div class="price">$299 <span>/ year</span></div>
-          </article>
-          <article class="card reveal">
-            <div class="card-step">TAILORED PACKS</div>
-            <h3>Commerce &amp; AI Guardrails</h3>
-            <p data-i18n="ed3_p">Pre-configured policy bundles tailored for E-Commerce margin protection or auditing autonomous AI agents and service accounts.</p>
-            <ul class="feat-list">
-              <li data-i18n="ed3_l1">Ready NetSuite, Shopify &amp; Agent profiles</li>
-              <li data-i18n="ed3_l2">Custom thresholds &amp; onboarding support</li>
-              <li data-i18n="ed3_l3">One-time historical audit option available</li>
-            </ul>
-            <div class="price">Custom <span>/ Add-on</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow" data-i18n="faq_eye">QUESTIONS &amp; GUARANTEES</div>
-          <h2 data-i18n="faq_title">Frequently asked questions</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item reveal" open>
-            <summary data-i18n="q1">Will ApexQuorum slow down or block our live ERP / store transactions?</summary>
-            <p data-i18n="a1">No. Events are ingested asynchronously via signed webhooks or adapters. ApexQuorum operates in strict human-in-the-loop audit mode—it never blocks customer orders or internal operations automatically.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary data-i18n="q2">Do our logs or customer personal data leave our server?</summary>
-            <p data-i18n="a2">Never. ApexQuorum runs 100% on-premises inside your own Docker Compose environment. End-customer PII (names, phones, emails, payment details) is stripped at ingestion while preserving internal employee accountability.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary data-i18n="q3">How do we connect systems that are not in the built-in presets?</summary>
-            <p data-i18n="a3">Alongside ready templates for NetSuite / SAP Business One, Jira Service Management, Odoo ERP, Shopify / WooCommerce, and Keycloak, any service can send JSON events to our universal HMAC-signed HTTP Collector with built-in payload validation.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary data-i18n="q4">Can we test ApexQuorum without installing anything on production?</summary>
-            <p data-i18n="a4">Yes. During the 14-day pilot, you can run a one-time historical audit on an anonymized 7–14 day export inside an isolated container without touching your production infrastructure.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="pilot" class="section section-alt">
-      <div class="container pilot-box reveal">
-        <div>
-          <div class="eyebrow" data-i18n="p_eye">GET STARTED</div>
-          <h2 data-i18n="p_title">Request a 14-Day Pilot or Historical Audit</h2>
-          <p data-i18n="p_desc">Test ApexQuorum on an anonymized 7–14 day export or inside an isolated Docker container without touching your live production systems.</p>
-          <p class="direct-contact">Direct contact: <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></p>
-        </div>
-        <form id="pilot-form" class="pilot-form">
-          <input type="text" id="f-name" placeholder="Your Name / Company" required />
-          <input type="text" id="f-contact" placeholder="Work Email or @Telegram" required />
-          <input type="text" id="f-stack" placeholder="Systems (e.g., NetSuite, Odoo, Shopify, Jira)" />
-          <button type="submit" class="btn btn-primary" data-i18n="p_btn">Send Pilot Request</button>
-          <span class="form-note" id="form-note"></span>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="apexquorum.svg" alt="" width="20" height="20" />
-        <span>© 2026 ApexQuorum. All rights reserved.</span>
-      </div>
-      <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
-    <div class="lightbox-body">
-      <img src="Overview.jpg" alt="ApexQuorum Divergence Field Full Size" class="lightbox-img" />
-    </div>
-  </div>
-  
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales & inventory checks | ApexQuorum</title>
+<link rel="icon" href="apexquorum.svg"><link rel="stylesheet" href="style.css"><script defer src="screenshots.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <polygon points="86,32 114,32 114,88 64,208 16,208" fill="#F2F4F7"/>
+  <polygon points="124,32 152,32 183,107 143,130 124,88" fill="#3B4759"/>
+  <polygon points="189,121 224,208 176,208 160,168 95,168" fill="#F59E0B"/>
+</svg>
+<span>PEXQUORUM</span></a>
+<nav id="nav"><a href="cases.html"><span lang="en">Blind Spots</span><span lang="uk">Ризики</span></a>
+<a href="console.html"><span lang="en">Console</span><span lang="uk">Консоль</span></a>
+<a href="benchmarks.html"><span lang="en">Benchmarks</span><span lang="uk">Виміри</span></a>
+<a href="editions.html"><span lang="en">Editions</span><span lang="uk">Редакції</span></a>
+<a href="faq.html"><span lang="en">FAQ</span><span lang="uk">Запитання</span></a><a class="primary" href="index.html#pilot"><span lang="en">Request a pilot</span><span lang="uk">Замовити пілот</span></a></nav>
+<button id="lang" aria-label="English / Українська">UA</button><button id="menu" aria-label="Menu / Меню" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><section class="hero"><div class="pitch"><small><span lang="en">Order & inventory checks</span><span lang="uk">Перевірка замовлень і запасів</span></small>
+<h1><span lang="en">Spot pricing and inventory mistakes.</span><span lang="uk">Знаходьте помилки в цінах і складському обліку.</span></h1>
+<p><span lang="en">A €120 item sells for €12. ApexQuorum brings the price change and the orders together. Check the time, the staff account on record and the agreed discount.</span><span lang="uk">Товар за 120 € продали за 12 €. ApexQuorum показує зміну ціни поруч із замовленнями. Звірте час, обліковий запис працівника і погоджену знижку.</span></p>
+<div class="actions"><a class="primary" href="console.html"><span lang="en">See the console ↗</span><span lang="uk">Відкрити консоль ↗</span></a><a class="secondary" href="index.html#pilot"><span lang="en">Request a pilot</span><span lang="uk">Замовити пілот</span></a></div>
+<p class="note"><span lang="en">Runs on your servers. Your team decides what to do.</span><span lang="uk">Працює на ваших серверах. Рішення ухвалює ваша команда.</span></p></div>
+<div class="demo"><div class="bar"><small>Divergence Field · Live Trace</small><em><span lang="en">Example</span><span lang="uk">Приклад</span></em></div>
+<div class="tabs"><a href="#case-0"><span lang="en">Price change</span><span lang="uk">Зміна ціни</span></a><a href="#case-1"><span lang="en">Equipment</span><span lang="uk">Обладнання</span></a><a href="#case-2"><span lang="en">Automation</span><span lang="uk">Автоматизація</span></a></div><article id="case-0" class="trace"><h3><span lang="en">Was the discount approved?</span><span lang="uk">Чи погодили знижку?</span></h3><p><span lang="en">An item listed at €120 sold for €12.</span><span lang="uk">Товар за 120 € продали за 12 €.</span></p>
+ <ol><li class=""><time>09:12:01</time><i></i><div><small>Store</small><b><span lang="en">Order #421 · €120</span><span lang="uk">Замовлення №421 · 120 €</span></b><code>SKU 1842 · €120</code></div></li><li class="warn"><time>09:13:17</time><i></i><div><small>Catalog</small><b><span lang="en">Price cut by 90%</span><span lang="uk">Ціну знижено на 90%</span></b><code>SKU 1842 · €120 → €12</code></div></li><li class=""><time>09:14:09</time><i></i><div><small>Store</small><b><span lang="en">Order #428 · €12</span><span lang="uk">Замовлення №428 · 12 €</span></b><code>SKU 1842 · €12</code></div></li></ol>
+ <aside><b><span lang="en">What to check</span><span lang="uk">Що звірити</span></b> <span lang="en">The same item appears in both orders. Check the promotion terms and who changed the price before refunding or cancelling anything.</span><span lang="uk">В обох замовленнях той самий товар. Звірте умови акції та автора зміни, перш ніж повертати кошти чи скасовувати замовлення.</span></aside></article><article id="case-1" class="trace"><h3><span lang="en">Did the right laptop leave the warehouse?</span><span lang="uk">Чи той ноутбук видали зі складу?</span></h3><p><span lang="en">The approved laptop and the one issued have different asset tags.</span><span lang="uk">У погодженого й виданого ноутбуків різні інвентарні номери.</span></p>
+ <ol><li class=""><time>11:08:21</time><i></i><div><small>Helpdesk</small><b><span lang="en">Laptop requested</span><span lang="uk">Запит на ноутбук</span></b><code>IT-42 · LT-071</code></div></li><li class=""><time>11:13:05</time><i></i><div><small>Approval</small><b><span lang="en">LT-071 approved</span><span lang="uk">Погоджено LT-071</span></b><code>IT-42 · AP-16 · LT-071</code></div></li><li class="warn"><time>11:19:37</time><i></i><div><small>Inventory</small><b><span lang="en">LT-087 issued</span><span lang="uk">Видано LT-087</span></b><code>IT-42 · AP-16 · LT-087</code></div></li></ol>
+ <aside><b><span lang="en">What to check</span><span lang="uk">Що звірити</span></b> <span lang="en">Check the handover record and any approved substitution. A different tag could also indicate a recording error.</span><span lang="uk">Звірте акт видачі та дозвіл на заміну. Інший номер також може означати помилку в записі.</span></aside></article><article id="case-2" class="trace"><h3><span lang="en">Was the bulk update planned?</span><span lang="uk">Чи планували масове оновлення?</span></h3><p><span lang="en">A service account edited 40 products in one run.</span><span lang="uk">Сервісний обліковий запис змінив 40 товарів за один запуск.</span></p>
+ <ol><li class=""><time>02:00:00</time><i></i><div><small>Scheduler</small><b><span lang="en">Import started</span><span lang="uk">Початок імпорту</span></b><code>Job 306 · sync-02</code></div></li><li class="warn"><time>02:01:04</time><i></i><div><small>API</small><b><span lang="en">40 products edited</span><span lang="uk">Змінено 40 товарів</span></b><code>Job 306 · 40 × update</code></div></li><li class=""><time>02:01:48</time><i></i><div><small>Catalog</small><b><span lang="en">Import completed</span><span lang="uk">Імпорт завершено</span></b><code>Job 306 · 40/40</code></div></li></ol>
+ <aside><b><span lang="en">What to check</span><span lang="uk">Що звірити</span></b> <span lang="en">Compare the job ID with the maintenance schedule. The volume alone cannot establish misuse.</span><span lang="uk">Звірте ID завдання з графіком робіт. Сам обсяг змін не доводить порушення.</span></aside></article></div></section>
+<section class="showcase"><article class="feature"><button class="screen" type="button" data-view><img src="Overview.jpg" alt="ApexQuorum · Overview" width="2553" height="1297"><span><span lang="en">Expand screenshot</span><span lang="uk">Збільшити знімок</span> ↗</span></button><div class="explain"><small>Divergence Field</small><h2><span lang="en">What changed between two orders?</span><span lang="uk">Що змінилося між замовленнями?</span></h2><p><span lang="en">Select a sale in the queue. The timeline shows when the price changed and which orders share the same product ID. Open the original records to check the amounts.</span><span lang="uk">Виберіть продаж у черзі. На шкалі видно, коли змінилася ціна та які замовлення мають однаковий код товару. Відкрийте первинні записи, щоб звірити суми.</span></p><a class="" href="cases.html"><span lang="en">Explore other checks →</span><span lang="uk">Інші перевірки →</span></a></div></article></section><section class="contact" id="pilot"><div><small><span lang="en">Pilot project</span><span lang="uk">Пілотний проєкт</span></small><h2><span lang="en">Start with one transaction.</span><span lang="uk">Почнімо з однієї операції.</span></h2><p><span lang="en">Tell us which systems you use and what you want to check. Leave out customer details, passwords and raw records.</span><span lang="uk">Вкажіть, які системи використовуєте та що хочете перевірити. Не надсилайте особисті дані покупців, паролі чи первинні записи.</span></p>
+<a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></div>
+<form><label><span lang="en">Company or name</span><span lang="uk">Компанія або ім’я</span><input required maxlength="100" name="company" autocomplete="organization"></label>
+<label><span lang="en">Work email</span><span lang="uk">Робоча пошта</span><input required type="email" name="email" autocomplete="email"></label>
+<label><span lang="en">Systems and question</span><span lang="uk">Системи й запитання</span><textarea rows="3" required maxlength="500" name="case"></textarea></label>
+<button class="primary"><span lang="en">Open email draft</span><span lang="uk">Відкрити чернетку листа</span> ↗</button><p><span lang="en">Send the draft in your email app.</span><span lang="uk">Надішліть чернетку у своїй поштовій програмі.</span></p></form></section>
+</main>
+<footer class="wrap"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <polygon points="86,32 114,32 114,88 64,208 16,208" fill="#F2F4F7"/>
+  <polygon points="124,32 152,32 183,107 143,130 124,88" fill="#3B4759"/>
+  <polygon points="189,121 224,208 176,208 160,168 95,168" fill="#F59E0B"/>
+</svg>
+<span>PEXQUORUM</span></a><small>© 2026 ApexQuorum</small><a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
+<dialog aria-label="ApexQuorum Overview"><div class="tools">
+<button id="fit"><span lang="en">Fit</span><span lang="uk">Вмістити</span></button><button id="less" aria-label="−">−</button><output></output><button id="more" aria-label="+">+</button><button id="actual">100%</button><button id="close"><span lang="en">Close</span><span lang="uk">Закрити</span> ×</button></div>
+<div id="pan" tabindex="0"><img alt="" draggable="false"></div><div id="caption"></div></dialog></body></html>

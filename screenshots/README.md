@@ -1,0 +1,9 @@
+# Product walkthrough
+
+Place a redacted PNG, JPEG, WebP or AVIF here. Use a short ASCII filename without spaces.
+Copy the commented example inside the array in [screenshots.js](../screenshots.js).
+Set the screen name, filename, question and explanation. English is the fallback for Ukrainian.
+Commit both files. The homepage and Console alternate image sides in array order.
+No rebuild is needed for these additions. Missing images do not reserve space.
+
+For changes to static page text edit render.mjs, run `node render.mjs` in the root and commit the generated HTML with the source.
