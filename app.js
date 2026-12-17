@@ -10,7 +10,7 @@ const scenes = {
     ]
   },
   price: {
-    lanes: ["Catalog / 1C", "Storefront API", "Order Checkout"],
+    lanes: ["Catalog / ERP", "Storefront API", "Order Checkout"],
     pos: [18, 52, 82],
     tag: "CCM-P01a · PRICE DROP",
     notes: [
@@ -116,53 +116,6 @@ mainNav.querySelectorAll("a").forEach(link => {
   });
 });
 
-// Native Fullscreen Image Viewer with 100% -> 80% -> 60% -> 40% -> 20% steps
-const viewer = document.getElementById("img-viewer");
-const openViewerBtn = document.getElementById("open-viewer");
-const closeViewerBtn = document.getElementById("close-viewer");
-const toggleZoomBtn = document.getElementById("toggle-zoom");
-const viewerStage = document.getElementById("viewer-stage");
-const viewerImg = document.getElementById("viewer-img");
-
-if (viewer && openViewerBtn && viewerImg) {
-  const scales = [100, 80, 60, 40, 20];
-  let scaleIndex = 0;
-
-  function applyScale(idx) {
-    scaleIndex = idx;
-    const pct = scales[scaleIndex];
-    toggleZoomBtn.textContent = pct + "%";
-    toggleZoomBtn.classList.toggle("active", pct !== 100);
-
-    if (pct === 100) {
-      viewerImg.style.width = "";
-      viewerImg.style.maxWidth = "100%";
-      viewerImg.style.maxHeight = "100%";
-    } else {
-      viewerImg.style.maxWidth = "none";
-      viewerImg.style.maxHeight = "none";
-      viewerImg.style.width = pct + "%";
-    }
-  }
-
-  openViewerBtn.addEventListener("click", () => {
-    applyScale(0);
-    viewer.showModal();
-  });
-
-  closeViewerBtn.addEventListener("click", () => viewer.close());
-
-  viewer.addEventListener("click", (e) => {
-    if (e.target === viewer) viewer.close();
-  });
-
-  function cycleScale() {
-    applyScale((scaleIndex + 1) % scales.length);
-  }
-
-  toggleZoomBtn.addEventListener("click", cycleScale);
-  viewerStage.addEventListener("click", cycleScale);
-}
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -212,7 +165,6 @@ const dict = {
     p3_p: "Сервісні акаунти чи автономні агенти виконують масові зміни або обходять етап погодження без спрацювання класичного моніторингу.",
     prev_eye: "ПУЛЬТ ОПЕРАТОРА",
     prev_title: "Причинний ланцюжок, черга перевірок та жива телеметрія на одному екрані",
-    zoom_hint: "Натисніть, щоб відкрити на весь екран ↗",
     bench_eye: "ПЕРЕВІРЕНА АРХІТЕКТУРА",
     bench_title: "Створено для доказової точності та мінімального навантаження",
     b1: "Бізнес-контролів CCM для цін, активів, погоджень та повернень",
@@ -230,17 +182,17 @@ const dict = {
     ed2_l2: "Калібрування моделей та консенсус-режим MAGI",
     ed2_l3: "Сповіщення в Telegram та експорт звітів з аудитом",
     ed3_p: "Попередньо налаштовані пакети правил для захисту маржі E-Commerce або аудиту автономних ШІ-агентів та сервісних акаунтів.",
-    ed3_l1: "Готові профілі 1C/BAS, Shopify та AI Agent",
+    ed3_l1: "Готові профілі NetSuite, Shopify та AI Agent",
     ed3_l2: "Адаптація порогів та супровід впровадження",
     ed3_l3: "Доступний формат разового ретроспективного аудиту",
     faq_eye: "ПИТАННЯ ТА ГАРАНТІЇ",
     faq_title: "Часті запитання",
-    q1: "Чи не сповільнить і не заблокує ApexQuorum роботу нашої 1С чи магазину?",
+    q1: "Чи не сповільнить і не заблокує ApexQuorum роботу нашої ERP чи магазину?",
     a1: "Ні. Події надходять асинхронно через підписані вебхуки або адаптери. Система працює виключно в режимі аудиту з участю людини й ніколи не блокує замовлення чи операції автоматично.",
     q2: "Чи залишають логи або персональні дані клієнтів наш сервер?",
     a2: "Ніколи. ApexQuorum розгортається на 100% у вашому контурі Docker Compose. Персональні дані кінцевих покупців (ПІБ, телефони, email, картки) обрізаються на вході.",
     q3: "Як підключити систему, якої немає в готових шаблонах?",
-    a3: "Окрім готових профілів для 1C / BAS, Jira, Odoo ERP, Shopify / WooCommerce та Keycloak, будь-яка система може надсилати події через універсальний HMAC-підписаний HTTP Collector.",
+    a3: "Окрім готових профілів для NetSuite / SAP Business One, Jira Service Management, Odoo ERP, Shopify / WooCommerce та Keycloak, будь-яка система може надсилати події через універсальний HMAC-підписаний HTTP Collector.",
     q4: "Чи можна протестувати систему без встановлення на робочий сервер?",
     a4: "Так. У межах 14-денного пілоту ми можемо провести разовий ретроспективний аудит на знеособленій вигрузці за 7–14 днів в ізольованому контейнері.",
     p_eye: "ПОЧАТОК РОБОТИ",
@@ -260,3 +212,38 @@ document.getElementById("lang-btn").addEventListener("click", () => {
     el.textContent = lang === "uk" ? dict.uk[el.dataset.i18n] : orig[el.dataset.i18n];
   });
 });
+
+// Fullscreen Lightbox for Console Screenshot
+const lightbox = document.getElementById("lightbox");
+const openLightboxBtn = document.getElementById("open-lightbox");
+const closeLightboxBtn = document.getElementById("lightbox-close");
+
+function openLightbox() {
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (openLightboxBtn && lightbox) {
+  openLightboxBtn.addEventListener("click", openLightbox);
+  openLightboxBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox();
+    }
+  });
+  closeLightboxBtn.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+  });
+}
+Используйте код с осторожностью.
