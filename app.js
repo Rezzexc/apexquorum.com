@@ -212,3 +212,38 @@ document.getElementById("lang-btn").addEventListener("click", () => {
     el.textContent = lang === "uk" ? dict.uk[el.dataset.i18n] : orig[el.dataset.i18n];
   });
 });
+
+// Fullscreen Lightbox for Console Screenshot
+const lightbox = document.getElementById("lightbox");
+const openLightboxBtn = document.getElementById("open-lightbox");
+const closeLightboxBtn = document.getElementById("lightbox-close");
+
+function openLightbox() {
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (openLightboxBtn && lightbox) {
+  openLightboxBtn.addEventListener("click", openLightbox);
+  openLightboxBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox();
+    }
+  });
+  closeLightboxBtn.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+  });
+}
+Используйте код с осторожностью.
