@@ -116,22 +116,37 @@ mainNav.querySelectorAll("a").forEach(link => {
   });
 });
 
-// Native Fullscreen Image Viewer
+// Native Fullscreen Image Viewer with 100% -> 80% -> 60% -> 40% -> 20% steps
 const viewer = document.getElementById("img-viewer");
 const openViewerBtn = document.getElementById("open-viewer");
 const closeViewerBtn = document.getElementById("close-viewer");
 const toggleZoomBtn = document.getElementById("toggle-zoom");
 const viewerStage = document.getElementById("viewer-stage");
+const viewerImg = document.getElementById("viewer-img");
 
-if (viewer && openViewerBtn) {
-  function resetZoom() {
-    viewerStage.classList.remove("zoomed");
-    toggleZoomBtn.classList.remove("active");
-    toggleZoomBtn.textContent = "100% Scale";
+if (viewer && openViewerBtn && viewerImg) {
+  const scales = [100, 80, 60, 40, 20];
+  let scaleIndex = 0;
+
+  function applyScale(idx) {
+    scaleIndex = idx;
+    const pct = scales[scaleIndex];
+    toggleZoomBtn.textContent = pct + "%";
+    toggleZoomBtn.classList.toggle("active", pct !== 100);
+
+    if (pct === 100) {
+      viewerImg.style.width = "";
+      viewerImg.style.maxWidth = "100%";
+      viewerImg.style.maxHeight = "100%";
+    } else {
+      viewerImg.style.maxWidth = "none";
+      viewerImg.style.maxHeight = "none";
+      viewerImg.style.width = pct + "%";
+    }
   }
 
   openViewerBtn.addEventListener("click", () => {
-    resetZoom();
+    applyScale(0);
     viewer.showModal();
   });
 
@@ -141,16 +156,13 @@ if (viewer && openViewerBtn) {
     if (e.target === viewer) viewer.close();
   });
 
-  function toggleScale() {
-    const isZoomed = viewerStage.classList.toggle("zoomed");
-    toggleZoomBtn.classList.toggle("active", isZoomed);
-    toggleZoomBtn.textContent = isZoomed ? "Fit Screen" : "100% Scale";
+  function cycleScale() {
+    applyScale((scaleIndex + 1) % scales.length);
   }
 
-  toggleZoomBtn.addEventListener("click", toggleScale);
-  viewerStage.addEventListener("click", toggleScale);
+  toggleZoomBtn.addEventListener("click", cycleScale);
+  viewerStage.addEventListener("click", cycleScale);
 }
-
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
