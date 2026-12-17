@@ -1,7 +1,7 @@
 ApexQuorum — Cross-System Business Controls & Anomaly Detection
 pexQuorum
-Why ApexQuorum
-Capabilities
+Blind Spots
+Live Console
 Editions
 Security
 Request Pilot
@@ -11,21 +11,17 @@ Catch hidden margin leaks & cross-system workflow breaks.
 Standard API logs show HTTP 200 while prices drop right before checkout, inventory leaves storage without approval, or automated agents exceed limits. ApexQuorum correlates events across ERP, Helpdesk, and Web APIs into verifiable evidence chains.
 Request 14-Day Pilot
 View Editions
-8 Rules
-Deterministic CCM Controls
-< 100 MB
-Analytics Worker Footprint
-Zero PII
-Customer Data Stripped
-01 · DIVERGENCE FIELD — LIVE TRACE
+8 RulesDeterministic CCM Controls
+< 100 MBAnalytics Worker Footprint
+Zero PIICustomer Data Stripped
 Asset Swap
 Price Drop
 AI Agent
 Helpdesk / Zammad
-Approval Workflow
-Warehouse / ERP
+Approval Gate
+Inventory / ERP
 CCM-A01 · DIVERGENCE
-Ticket approved for Asset #7 → Warehouse issued Asset #8 · Evidence locked
+Click any node above · Approved Asset #7 → Issued Asset #8
 THE BLIND SPOT
 Each service logs its own action. Nobody watches the handoffs.
 SCENARIO 01
@@ -37,17 +33,8 @@ Equipment leaves storage with a mismatched serial number, or write-offs are spli
 SCENARIO 03
 Runaway Scripts & AI Agents
 Service accounts or automated agents perform bulk edits or bypass human approval gates without triggering traditional infrastructure alerts.
-HOW IT WORKS
-From raw telemetry to verifiable audit trails
-01 // INGEST
-Ready Profiles & Signed Webhooks
-Connect 1C / BAS, Jira, Odoo ERP, Shopify / WooCommerce, Keycloak, or custom backends via HMAC-signed HTTP webhooks with idempotency protection.
-02 // ANALYZE
-Deterministic Controls + Calibrated ML
-8 Continuous Controls Monitoring rules paired with Median/MAD and Isolation Forest models that explicitly report unavailable telemetry instead of faking zeros.
-03 // INVESTIGATE
-Divergence Field & Telegram Alerts
-Inspect linked timelines in one console, receive instant Telegram alerts on critical findings, and export audit-logged investigation reports.
+OPERATOR CONSOLE
+Full causal chain, queue, and live telemetry on a single screen
 LICENSING & EDITIONS
 Self-hosted packages built on a single core
 CORE EDITION
@@ -62,15 +49,15 @@ ApexQuorum Enterprise
 Full cross-system audit suite: unlimited systems, all 8 CCM controls, ML calibration, 90-day historical batch audit, Telegram alerts & Auditor role.
 • All 8 CCM controls + Maintenance Allowlists
 • Model calibration & MAGI consensus mode
-• Telegram alerts & audit-logged PDF/JSON export
+• Telegram alerts & audit-logged report export
 $299 / year
 TAILORED PACKS
 Commerce & AI Guardrails
 Pre-configured policy bundles tailored for E-Commerce margin protection or auditing autonomous AI agents and service accounts.
 • Ready 1C/BAS, Shopify & Agent profiles
-• Custom thresholds & onboarding assistance
+• Custom thresholds & onboarding support
 • One-time historical audit option available
-Pilot / Custom
+Custom / Add-on
 TRUST & GOVERNANCE
 Security and privacy built into the architecture
 100% On-Premises Deployment
@@ -86,94 +73,147 @@ Request a 14-Day Pilot or Historical Audit
 Test ApexQuorum on an anonymized 7–14 day export or inside an isolated Docker container without touching your live production systems.
 Direct contact: contact@apexquorum.com
 Send Pilot Request
-ApexQuorum — Cross-System Business Controls & Audit
-© 2026 ApexQuorum · contact@apexquorum.com
+© 2026 ApexQuorum. All rights reserved.
+contact@apexquorum.com
 const scenes = {
 asset: {
-l1: "Helpdesk / Zammad", l2: "Approval Workflow", l3: "Warehouse / ERP",
+lanes: ["Helpdesk / Zammad", "Approval Gate", "Inventory / ERP"],
+pos:,
 tag: "CCM-A01 · DIVERGENCE",
-desc: "Ticket approved for Asset #7 → Warehouse issued Asset #8 · Evidence locked"
+notes: [
+"14:02:10 · Ticket #4012 opened by user_19 for Laptop NB-007",
+"14:08:44 · Supervisor approved Asset #7 in Approval API",
+"14:15:03 · Divergence: Operator issued Asset #8 instead of #7"
+]
 },
 price: {
-l1: "Catalog / 1C Pricing", l2: "Checkout Session", l3: "Order Fulfillment",
-tag: "CCM-P01a · PRICE ANOMALY",
-desc: "Price dropped -38% 12s before order #9418, then reverted · Margin leak flagged"
+lanes: ["Catalog / 1C", "Storefront API", "Order Checkout"],
+pos:,
+tag: "CCM-P01a · PRICE DROP",
+notes: [
+"20:20:21.690 · SKU-409 price dropped from $1,200 to $740 (-38%)",
+"20:20:21.705 · Order #8841 placed at discounted price",
+"20:20:21.718 · Price restored to $1,200 · Margin leak flagged"
+]
 },
 agent: {
-l1: "AI Agent / Service Bot", l2: "Approval Gate", l3: "Inventory API",
+lanes: ["AI Agent Bot", "Policy Gate", "ERP Write API"],
+pos:,
 tag: "CCM-P03 · AGENT BURST",
-desc: "Service account modified 14 SKUs in 2m without approval token · Review queued"
+notes: [
+"03:14:01 · Service account agent-bot-01 initiated batch session",
+"03:14:04 · Bypassed manual approval threshold (14 SKUs)",
+"03:14:09 · Critical alert dispatched to Telegram security channel"
+]
 }
 };
+let currentScene = "asset";
+const n1 = document.getElementById("n1");
+const n2 = document.getElementById("n2");
+const n3 = document.getElementById("n3");
+const line1 = document.getElementById("line1");
+const line2 = document.getElementById("line2");
+const evidenceEl = document.getElementById("scene-evidence");
+function selectNode(idx) {
+[n1, n2, n3].forEach((n, i) => n.classList.toggle("active-node", i === idx));
+evidenceEl.textContent = scenes[currentScene].notes[idx];
+}
+function loadScene(key) {
+currentScene = key;
+const s = scenes[key];
+document.getElementById("l1-name").textContent = s.lanes;
+document.getElementById("l2-name").textContent = s.lanes;
+document.getElementById("l3-name").textContent = s.lanes;
+n1.style.left = s.pos + "%";
+n2.style.left = s.pos + "%";
+n3.style.left = s.pos + "%";
+line1.setAttribute("x1", s.pos * 4);
+line1.setAttribute("x2", s.pos * 4);
+line2.setAttribute("x1", s.pos * 4);
+line2.setAttribute("x2", s.pos * 4);
+document.getElementById("scene-tag").textContent = s.tag;
+selectNode(2);
+}
 document.querySelectorAll(".tab-btn").forEach(btn => {
 btn.addEventListener("click", () => {
 document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
 btn.classList.add("active");
-const s = scenes[btn.dataset.scene];
-document.getElementById("l1-name").textContent = s.l1;
-document.getElementById("l2-name").textContent = s.l2;
-document.getElementById("l3-name").textContent = s.l3;
-document.getElementById("scene-tag").textContent = s.tag;
-document.getElementById("scene-desc").textContent = s.desc;
+loadScene(btn.dataset.scene);
 });
 });
-const uk = {
-nav_problem: "Навіщо це бізнесу",
-nav_cap: "Можливості",
-nav_ed: "Редакції",
-nav_sec: "Безпека",
+[n1, n2, n3].forEach((node, idx) => node.addEventListener("click", () => selectNode(idx)));
+document.getElementById("pilot-form").addEventListener("submit", e => {
+e.preventDefault();
+const name = document.getElementById("f-name").value;
+const contact = document.getElementById("f-contact").value;
+const stack = document.getElementById("f-stack").value;
+const subject = encodeURIComponent("ApexQuorum Pilot Request — " + name);
+const body = encodeURIComponent("Name/Company: " + name + "\nContact: " + contact + "\nSystems: " + stack);
+window.location.href = "mailto:contact@apexquorum.com" + subject + "&body=" + body;
+document.getElementById("form-status").textContent = "Opening your mail client to send request to contact@apexquorum.com...";
+});
+const dict = {
+uk: {
+nav_problem: "Проблема",
+nav_preview: "Інтерфейс",
+nav_editions: "Редакції",
+nav_security: "Безпека",
 nav_pilot: "Замовити пілот",
-hero_badge: "ON-PREMISES · DOCKER COMPOSE · CCM + ML АНАЛІТИКА",
+hero_badge: "ON-PREMISES · DOCKER COMPOSE · DETERMINISTIC CCM + ML",
 hero_title: "Виявляйте приховані втрати маржі та міжсистемні збої процесів.",
-hero_lead: "Звичайні логи показують HTTP 200, поки ціни знижують перед оформленням замовлення, активи видають без погодження, а скрипти перевищують ліміти. ApexQuorum склеює події з ERP, Helpdesk та Web API у доказові ланцюжки.",
+hero_lead: "Звичайні API-логи показують HTTP 200, поки ціни знижують перед замовленням, активи видають без погодження, а боти перевищують ліміти. ApexQuorum склеює події з ERP, Helpdesk та Web API у доказові ланцюжки.",
 cta_pilot: "Замовити пілот на 14 днів",
 cta_editions: "Обрати редакцію",
-m1: "Бізнес-контролів CCM",
-m2: "Пам'яті Worker аналітики",
-m3: "Без ПДн покупців у БД",
+m_controls: "Бізнес-контролів CCM",
+m_ram: "Пам'яті Worker аналітики",
+m_pii: "Без ПДн покупців у БД",
 prob_eye: "СЛІПА ЗОНА",
-prob_title: "Кожна програма пише свій лог. Ніхто не контролює стики між ними.",
+prob_title: "Кожен сервіс пише свій лог. Ніхто не контролює стики між ними.",
 p1_h: "Маніпуляція ціною перед замовленням",
-p1_p: "Ціна в каталозі падає на 35% на 12 секунд під конкретне замовлення і повертається назад. Обидві системи звітують про штатну роботу.",
+p1_p: "Ціна в каталозі падає на 35% на 12 секунд під конкретне замовлення, а потім повертається назад. Обидва сервіси звітують про штатну роботу.",
 p2_h: "Видача без погодження та дроблення списань",
-p2_p: "Обладнання списують зі складу з іншим серійним номером або дроблять операції трохи нижче порогу погодження керівником.",
+p2_p: "Обладнання видається зі складу з іншим серійним номером, або списання дробляться на кілька операцій трохи нижче порогу погодження.",
 p3_h: "Неконтрольовані скрипти та ШІ-агенти",
-p3_p: "Сервісні акаунти чи автоматизації масово змінюють дані або обходять етап погодження без спрацювання класичного моніторингу.",
-cap_eye: "ЯК ЦЕ ПРАЦЮЄ",
-cap_title: "Від сирих подій до доказового аудиту",
-c1_h: "Готові профілі та підписані Webhook",
-c1_p: "Підключення 1C / BAS, Jira, Odoo ERP, Shopify / WooCommerce, Keycloak або власного API через HMAC-підписані вебхуки.",
-c2_h: "Бізнес-контролі + калібрований ML",
-c2_p: "8 правил безперервного контролю (CCM) разом із моделями Median/MAD та Isolation Forest, які чесно фіксують брак даних замість нулів.",
-c3_h: "Divergence Field та сповіщення в Telegram",
-c3_p: "Візуальна карта розслідувань на одному екрані, миттєві алерти в Telegram та експорт звітів із журналом аудиту.",
+p3_p: "Сервісні акаунти чи автономні агенти виконують масові зміни або обходять етап погодження без спрацювання класичного моніторингу.",
+prev_eye: "ПУЛЬТ ОПЕРАТОРА",
+prev_title: "Причинний ланцюжок, черга перевірок та жива телеметрія на одному екрані",
 ed_eye: "ЛІЦЕНЗУВАННЯ ТА РЕДАКЦІЇ",
-ed_title: "Автономні пакети постачання на єдиному ядрі",
-ed1_p: "Для невеликих команд: до 2 підключених систем, контроль цін і активів, Divergence Field, SIGNAL та зберігання до 30 днів.",
-ed2_p: "Повний контур аудиту: безліміт систем, усі 8 контролів CCM, калібрування ML, аудит історії за 90 днів, Telegram та роль Аудитора.",
-ed3_p: "Готові пакети правил для захисту маржі E-Commerce або контролю дій автономних ШІ-агентів та сервісних акаунтів.",
-sec_eye: "БЕЗПЕКА ТА ПРИВАТНІСТЬ",
-sec_title: "Захист даних закладений в архітектуру",
+ed_title: "Автономні пакети на базі єдиного ядра",
+ed1_p: "Для невеликих команд: до 2 підключених АІС, контролі цін і активів, Divergence Field, простір SIGNAL та зберігання до 30 днів.",
+ed1_l1: "Запуск однією командою Docker Compose",
+ed1_l2: "Базові правила CCM та кореляція ланцюжків",
+ed1_l3: "Ізоляція організацій через PostgreSQL RLS",
+ed2_p: "Повний міжсистемний аудит: безліміт систем, усі 8 контролів CCM, калібрування ML, пакетний аудит за 90 днів, Telegram та роль Аудитора.",
+ed2_l1: "Усі 8 правил CCM + винятки планових робіт",
+ed2_l2: "Калібрування моделей та консенсус-режим MAGI",
+ed2_l3: "Сповіщення в Telegram та експорт звітів з аудитом",
+ed3_p: "Попередньо налаштовані пакети правил для захисту маржі E-Commerce або аудиту автономних ШІ-агентів та сервісних акаунтів.",
+ed3_l1: "Готові профілі 1C/BAS, Shopify та AI Agent",
+ed3_l2: "Індивідуальні пороги та супровід впровадження",
+ed3_l3: "Доступний формат разового ретроспективного аудиту",
+sec_eye: "ДОВІРА ТА КОНТРОЛЬ",
+sec_title: "Безпека та приватність закладені в архітектуру",
 s1_h: "100% On-Premises у вашому контурі",
-s1_p: "Розгортається всередині вашої інфраструктури Docker. Телеметрія не залишає периметр компанії.",
-s2_h: "Обрізання ПДн клієнтів на вході",
-s2_p: "ПІБ, телефони, email та платіжні дані покупців відсікаються до збереження, при цьому зберігається відповідальність внутрішніх виконавців.",
+s1_p: "Працює всередині вашої Docker-інфраструктури. Операційні логи не залишають периметр підприємства.",
+s2_h: "Обрізання ПДн клієнтів при прийманні",
+s2_p: "ПІБ, email, телефони та платіжні дані покупців відсікаються до збереження, при цьому зберігається відповідальність внутрішніх виконавців.",
 s3_h: "PostgreSQL RLS та шифрування секретів",
-s3_p: "Жорстка ізоляція організацій через Row-Level Security, шифрування токенів AES-256-GCM та незмінний журнал аудиту.",
-s4_h: "Без автоматичного блокування транзакцій",
-s4_p: "ApexQuorum не зупиняє бізнес-процеси сам — кожен сигнал містить прямі докази для перевірки людиною.",
-p_eye: "ПОЧАТИ РОБОТУ",
-p_title: "Замовте 14-денний пілот або ретроспективний аудит",
+s3_p: "Жорстка ізоляція організацій на рівні рядків БД, шифрування токенів AES-256-GCM та незмінний журнал аудиту налаштувань.",
+s4_h: "Рішення залишається за людиною",
+s4_p: "ApexQuorum не блокує транзакції автоматично — кожна знахідка містить прямі посилання на першоджерела для перевірки людиною.",
+p_eye: "ПОЧАТОК РОБОТИ",
+p_title: "Замовте 14-денний пілот або історичний аудит",
 p_desc: "Перевірте ApexQuorum на знеособленій вигрузці за 7–14 днів або в ізольованому Docker-контейнері без втручання у роботу ваших систем.",
 p_btn: "Надіслати запит на пілот"
+}
 };
-const en = {};
-document.querySelectorAll("[data-i18n]").forEach(el => { en[el.dataset.i18n] = el.textContent; });
-let current = "en";
+const orig = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { orig[el.dataset.i18n] = el.textContent; });
+let lang = "en";
 document.getElementById("lang-btn").addEventListener("click", () => {
-current = current === "en" ? "uk" : "en";
-document.getElementById("lang-btn").textContent = current === "en" ? "UK" : "EN";
+lang = lang === "en" ? "uk" : "en";
+document.getElementById("lang-btn").textContent = lang === "en" ? "UK" : "EN";
 document.querySelectorAll("[data-i18n]").forEach(el => {
-el.textContent = current === "uk" ? uk[el.dataset.i18n] : en[el.dataset.i18n];
+el.textContent = lang === "uk" ? dict.uk[el.dataset.i18n] : orig[el.dataset.i18n];
 });
 });
