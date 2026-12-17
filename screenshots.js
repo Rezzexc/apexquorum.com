@@ -5,7 +5,7 @@ const productScreenshots = [
   // {
   //   screen: 'SIGNAL',
   //   file: 'order-review.webp',
-  //   en: ['Order review', 'Compare the order price with the catalog change.'],
-  //   uk: ['Перевірка замовлення', 'Звірте ціну замовлення зі зміною в каталозі.']
+  //   en: ['Order review', 'Open the order and the latest catalog change.', 'Compare the unit prices.'],
+  //   uk: ['Перевірка замовлення', 'Відкрийте замовлення й останню зміну в каталозі.', 'Звірте ціни за одиницю.']
   // },
 ];

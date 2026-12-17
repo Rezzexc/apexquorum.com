@@ -68,10 +68,12 @@ if (dialog) {
     preview.removeAttribute('width');
     preview.removeAttribute('height');
     preview.alt = item.en[0];
-    row.querySelector('small').textContent = item.screen || 'ApexQuorum';
+    row.querySelector('.feature-title strong').textContent = item.screen || 'ApexQuorum';
     row.querySelector('a').remove();
     for (const code of ['en','uk']) {
-      const [title,description] = item[code] || item.en;
+      const [title,description,check] = item[code] || item.en;
+      row.querySelector('.check [lang='+code+']').textContent = check || item.en[2] || '';
+      row.querySelector('aside').hidden = !item.en[2];
       row.querySelector('h2 [lang='+code+']').textContent = title;
       row.querySelector('p [lang='+code+']').textContent = description;
     }
