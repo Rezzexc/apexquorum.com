@@ -16,10 +16,8 @@ const logo=readFileSync('apexquorum.svg','utf8').replace('width="240" height="24
 const brand=`<a class="brand" href="index.html" aria-label="ApexQuorum">${logo}<span>PEXQUORUM</span></a>`;
 const pilot=link('index.html#pilot','Request a pilot','Замовити пілот','primary');
 const head=(label,en,uk,lead,leadUk)=>`<div class="intro"><small>${label}</small><h1>${t(en,uk)}</h1><p>${t(lead,leadUk)}</p></div>`;
-const screenshot=`<button class="screen" type="button" data-view><img src="Overview.jpg" alt="ApexQuorum · Overview" width="2553" height="1297"><span>${t('Expand screenshot','Збільшити знімок')} ↗</span></button>`;
-const viewer=`<dialog aria-label="ApexQuorum Overview"><div class="tools">
-<button id="fit">${t('Fit','Вмістити')}</button><button id="less" aria-label="−">−</button><output></output><button id="more" aria-label="+">+</button><button id="actual">100%</button><button id="close">${t('Close','Закрити')} ×</button></div>
-<div id="pan" tabindex="0"><img alt="" draggable="false"></div><div id="caption"></div></dialog>`;
+const screenshot=`<button class="screen" type="button" data-view aria-haspopup="dialog"><img src="screenshots/overview.png" alt="ApexQuorum · Divergence Field" width="3360" height="1880"></button>`;
+const viewer=`<dialog class="lightbox"><button type="button" aria-label="Close / Закрити" autofocus>×</button><img alt=""></dialog>`;
 const cases=[
  [t('Price change','Зміна ціни'),t('Was the discount approved?','Чи погодили знижку?'),
  t('An item listed at €120 sold for €12.','Товар за 120 € продали за 12 €.'),
@@ -43,13 +41,14 @@ function trace(c,i){
 }
 const demo=`<div class="demo"><div class="bar"><small>Divergence Field · Live Trace</small><em>${t('Example','Приклад')}</em></div>
 <div class="tabs">${cases.map((c,i)=>`<a href="#case-${i}">${c[0]}</a>`).join('')}</div>${cases.map(trace).join('')}</div>`;
-const contact=`<section class="contact" id="pilot"><div><small>${t('Pilot project','Пілотний проєкт')}</small><h2>${t('Start with one transaction.','Почнімо з однієї операції.')}</h2><p>${t('Tell us which systems you use and what you want to check. Leave out customer details, passwords and raw records.','Вкажіть, які системи використовуєте та що хочете перевірити. Не надсилайте особисті дані покупців, паролі чи первинні записи.')}</p>
+const contact=`<section class="contact" id="pilot"><div><small>${t('Pilot project','Пілотний проєкт')}</small><h2>${t('Start with one transaction.','Почнімо з однієї операції.')}</h2><p>${t('Tell us which systems you use and what you want to check.','Вкажіть, які системи використовуєте та що хочете перевірити.')}</p>
 <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></div>
 <form><label>${t('Company or name','Компанія або ім’я')}<input required maxlength="100" name="company" autocomplete="organization"></label>
 <label>${t('Work email','Робоча пошта')}<input required type="email" name="email" autocomplete="email"></label>
 <label>${t('Systems and question','Системи й запитання')}<textarea rows="3" required maxlength="500" name="case"></textarea></label>
+<p class="disclaimer">${t("Leave out customer details, passwords and raw records.","Не надсилайте особисті дані покупців, паролі чи первинні записи.")}</p>
 <button class="primary">${t('Open email draft','Відкрити чернетку листа')} ↗</button><p>${t('Send the draft in your email app.','Надішліть чернетку у своїй поштовій програмі.')}</p></form></section>`;
-const showcase=`<section class="showcase"><article class="feature"><div class="feature-title"><small>${t("Inside ApexQuorum","Усередині ApexQuorum")}</small><strong>Divergence Field</strong></div>${screenshot}<div class="explain"><small>${t("Evidence inspector","Інспектор доказів")}</small><h2>${t("What changed between two orders?","Що змінилося між замовленнями?")}</h2><p>${t("Select a sale in the queue. Find the price change between the two orders on the timeline.","Виберіть продаж у черзі. На шкалі знайдіть зміну ціни між двома замовленнями.")}</p><aside><b>${t("Check the records","Звірте записи")}</b><span class="check">${t("Do both orders list the same product ID? Compare the price per item, including any discount.","В обох замовленнях однаковий код товару? Порівняйте ціни за одиницю з урахуванням знижки.")}</span></aside>${link("cases.html","Explore other checks →","Інші перевірки →")}</div></article></section>`;
+const showcase=`<section class="showcase"><article class="feature"><div class="feature-title"><small>${t("ApexQuorum · Demo","ApexQuorum · Демо")}</small><strong>Divergence Field</strong></div>${screenshot}<div class="explain"><small>${t("Evidence inspector","Інспектор доказів")}</small><h2>${t("What changed between two orders?","Що змінилося між замовленнями?")}</h2><p>${t("Select a sale in the queue. Find the price change between the two orders on the timeline.","Виберіть продаж у черзі. На шкалі знайдіть зміну ціни між двома замовленнями.")}</p><aside><b>${t("Check the records","Звірте записи")}</b><span class="check">${t("Do both orders list the same product ID? Compare the price per item, including any discount.","В обох замовленнях однаковий код товару? Порівняйте ціни за одиницю з урахуванням знижки.")}</span></aside>${link("cases.html","Explore other checks →","Інші перевірки →")}</div></article></section>`;
 const home=`<section class="hero"><div class="pitch"><small>${t('Order & inventory checks','Перевірка замовлень і запасів')}</small>
 <h1>${t('Spot pricing and inventory mistakes.','Знаходьте помилки в цінах і складському обліку.')}</h1>
 <p>${t('A €120 item sells for €12. ApexQuorum brings the price change and the orders together. Check the time, the staff account on record and the agreed discount.','Товар за 120 € продали за 12 €. ApexQuorum показує зміну ціни поруч із замовленнями. Звірте час, обліковий запис працівника і погоджену знижку.')}</p>
@@ -60,7 +59,7 @@ ${showcase}${contact}`;
 const cards=items=>`<div class="cards">${items.map(([a,b,c,d])=>`<article><h2>${t(a,b)}</h2><p>${t(c,d)}</p></article>`).join('')}</div>`;
 const pages={index:home,
  cases:head('01 / '+t('Blind spots','Ризики'),'What can slip through?','Що можна пропустити?','Follow three sample transactions. The highlighted step deserves a closer look.','Три приклади операцій. Зверніть увагу на виділений крок.')+'<div class="cards">'+cases.map(trace).join('')+'</div>',
- console:head('02 / '+t('Console','Консоль'),'Review a sale across systems','Перевірте продаж у різних системах','Select the screenshot to zoom. This example shows two orders with a product edit between them.','Натисніть на знімок для збільшення. На прикладі видно два замовлення та зміну товару між ними.')+showcase+cards([
+ console:head('02 / '+t('Console','Консоль'),'Review a sale across systems','Перевірте продаж у різних системах','This example shows two orders with a product edit between them.','На прикладі видно два замовлення та зміну товару між ними.')+showcase+cards([
  ['1. Select a case','1. Виберіть справу','Start in the investigation queue. Check the store and time range.','У черзі розслідувань звірте магазин і період.'],
  ['2. Compare records','2. Звірте записи','Open the highlighted event and compare product identifiers, quantities and prices where available.','Відкрийте виділену подію. Звірте доступні ідентифікатори, кількість і ціни.'],
  ['3. Record the decision','3. Запишіть рішення','Leave a comment explaining what you verified and what remains unknown.','Поясніть у коментарі, що підтверджено і чого бракує.']]),
@@ -97,11 +96,21 @@ const questions=[
  'The product runs on your infrastructure. Your administrator manages access by organization and configures retention. Analysts record decisions. Use an auditor account for read-only checks and verify access before inviting reviewers.',
  'Продукт працює у вашій інфраструктурі. Адміністратор керує доступом за організаціями та строками зберігання. Аналітики фіксують рішення. Для читання використовуйте роль аудитора й перевірте доступ перед запрошенням колег.']
 ];
+questions.push(['May I use the ApexQuorum logo, screenshots or source code?', 'Чи можна використовувати логотип, знімки екрана або код ApexQuorum?',
+ 'You may share links to these pages. For permission to republish screenshots, use our logo or reuse site code, email contact@apexquorum.com with the material and intended use. Public access to the site does not grant a software licence. Legal exceptions and third-party licences still apply.',
+ 'Ви можете ділитися посиланнями на сторінки. Щоб отримати дозвіл на публікацію знімків, використання логотипа чи коду сайту, напишіть на contact@apexquorum.com та вкажіть матеріал і мету. Доступ до сайту не надає ліцензії на програму. Винятки за законом та ліцензії третіх осіб зберігають силу.']);
 pages.faq=head('05 / FAQ','Before you connect a system','Перед підключенням системи','What to send, how to check the results and what a warning means.','Які дані передавати, як звірити результат і що означає сигнал.')+
- questions.map(([a,b,c,d])=>`<details><summary>${t(a,b)}</summary><p>${t(c,d)}</p></details>`).join('\n');
+
+ questions.map(([a,b,c,d],i)=>`<details><summary>${t(a,b)}</summary><p>${t(c,d)}</p>${i===questions.length-1?link('rights.html','Read the terms of use','Умови використання'):''}</details>`).join('\n');
+pages.rights=head('ApexQuorum','Terms of use','Умови використання','You can browse this site, evaluate the product and share links to its pages.','Ви можете переглядати сайт, ознайомлюватися з продуктом і ділитися посиланнями на сторінки.')+
+ cards([
+ ['Website and brand','Сайт і бренд','The original text, code, graphics, screenshots and logo are reserved to their respective rights holders. Ask for written permission before copying, modifying, publishing or distributing these materials beyond the uses allowed here. Do not imply endorsement or present the ApexQuorum name or logo as your own.','Права на оригінальні тексти, код, графіку, знімки екрана й логотип належать відповідним правовласникам. Для копіювання, зміни, публікації чи поширення поза дозволеними тут межами зверніться по письмовий дозвіл. Не видавайте назву або логотип ApexQuorum за власні й не створюйте враження офіційного схвалення.'],
+ ['Software','Програма','The software is offered under a separate agreement. Viewing this site, its source or a product demonstration gives no permission to install, resell or distribute ApexQuorum.','Програму надають за окремою угодою. Перегляд сайту, його коду або демонстрації не надає дозволу встановлювати, перепродавати чи поширювати ApexQuorum.'],
+ ['Exceptions','Винятки','These terms preserve uses allowed by law, rights granted under GitHub’s terms for the public repository, and third-party licences. The Luna Obscura font is supplied under the SIL Open Font License 1.1.','Зберігаються права за законом, умови GitHub для публічного репозиторію та ліцензії третіх осіб. Шрифт Luna Obscura поширюється за SIL Open Font License 1.1.']])+
+ link('HS_LunaObscura-LICENSE.txt','Font licence','Ліцензія шрифту')+' · <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a>';
 for(const [key,body] of Object.entries(pages)){
  const links=nav.map(([id,en,uk])=>`<a href="${id}.html"${key===id?' aria-current="page"':''}>${t(en,uk)}</a>`).join('\n');
- const title=nav.find(([id])=>id===key)?.[1]||'Sales & inventory checks';
+ const title=nav.find(([id])=>id===key)?.[1]||(key==='rights'?'Terms of use':'Sales & inventory checks');
  writeFileSync(key+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} | ApexQuorum</title>
@@ -110,7 +119,7 @@ for(const [key,body] of Object.entries(pages)){
 <nav id="nav">${links}${pilot}</nav>
 <button id="lang" aria-label="English / Українська">UA</button><button id="menu" aria-label="Menu / Меню" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${body}
-${key==='index'?'':pilot}</main>
-<footer class="wrap">${brand}<small>© 2026 ApexQuorum</small><a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
+${key==='index'||key==='rights'?'':pilot}</main>
+<footer class="wrap">${brand}<div class="rights">© 2026 ApexQuorum · ${t("All rights reserved.","Усі права захищено.")} ${link("rights.html","Terms of use","Умови використання")}</div><a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
 ${body.includes('data-view')?viewer:''}</body></html>\n`);
 }

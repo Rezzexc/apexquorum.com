@@ -43,22 +43,7 @@ $('form')?.addEventListener('submit', event => {
 
 const dialog = $('dialog');
 if (dialog) {
-  const pan = $('#pan'), img = $('#pan img');
-  let scale = 0, drag;
-  const stops = [20,40,60,80,100,125,150,200];
-  function zoom(value) {
-    scale = value;
-    if (!img.naturalWidth) return;
-    const percent = scale || Math.min(100,100*pan.clientWidth/img.naturalWidth,100*pan.clientHeight/img.naturalHeight);
-    const x = (pan.scrollLeft+pan.clientWidth/2)/pan.scrollWidth;
-    const y = (pan.scrollTop+pan.clientHeight/2)/pan.scrollHeight;
-    img.style.width = img.naturalWidth*percent/100+'px';
-    pan.scrollLeft = x*pan.scrollWidth-pan.clientWidth/2;
-    pan.scrollTop = y*pan.scrollHeight-pan.clientHeight/2;
-    $('output').value = Math.round(percent)+'%';
-    $('#less').disabled = percent <= stops[0];
-    $('#more').disabled = percent >= stops.at(-1);
-  }
+  const img = dialog.querySelector('img');
   const showcase = $('.showcase');
   const first = showcase.querySelector('.feature');
   for (const item of productScreenshots) {
@@ -88,32 +73,10 @@ if (dialog) {
     if (!button) return;
     const source = button.querySelector('img');
     const heading = button.closest('.feature').querySelector('h2').innerText;
-    $('#caption').textContent = heading;
     img.alt = heading;
+    img.src = source.src;
     dialog.setAttribute('aria-label', heading);
     dialog.showModal();
-    img.onload = () => zoom(0);
-    img.src = source.src;
-    if (img.complete) zoom(0);
   };
-  $('#fit').onclick = () => zoom(0);
-  $('#actual').onclick = () => zoom(100);
-  $('#more').onclick = () => zoom(stops.find(n=>n>parseInt($('output').value)) || 200);
-  $('#less').onclick = () => zoom(stops.findLast(n=>n<parseInt($('output').value)) || 20);
-  $('#close').onclick = () => dialog.close();
-  dialog.onkeydown = e => {
-    if (e.ctrlKey || e.metaKey) return;
-    if (e.key === '+' || e.key === '=') $('#more').click();
-    if (e.key === '-') $('#less').click();
-  };
-  window.addEventListener('resize',()=>{ if(dialog.open && !scale) zoom(0); });
-  pan.onpointerdown = e => {
-    if(e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = [e.clientX + pan.scrollLeft,e.clientY + pan.scrollTop];
-    pan.setPointerCapture(e.pointerId);
-  };
-  pan.onpointermove = e => {
-    if (drag) pan.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);
-  };
-  pan.onlostpointercapture = () => { drag = null; };
+  dialog.onclick = () => dialog.close();
 }

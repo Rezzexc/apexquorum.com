@@ -1,0 +1,17 @@
+ApexQuorum — website terms of use
+Copyright © 2026. All rights reserved by the respective rights holders.
+
+You may view the website, share links and evaluate the product as presented.
+No other permission to reproduce, modify, distribute or republish original
+website code, text, screenshots, artwork or logos is granted. Do not use the
+name or logo to imply endorsement or pass them off as your own.
+
+These terms do not restrict rights under applicable law, GitHub's terms
+for public repositories or separate licences. Third-party material belongs
+to its respective owners. HS Luna Obscura is licensed under the SIL Open
+Font License 1.1 (see HS_LunaObscura-LICENSE.txt).
+
+This repository does not grant a licence to the ApexQuorum application.
+Use of that software is governed by a separate agreement.
+
+Permissions: contact@apexquorum.com
