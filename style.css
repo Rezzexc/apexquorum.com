@@ -296,10 +296,9 @@ dialog.img-viewer::backdrop {
 .viewer-stage {
   flex: 1;
   overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
   cursor: zoom-in;
 }
 .viewer-img {
@@ -308,16 +307,15 @@ dialog.img-viewer::backdrop {
   width: auto;
   height: auto;
   display: block;
+  margin: auto;
 }
 .viewer-stage.zoomed {
-  align-items: flex-start;
-  justify-content: flex-start;
   cursor: zoom-out;
 }
 .viewer-stage.zoomed .viewer-img {
   max-width: none;
   max-height: none;
-  width: 1440px;
+  width: 1680px;
 }
 
 /* FAQ Accordion */
