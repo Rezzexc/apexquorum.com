@@ -1,6 +1,12 @@
-// Add public demo images under screenshots/, then run node render.mjs.
-// Each translation contains a question, a task and an optional evidence check.
-const productScreenshots = [
+// Add public demo screenshots here, then run node render.mjs.
+export const productScreenshots = [
+  {
+    screen: 'Divergence Field',
+    file: 'overview.png',
+    en: ['What changed between two orders?', 'Find the catalog change between the two orders on the timeline.', 'Compare product IDs and unit prices, including any discount.'],
+    uk: ['Що змінилося між замовленнями?', 'На шкалі знайдіть зміну товару між двома замовленнями.', 'Порівняйте коди товарів і ціни за одиницю з урахуванням знижки.']
+  },
+
   {
     screen: 'SIGNAL',
     file: 'signal.png',

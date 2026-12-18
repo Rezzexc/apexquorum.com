@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order and inventory checks | ApexQuorum</title><meta name="description" content="Trace a price change between orders and check equipment handovers against approvals.">
+<link rel="canonical" href="https://apexquorum.com/en/">
+<link rel="alternate" hreflang="en" href="https://apexquorum.com/en/">
+<link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/">
+<link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://apexquorum.com/en/"><meta property="og:title" content="Order and inventory checks | ApexQuorum">
+<meta property="og:description" content="Trace a price change between orders and check equipment handovers against approvals."><meta property="og:image" content="https://apexquorum.com/screenshots/overview.png">
+<link rel="icon" href="../apexquorum.svg?v=67567d3c6492"><link rel="stylesheet" href="../style.css?v=e2f58319f19d"><script defer src="../app.js?v=7fc632a94783"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a>
+<nav id="nav"><a href="product-tour.html">Product Tour</a>
+<a href="use-cases.html">Use Cases</a>
+<a href="pricing.html">Pricing</a>
+<a href="faq.html">FAQ</a><a class="secondary" href="product-tour.html#demo">Demo</a><a class="primary" href="pricing.html#trial">Try free</a></nav>
+<a id="lang" hreflang="uk" href="../uk/index.html" aria-label="Українська">UK</a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><section class="hero"><div class="pitch"><small>Order & inventory checks</small>
+<h1>Spot pricing and inventory mistakes.</h1>
+<p>A €120 item sells for €12. ApexQuorum brings the price change and the orders together. Check the time, the staff account on record and the agreed discount.</p>
+
+<div class="actions"><a class="primary" href="pricing.html#trial">Try free for 14 days</a><a class="secondary" href="product-tour.html">How it works · 2 min</a></div>
+<p class="note">On your server. Trial access is arranged by email.</p></div>
+<div class="demo"><div class="bar"><small>Divergence Field · Live Trace</small><em>Example</em></div>
+<div class="tabs"><a href="#case-0">Price change</a><a href="#case-1">Equipment</a><a href="#case-2">Automation</a></div><article id="case-0" class="trace"><h3>Was the discount approved?</h3><p>An item listed at €120 sold for €12.</p>
+ <ol><li class=""><time>09:12:01</time><i></i><div><small>Store</small><b>Order #421 · €120</b><code>SKU 1842 · €120</code></div></li><li class="warn"><time>09:13:17</time><i></i><div><small>Catalog</small><b>Price cut by 90%</b><code>SKU 1842 · €120 → €12</code></div></li><li class=""><time>09:14:09</time><i></i><div><small>Store</small><b>Order #428 · €12</b><code>SKU 1842 · €12</code></div></li></ol>
+ <aside><b>What to check</b> The same item appears in both orders. Check the promotion terms and who changed the price before refunding or cancelling anything.</aside></article><article id="case-1" class="trace"><h3>Did the right laptop leave the warehouse?</h3><p>The approved laptop and the one issued have different asset tags.</p>
+ <ol><li class=""><time>11:08:21</time><i></i><div><small>Helpdesk</small><b>Laptop requested</b><code>IT-42 · LT-071</code></div></li><li class=""><time>11:13:05</time><i></i><div><small>Approval</small><b>LT-071 approved</b><code>IT-42 · AP-16 · LT-071</code></div></li><li class="warn"><time>11:19:37</time><i></i><div><small>Inventory</small><b>LT-087 issued</b><code>IT-42 · AP-16 · LT-087</code></div></li></ol>
+ <aside><b>What to check</b> Check the handover record and any approved substitution. A different tag could also indicate a recording error.</aside></article><article id="case-2" class="trace"><h3>Was the bulk update planned?</h3><p>A service account edited 40 products in one run.</p>
+ <ol><li class=""><time>02:00:00</time><i></i><div><small>Scheduler</small><b>Import started</b><code>Job 306 · sync-02</code></div></li><li class="warn"><time>02:01:04</time><i></i><div><small>API</small><b>40 products edited</b><code>Job 306 · 40 × update</code></div></li><li class=""><time>02:01:48</time><i></i><div><small>Catalog</small><b>Import completed</b><code>Job 306 · 40/40</code></div></li></ol>
+ <aside><b>What to check</b> Compare the job ID with the maintenance schedule. The volume alone cannot establish misuse.</aside></article></div></section><section class="showcase" id="demo"><article class="feature"><div class="feature-title"><small>ApexQuorum · Demo</small><strong>Divergence Field</strong></div>
+ <div class="frame"><div class="chrome" aria-hidden="true">● ● ●　 ApexQuorum / Divergence Field</div><div class="shot">
+ <button class="screen" type="button" data-view aria-haspopup="dialog"><img src="../screenshots/overview.png" alt="What changed between two orders?" width="3360" height="1880"></button>
+ <button class="pin" style="left:60%;top:48%" aria-label="The catalog update sits between the orders. Select it to see the evidence." aria-pressed="false">1</button><button class="pin" style="left:30%;top:61%" aria-label="The evidence strip shows how the records match. A shared product ID alone does not prove cause." aria-pressed="false">2</button></div></div>
+ <div class="explain"><small>Evidence inspector</small><h2>What changed between two orders?</h2><p>Find the catalog change between the two orders on the timeline.</p>
+ <aside><b>Check the records</b><span class="check" aria-live="polite">Compare product IDs and unit prices, including any discount.</span></aside></div></article><article class="feature"><div class="feature-title"><small>ApexQuorum · Demo</small><strong>SIGNAL</strong></div>
+ <div class="frame"><div class="chrome" aria-hidden="true">● ● ●　 ApexQuorum / SIGNAL</div><div class="shot">
+ <button class="screen" type="button" data-view aria-haspopup="dialog"><img src="../screenshots/signal.png" alt="What did the store record at 09:13?" width="3360" height="1880"></button>
+ <button class="pin" style="left:41%;top:53%" aria-label="The selected row is the catalog update at 09:13." aria-pressed="false">1</button><button class="pin" style="left:69%;top:65%" aria-label="Check the operator field. No verified identity was supplied in this example." aria-pressed="false">2</button></div></div>
+ <div class="explain"><small>Evidence inspector</small><h2>What did the store record at 09:13?</h2><p>Select the product update between the two orders. The inspector shows the source, time and outcome of the change.</p>
+ <aside><b>Check the records</b><span class="check" aria-live="polite">The update succeeded. The record does not identify the operator. Check the store’s audit log before assigning responsibility.</span></aside></div></article></section><section class="quiz"><div><small>Self-check</small><h2>Which processes need a closer look?</h2>
+<p>Select what applies to your business. Your answers stay in this browser.</p></div>
+<div><label><input type="checkbox"> Manual discounts at checkout</label><label><input type="checkbox"> More than one warehouse</label><label><input type="checkbox"> Service accounts or bots</label>
+<p aria-live="polite">Areas to review · <strong id="count">0</strong></p>
+<a class="" href="use-cases.html#audit">Request a free audit →</a></div></section></main>
+<footer class="wrap"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a><div class="rights"><a class="" href="performance-security.html">Performance & Security</a><a class="" href="legal.html">Legal & Compliance</a><br>© 2026 ApexQuorum · All rights reserved.</div>
+<a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
+<dialog class="lightbox"><button type="button" aria-label="Close / Закрити" autofocus>×</button><img alt=""></dialog></body></html>

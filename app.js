@@ -1,20 +1,19 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const legacy = new Map(Object.entries({
-  problem:'cases', preview:'console', benchmarks:'benchmarks', editions:'editions', faq:'faq'
+  problem:'use-cases',preview:'product-tour',benchmarks:'performance-security',
+  editions:'pricing',faq:'faq',pilot:'pricing.html#request'
 }));
 const destination = legacy.get(location.hash.slice(1));
-if (destination) location.replace(destination + '.html');
-
-function language(code) {
-  document.documentElement.lang = code === 'uk' ? 'uk' : 'en';
-  $('#lang').textContent = code === 'uk' ? 'EN' : 'UA';
+if (destination) {
+  const page = destination.includes('#') ? destination : destination + '.html';
+  location.replace(new URL('en/'+page,document.querySelector('script[src]').src));
 }
-try { language(localStorage.getItem('aq-language')); } catch { language('en'); }
-$('#lang').onclick = () => {
-  language(document.documentElement.lang === 'uk' ? 'en' : 'uk');
-  try { localStorage.setItem('aq-language',document.documentElement.lang); } catch {}
-};
+const localeLink = $('#lang');
+function syncAnchor() { localeLink.hash = location.hash; }
+syncAnchor();
+window.addEventListener('hashchange',syncAnchor);
+
 const menu = $('#menu');
 function expand(open) {
   menu.setAttribute('aria-expanded',String(open));
@@ -34,40 +33,51 @@ function showCase(active) {
 tabs.forEach(tab => tab.onclick = event => { event.preventDefault(); showCase(tab); });
 showCase(tabs.find(t => t.hash === location.hash) || tabs[0]);
 
-$('form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const body = ['company','email','case'].map(key => data.get(key)).join('\r\n');
-  location.href = 'mailto:contact@apexquorum.com?subject=ApexQuorum%20pilot&body=' + encodeURIComponent(body);
-});
 
+const checks = [...document.querySelectorAll('.quiz input')];
+if (checks.length) {
+  const count = () => { $('#count').textContent = checks.filter(box=>box.checked).length; };
+  checks.forEach(box=>box.addEventListener('change',count));
+  count();
+}
+const periods = document.querySelectorAll('[data-period]');
+for (const button of periods) button.onclick = () => {
+  for (const option of periods) option.setAttribute('aria-pressed',String(option===button));
+  for (const amount of document.querySelectorAll('[data-price]')) amount.hidden = amount.dataset.price !== button.dataset.period;
+};
+const form = $('form');
+if (form) {
+  const topic = form.elements.namedItem('topic');
+  if (!periods.length) topic.value = 'audit';
+  for(const option of topic.options){
+    const link = $('.topic-'+option.value);
+    if(link) link.onclick=()=>{topic.value=option.value;};
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = 'ApexQuorum · '+topic.selectedOptions[0].textContent;
+    const term = $('[data-period][aria-pressed=true]');
+    const lines = ['company','email','case'].map(key=>data.get(key));
+    if (term && topic.value==='license') lines.push(term.textContent);
+    location.href='mailto:contact@apexquorum.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
+  });
+}
+
+for(const feature of document.querySelectorAll('.feature')){
+  const check=feature.querySelector('.check');
+  const initial=check.textContent;
+  const pins=feature.querySelectorAll('.pin');
+  for(const pin of pins) pin.onclick=()=>{
+    const active=pin.getAttribute('aria-pressed')==='false';
+    for(const p of pins) p.setAttribute('aria-pressed',String(p===pin&&active));
+    check.textContent=active?pin.getAttribute('aria-label'):initial;
+  };
+}
 const dialog = $('dialog');
 if (dialog) {
   const img = dialog.querySelector('img');
   const showcase = $('.showcase');
-  const first = showcase.querySelector('.feature');
-  for (const item of productScreenshots) {
-    if (!/^[a-z0-9_.-]+[.](?:jpg|jpeg|png|webp|avif)$/i.test(item.file) || !item.en?.[1]) continue;
-    const row = first.cloneNode(true);
-    const preview = row.querySelector('img');
-    preview.removeAttribute('width');
-    preview.removeAttribute('height');
-    preview.alt = item.en[0];
-    row.querySelector('.feature-title strong').textContent = item.screen || 'ApexQuorum';
-    row.querySelector('a').remove();
-    for (const code of ['en','uk']) {
-      const [title,description,check] = item[code] || item.en;
-      row.querySelector('.check [lang='+code+']').textContent = check || item.en[2] || '';
-      row.querySelector('aside').hidden = !item.en[2];
-      row.querySelector('h2 [lang='+code+']').textContent = title;
-      row.querySelector('p [lang='+code+']').textContent = description;
-    }
-    row.hidden = true;
-    preview.onload = () => { row.hidden = false; };
-    preview.onerror = () => row.remove();
-    preview.src = 'screenshots/' + item.file;
-    showcase.append(row);
-  }
   showcase.onclick = event => {
     const button = event.target.closest('[data-view]');
     if (!button) return;

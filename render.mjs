@@ -1,22 +1,25 @@
 // Run node render.mjs after editing copy. The host serves plain HTML.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 // Invalidate cached assets independently on each static build.
 function asset(name) {
   const bytes = readFileSync(name);
   return name + '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0,12);
 }
-const t=(en,uk)=>`<span lang="en">${en}</span><span lang="uk">${uk}</span>`;
+import {productScreenshots} from './screenshots.js';
+const nav=[['product-tour','Product Tour','Як це працює'],['use-cases','Use Cases','Сценарії'],['pricing','Pricing','Тарифи'],['faq','FAQ','FAQ']];
+const aliases={console:'product-tour',cases:'use-cases',editions:'pricing',benchmarks:'performance-security',rights:'legal'};
+const site='https://apexquorum.com';
+const route=(lang,key)=>site+'/'+lang+'/'+(key==='index'?'':key);
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const logo=readFileSync('apexquorum.svg','utf8').trim().replace('<svg ','<svg class="brand-mark" aria-hidden="true" ');
+
+for(const lang of ['en','uk']){
+mkdirSync(lang,{recursive:true});
+const t=(en,uk)=>lang==='uk'?uk:en;
 const link=(href,en,uk,cls='')=>`<a class="${cls}" href="${href}">${t(en,uk)}</a>`;
-const nav=[
- ['cases','Blind Spots','Ризики'],['console','Console','Консоль'],['benchmarks','Benchmarks','Виміри'],
- ['editions','Editions','Редакції'],['faq','FAQ','Запитання']
-];
-const logo=readFileSync('apexquorum.svg','utf8').replace('width="240" height="240"','width="44" height="44"').replace('<svg ','<svg aria-hidden="true" ');
-const brand=`<a class="brand" href="index.html" aria-label="ApexQuorum">${logo}<span>PEXQUORUM</span></a>`;
-const pilot=link('index.html#pilot','Request a pilot','Замовити пілот','primary');
+const brand=`<a class="brand" href="index.html" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>`;
 const head=(label,en,uk,lead,leadUk)=>`<div class="intro"><small>${label}</small><h1>${t(en,uk)}</h1><p>${t(lead,leadUk)}</p></div>`;
-const screenshot=`<button class="screen" type="button" data-view aria-haspopup="dialog"><img src="screenshots/overview.png" alt="ApexQuorum · Divergence Field" width="3360" height="1880"></button>`;
 const viewer=`<dialog class="lightbox"><button type="button" aria-label="Close / Закрити" autofocus>×</button><img alt=""></dialog>`;
 const cases=[
  [t('Price change','Зміна ціни'),t('Was the discount approved?','Чи погодили знижку?'),
@@ -41,43 +44,103 @@ function trace(c,i){
 }
 const demo=`<div class="demo"><div class="bar"><small>Divergence Field · Live Trace</small><em>${t('Example','Приклад')}</em></div>
 <div class="tabs">${cases.map((c,i)=>`<a href="#case-${i}">${c[0]}</a>`).join('')}</div>${cases.map(trace).join('')}</div>`;
-const contact=`<section class="contact" id="pilot"><div><small>${t('Pilot project','Пілотний проєкт')}</small><h2>${t('Start with one transaction.','Почнімо з однієї операції.')}</h2><p>${t('Tell us which systems you use and what you want to check.','Вкажіть, які системи використовуєте та що хочете перевірити.')}</p>
+
+const request=link('pricing.html#trial','Try free','Спробувати безкоштовно','primary');
+const audit=link('#audit','Check your own process →','Перевірити свої процеси →','secondary');
+const contact=`<section class="contact" id="request"><div>
+<small>${t('Contact','Зв’язок')}</small><h2>${t('Send a request','Надіслати запит')}</h2>
+<p>${t('Tell us what you want to check. We’ll agree on scope and a start date by email.','Опишіть, що потрібно перевірити. Узгодимо обсяг роботи й дату початку поштою.')}</p>
 <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></div>
-<form><label>${t('Company or name','Компанія або ім’я')}<input required maxlength="100" name="company" autocomplete="organization"></label>
+<form><label>${t('Request type','Тип запиту')}<select name="topic">
+${[['trial','14-day trial','Пробний доступ на 14 днів'],['license','Business licence','Ліцензія Business'],['pilot','Enterprise pilot','Пілот Enterprise'],['audit','Express audit','Експрес-аудит']].map(([v,en,uk])=>`<option value="${v}">${t(en,uk)}</option>`).join('')}
+</select></label><label>${t('Company or name','Компанія або ім’я')}<input required maxlength="100" name="company" autocomplete="organization"></label>
 <label>${t('Work email','Робоча пошта')}<input required type="email" name="email" autocomplete="email"></label>
 <label>${t('Systems and question','Системи й запитання')}<textarea rows="3" required maxlength="500" name="case"></textarea></label>
 <p class="disclaimer">${t("Leave out customer details, passwords and raw records.","Не надсилайте особисті дані покупців, паролі чи первинні записи.")}</p>
 <button class="primary">${t('Open email draft','Відкрити чернетку листа')} ↗</button><p>${t('Send the draft in your email app.','Надішліть чернетку у своїй поштовій програмі.')}</p></form></section>`;
-const showcase=`<section class="showcase"><article class="feature"><div class="feature-title"><small>${t("ApexQuorum · Demo","ApexQuorum · Демо")}</small><strong>Divergence Field</strong></div>${screenshot}<div class="explain"><small>${t("Evidence inspector","Інспектор доказів")}</small><h2>${t("What changed between two orders?","Що змінилося між замовленнями?")}</h2><p>${t("Select a sale in the queue. Find the price change between the two orders on the timeline.","Виберіть продаж у черзі. На шкалі знайдіть зміну ціни між двома замовленнями.")}</p><aside><b>${t("Check the records","Звірте записи")}</b><span class="check">${t("Do both orders list the same product ID? Compare the price per item, including any discount.","В обох замовленнях однаковий код товару? Порівняйте ціни за одиницю з урахуванням знижки.")}</span></aside>${link("cases.html","Explore other checks →","Інші перевірки →")}</div></article></section>`;
+
+const auditBlock=`<section class="audit" id="audit"><div><small>${t('Express audit','Експрес-аудит')}</small>
+<h2>${t('Where might a loss go unnoticed?','Де можна пропустити втрати?')}</h2>
+<p>${t('Request a free review of seven days of sales or stock records. First we agree on the fields and a secure transfer method. We’ll report discrepancies and gaps in the data.','Запросіть безкоштовну перевірку продажів або складських операцій за сім днів. Спочатку узгодимо поля та захищений спосіб передавання. У звіті покажемо розбіжності й прогалини в даних.')}</p></div>
+${link('#request','Request express audit','Замовити експрес-аудит','primary topic-audit')}</section>`;
+const quiz=`<section class="quiz"><div><small>${t('Self-check','Самоперевірка')}</small><h2>${t('Which processes need a closer look?','Які процеси варто перевірити?')}</h2>
+<p>${t('Select what applies to your business. Your answers stay in this browser.','Позначте, що є у вашій компанії. Відповіді залишаються у браузері.')}</p></div>
+<div>${[['Manual discounts at checkout','Ручні знижки на касі'],['More than one warehouse','Понад один склад'],['Service accounts or bots','Сервісні акаунти чи боти']].map(([en,uk])=>`<label><input type="checkbox"> ${t(en,uk)}</label>`).join('')}
+<p aria-live="polite">${t('Areas to review','Зон для перевірки')} · <strong id="count">0</strong></p>
+${link('use-cases.html#audit','Request a free audit →','Запросити безкоштовний аудит →')}</div></section>`;
+function feature({screen,file,en,uk},index){
+ const [heading,task,check]=t(en,uk);
+ const notes=index===0?[
+  [60,48,t('The catalog update sits between the orders. Select it to see the evidence.','Між замовленнями видно зміну товару. Виберіть її для перегляду доказів.')],
+  [30,61,t('The evidence strip shows how the records match. A shared product ID alone does not prove cause.','Під графіком видно підставу зв’язку. Спільний код товару сам по собі не доводить причину.')]]:[
+  [41,53,t('The selected row is the catalog update at 09:13.','Вибрано зміну товару о 09:13.')],
+  [69,65,t('Check the operator field. No verified identity was supplied in this example.','Перевірте поле виконавця. Тут підтвердженої особи немає.')]];
+ return `<article class="feature"><div class="feature-title"><small>ApexQuorum · ${t('Demo','Демо')}</small><strong>${screen}</strong></div>
+ <div class="frame"><div class="chrome" aria-hidden="true">● ● ●　 ApexQuorum / ${screen}</div><div class="shot">
+ <button class="screen" type="button" data-view aria-haspopup="dialog"><img src="screenshots/${file}" alt="${esc(heading)}" width="3360" height="1880"></button>
+ ${index>1?'':notes.map(([x,y,n],i)=>`<button class="pin" style="left:${x}%;top:${y}%" aria-label="${esc(n)}" aria-pressed="false">${i+1}</button>`).join('')}</div></div>
+ <div class="explain"><small>${t('Evidence inspector','Інспектор доказів')}</small><h2>${heading}</h2><p>${task}</p>
+ <aside><b>${t('Check the records','Звірте записи')}</b><span class="check" aria-live="polite">${check}</span></aside></div></article>`;
+}
+const showcase='<section class="showcase" id="demo">'+productScreenshots.map(feature).join('')+'</section>';
 const home=`<section class="hero"><div class="pitch"><small>${t('Order & inventory checks','Перевірка замовлень і запасів')}</small>
 <h1>${t('Spot pricing and inventory mistakes.','Знаходьте помилки в цінах і складському обліку.')}</h1>
 <p>${t('A €120 item sells for €12. ApexQuorum brings the price change and the orders together. Check the time, the staff account on record and the agreed discount.','Товар за 120 € продали за 12 €. ApexQuorum показує зміну ціни поруч із замовленнями. Звірте час, обліковий запис працівника і погоджену знижку.')}</p>
-<div class="actions">${link('console.html','See the console ↗','Відкрити консоль ↗','primary')}${pilot.replace('primary','secondary')}</div>
-<p class="note">${t('Runs on your servers. Your team decides what to do.','Працює на ваших серверах. Рішення ухвалює ваша команда.')}</p></div>
-${demo}</section>
-${showcase}${contact}`;
+
+<div class="actions">${link('pricing.html#trial','Try free for 14 days','Спробувати безкоштовно на 14 днів','primary')}${link('product-tour.html','How it works · 2 min','Як це працює · 2 хв','secondary')}</div>
+<p class="note">${t('On your server. Trial access is arranged by email.','На вашому сервері. Пробний доступ узгоджуємо поштою.')}</p></div>
+${demo}</section>${showcase}${quiz}`;
 const cards=items=>`<div class="cards">${items.map(([a,b,c,d])=>`<article><h2>${t(a,b)}</h2><p>${t(c,d)}</p></article>`).join('')}</div>`;
 const pages={index:home,
- cases:head('01 / '+t('Blind spots','Ризики'),'What can slip through?','Що можна пропустити?','Follow three sample transactions. The highlighted step deserves a closer look.','Три приклади операцій. Зверніть увагу на виділений крок.')+'<div class="cards">'+cases.map(trace).join('')+'</div>',
- console:head('02 / '+t('Console','Консоль'),'Review a sale across systems','Перевірте продаж у різних системах','This example shows two orders with a product edit between them.','На прикладі видно два замовлення та зміну товару між ними.')+showcase+cards([
- ['1. Select a case','1. Виберіть справу','Start in the investigation queue. Check the store and time range.','У черзі розслідувань звірте магазин і період.'],
+
+ 'use-cases':head(t('Use cases','Сценарії контролю'),'Where can mistakes slip through?','Де можна пропустити помилку?','Compare prices, equipment handovers and automated changes.','Зіставте ціни, видачу обладнання й автоматичні зміни.')+audit+'<div class="cards">'+cases.map(trace).join('')+'</div>'+auditBlock+contact,
+ 'product-tour':head(t('Product tour','Огляд платформи'),'Follow a price change','Простежте зміну ціни','Select the numbered markers to explore the records. Click either screen for a closer look.','Виберіть номер, щоб розібрати запис. Натисніть на екран для детального перегляду.')+showcase+cards([
+['1. Select a case','1. Виберіть справу','Start in the investigation queue. Check the store and time range.','У черзі розслідувань звірте магазин і період.'],
  ['2. Compare records','2. Звірте записи','Open the highlighted event and compare product identifiers, quantities and prices where available.','Відкрийте виділену подію. Звірте доступні ідентифікатори, кількість і ціни.'],
- ['3. Record the decision','3. Запишіть рішення','Leave a comment explaining what you verified and what remains unknown.','Поясніть у коментарі, що підтверджено і чого бракує.']]),
- benchmarks:head('03 / '+t('Benchmarks','Виміри'),'How quickly did events appear?','Як швидко з’явилися події?','One 60-second test on a local installation with a single sender and one organization.','Локальне випробування протягом 60 секунд з одним відправником в одній організації.')+cards([
+ ['3. Record the decision','3. Запишіть рішення','Leave a comment explaining what you verified and what remains unknown.','Поясніть у коментарі, що підтверджено і чого бракує.']])+link('use-cases.html','Explore use cases →','Переглянути сценарії →'),
+'performance-security':head(t('Performance & security','Архітектура та безпека'),'How quickly did events appear?','Як швидко з’явилися події?','One 60-second test on a local installation with a single sender and one organization.','Локальне випробування протягом 60 секунд з одним відправником в одній організації.')+cards([
  ['3,000 / 3,000','3 000 / 3 000','Signed sign-in events received and found in the event log. Ten events every 200 ms.','Підписані події входу прийнято й знайдено в журналі. По 10 подій кожні 200 мс.'],
  ['424 ms','424 мс','Median time from receipt to discovery through the event log API.','Медіана часу від приймання до виявлення через API журналу.'],
  ['791 ms','791 мс','95% of events were found within this time, including the polling interval.','За цей час знайдено 95% подій з урахуванням інтервалу опитування.']])+
- `<p>${t('AMD Ryzen 5 5600X · Docker 29.9.2 · 12 logical CPUs · 15.58 GiB. Polling every 800 ms after each response. The request limit was raised from 120 to 400 per minute. These results exclude browser rendering and completion of checks. Test your own volume before rollout.','AMD Ryzen 5 5600X · Docker 29.9.2 · 12 логічних процесорів · 15,58 ГіБ. Опитування через 800 мс після відповіді. Ліміт підвищено зі 120 до 400 запитів за хвилину. Час показу в браузері та завершення перевірок не вимірювали. До запуску перевірте власне навантаження.')}</p>`,
- editions:head('04 / '+t('Editions','Редакції'),'Which edition fits your team?','Яка редакція підійде команді?','Choose by the number of systems and the decisions your team needs to document.','Врахуйте кількість систем і рішення, які команді потрібно документувати.')+cards([
- ['Core','Core','Up to two applications per organization and up to 30 days of retention. Check price changes, equipment handovers and activity in the event log.','До двох систем на організацію та до 30 днів зберігання. Перевіряйте зміни цін, видачу обладнання та журнал подій.'],
- ['Enterprise','Enterprise','For more systems, cost and approval checks, model calibration, notifications and audited report exports. Each check needs the relevant source fields.','Більше систем, перевірки собівартості й погоджень, калібрування моделей, сповіщення та експорт зі слідом аудиту. Для кожної перевірки потрібні відповідні дані.']])};
+ `<p>${t('AMD Ryzen 5 5600X · Docker 29.9.2 · 12 logical CPUs · 15.58 GiB. Polling every 800 ms after each response. The request limit was raised from 120 to 400 per minute. These results exclude browser rendering and completion of checks. Test your own volume before rollout.','AMD Ryzen 5 5600X · Docker 29.9.2 · 12 логічних процесорів · 15,58 ГіБ. Опитування через 800 мс після відповіді. Ліміт підвищено зі 120 до 400 запитів за хвилину. Час показу в браузері та завершення перевірок не вимірювали. До запуску перевірте власне навантаження.')}</p>`+cards([
+ ['Deployment','Розгортання','Install on your infrastructure with Docker Compose and configure TLS before connecting sources.','Встановіть систему у своїй інфраструктурі через Docker Compose та налаштуйте TLS перед підключенням джерел.'],
+ ['Access and audit','Доступ і аудит','Assign roles per organization. Keep integration keys separate and check export records in the audit log.','Призначайте ролі за організаціями. Зберігайте ключі інтеграцій окремо й контролюйте експорт у журналі аудиту.']])};
 
-
-const questions=[
+const payment=[
+ ['When does my trial start?','Коли починається пробний період?','Request access by email. We agree on installation and the start date first. The trial runs for 14 days from that date. There is no automatic charge.','Подайте заявку поштою. Узгодимо встановлення й дату початку. Від цієї дати відраховуємо 14 днів. Автоматичного списання немає.'],
+ ['How do I pay?','Як оплатити?','Request a quote before ordering. We confirm the scope, taxes, installation costs and billing period before issuing an invoice. The website does not collect card details.','Запросіть пропозицію. Перед виставленням рахунку узгодимо обсяг, податки, вартість встановлення та період оплати. Сайт не збирає дані карток.'],
+ ['Where will our data stay?','Де залишаються наші дані?','The installation runs on your server. Send no records in the request. Agree separately on any sample for an audit.','Система працює на вашому сервері. Не додавайте записи до заявки. Вибірку для аудиту узгоджуйте окремо.']
+];
+const answer=([a,b,c,d])=>`<details><summary>${t(a,b)}</summary><p>${t(c,d)}</p></details>`;
+const plans=[
+ ['Starter',99,'trial',t('Small shops · 1–2 locations','Малий бізнес · 1–2 точки'),[t('Up to two source systems','До двох систем'),t('Prices, orders and stock changes','Ціни, замовлення та зміни залишків'),t('Local installation','Локальне встановлення')],t('Request 14 days free','Запросити 14 днів безкоштовно')],
+ ['Business',299,'license',t('Retail chains and warehouses','Мережі та склади'),[t('ERP integrations by agreement','Інтеграції з ERP за узгодженням'),t('Evidence Inspector and case reviews','Інспектор доказів і розслідування'),t('Report exports with an audit log','Експорт звітів із журналом аудиту')],t('Request a licence','Оформити ліцензію')],
+ ['Enterprise',null,'pilot',t('Large organizations','Великі компанії'),[t('Custom checks and connectors','Індивідуальні перевірки й інтеграції'),t('Named technical contact','Виділений технічний фахівець'),t('Server count and SLA by agreement','Кількість серверів і SLA за угодою')],t('Request a pilot','Замовити пілотне впровадження')]
+];
+const money=n=>new Intl.NumberFormat(t('en-IE','uk-UA'),{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2}).format(n);
+const comparison=[
+ [t('Connected systems','Підключені системи'),'1–2',t('By scope','За обсягом'),t('By contract','За договором')],
+ [t('Price and order checks','Ціни й замовлення'), '✓','✓','✓'],
+ [t('Case reviews','Розслідування'),'✓','✓','✓'],
+ [t('Audited exports','Експорт з аудитом'),'—','✓','✓'],
+ [t('Custom controls and SLA','Власні правила та SLA'),'—','—',t('By contract','За договором')]
+];
+pages.pricing=head(t('Pricing','Тарифи та ліцензії'),'Choose a plan for your business','Оберіть тариф для вашої компанії','Indicative prices per organization. We confirm the final terms before installation.','Орієнтовні ціни за організацію. Остаточні умови узгоджуємо до встановлення.')+
+`<section id="trial"><p>${t('The free 14-day trial starts on an agreed date after setup. Request it below.','Безкоштовні 14 днів починаються в узгоджену дату після налаштування. Залиште заявку нижче.')}</p>
+<div class="billing"><button aria-pressed="true" data-period="month">${t('Monthly','Щомісячно')}</button><button aria-pressed="false" data-period="year">${t('Yearly · save 20%','Щорічно · −20%')}</button></div>
+<div class="cards plans" aria-live="polite">${plans.map(([name,price,action,who,items,cta])=>`
+<article><small>${who}</small><h2>${name}</h2>
+<div class="price">${price?`<span data-price="month">${money(price)} ${t('/ month','/ міс.')}</span><span data-price="year" hidden>${money(price*96/10)} ${t('/ year','/ рік')}</span>`:t('Custom quote','Індивідуально')}</div>
+<ul>${items.map(item=>'<li>'+item+'</li>').join('')}</ul><a class="${action==='license'?'primary':'secondary'} topic-${action}" href="#request">${cta}</a></article>`).join('')}</div></section>
+<div class="comparison" tabindex="0"><table><caption>${t('Compare plans','Порівняння тарифів')}</caption>
+<thead><tr><th>${t('Features','Можливості')}</th><th>Starter</th><th>Business</th><th>Enterprise</th></tr></thead>
+<tbody>${comparison.map(([title,...row])=>`<tr><th scope="row">${title}</th>${row.map(cell=>'<td>'+cell+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+${payment.map(answer).join('')}${auditBlock}${contact}`;
+const questions=[...payment,
  ['Will a warning stop an order?', 'Чи зупинить сигнал замовлення?',
  'No. ApexQuorum records what happened. Check the order, price history and promotion dates. If you need to cancel a sale, use your store system.',
  'Ні. ApexQuorum фіксує події. Звірте замовлення, історію ціни й дати акції. Для скасування продажу скористайтеся системою магазину.'],
- ['What can we check in a pilot?', 'Що перевірити під час пілоту?',
+ ['What can we check in a trial?', 'Що перевірити під час пробного періоду?',
  'Pick a completed order and a known price edit. Send both from a test store with the same product ID. Compare the times, amounts and account IDs in the console with the originals. Repeat with a different product to check for false matches.',
  'Виберіть виконане замовлення й відому зміну ціни. Надішліть обидва записи з тестового магазину з однаковим кодом товару. Звірте час, суми та облікові записи з оригіналами. Повторіть з іншим товаром, щоб перевірити хибні збіги.'],
  ['Can we use our existing software?', 'Чи можна залишити наші програми?',
@@ -99,27 +162,53 @@ const questions=[
 questions.push(['May I use the ApexQuorum logo, screenshots or source code?', 'Чи можна використовувати логотип, знімки екрана або код ApexQuorum?',
  'You may share links to these pages. For permission to republish screenshots, use our logo or reuse site code, email contact@apexquorum.com with the material and intended use. Public access to the site does not grant a software licence. Legal exceptions and third-party licences still apply.',
  'Ви можете ділитися посиланнями на сторінки. Щоб отримати дозвіл на публікацію знімків, використання логотипа чи коду сайту, напишіть на contact@apexquorum.com та вкажіть матеріал і мету. Доступ до сайту не надає ліцензії на програму. Винятки за законом та ліцензії третіх осіб зберігають силу.']);
-pages.faq=head('05 / FAQ','Before you connect a system','Перед підключенням системи','What to send, how to check the results and what a warning means.','Які дані передавати, як звірити результат і що означає сигнал.')+
+pages.faq=head('FAQ','Before you connect a system','Перед підключенням системи','What to send, how to check the results and what a warning means.','Які дані передавати, як звірити результат і що означає сигнал.')+
 
- questions.map(([a,b,c,d],i)=>`<details><summary>${t(a,b)}</summary><p>${t(c,d)}</p>${i===questions.length-1?link('rights.html','Read the terms of use','Умови використання'):''}</details>`).join('\n');
-pages.rights=head('ApexQuorum','Terms of use','Умови використання','You can browse this site, evaluate the product and share links to its pages.','Ви можете переглядати сайт, ознайомлюватися з продуктом і ділитися посиланнями на сторінки.')+
+ questions.map(([a,b,c,d],i)=>`<details><summary>${t(a,b)}</summary><p>${t(c,d)}</p>${i===questions.length-1?link('legal.html','Read the terms of use','Умови використання'):''}</details>`).join('\n');
+pages.legal=head('ApexQuorum','Terms of use','Умови використання','You can browse this site, evaluate the product and share links to its pages.','Ви можете переглядати сайт, ознайомлюватися з продуктом і ділитися посиланнями на сторінки.')+
  cards([
  ['Website and brand','Сайт і бренд','The original text, code, graphics, screenshots and logo are reserved to their respective rights holders. Ask for written permission before copying, modifying, publishing or distributing these materials beyond the uses allowed here. Do not imply endorsement or present the ApexQuorum name or logo as your own.','Права на оригінальні тексти, код, графіку, знімки екрана й логотип належать відповідним правовласникам. Для копіювання, зміни, публікації чи поширення поза дозволеними тут межами зверніться по письмовий дозвіл. Не видавайте назву або логотип ApexQuorum за власні й не створюйте враження офіційного схвалення.'],
  ['Software','Програма','The software is offered under a separate agreement. Viewing this site, its source or a product demonstration gives no permission to install, resell or distribute ApexQuorum.','Програму надають за окремою угодою. Перегляд сайту, його коду або демонстрації не надає дозволу встановлювати, перепродавати чи поширювати ApexQuorum.'],
  ['Exceptions','Винятки','These terms preserve uses allowed by law, rights granted under GitHub’s terms for the public repository, and third-party licences. The Luna Obscura font is supplied under the SIL Open Font License 1.1.','Зберігаються права за законом, умови GitHub для публічного репозиторію та ліцензії третіх осіб. Шрифт Luna Obscura поширюється за SIL Open Font License 1.1.']])+
  link('HS_LunaObscura-LICENSE.txt','Font licence','Ліцензія шрифту')+' · <a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a>';
+
+const meta={
+ index:[t('Order and inventory checks','Контроль замовлень і запасів'),t('Trace a price change between orders and check equipment handovers against approvals.','Звірте зміну ціни між замовленнями та перевірте видачу обладнання за погодженням.')],
+ 'product-tour':[t('Product Tour','Огляд платформи'),t('Explore the timeline and inspect a store event in SIGNAL.','Перегляньте шкалу часу й відкрийте подію магазину в SIGNAL.')],
+ 'use-cases':[t('Use Cases','Сценарії контролю'),t('Check price changes, substitutions and automated updates.','Перевірте зміни цін, заміни обладнання й автоматичні оновлення.')],
+ pricing:[t('Pricing','Тарифи та ліцензії'),t('Compare Starter, Business and Enterprise plans and request a trial.','Порівняйте Starter, Business і Enterprise та подайте заявку на пробний період.')],
+ faq:['FAQ',t('Answers about installation, trials, data and permissions.','Встановлення, пробний доступ, дані й дозволи.')],
+ 'performance-security':[t('Performance & Security','Архітектура та безпека'),t('Review deployment options, access controls and measured delivery times.','Перегляньте умови розгортання, контроль доступу й виміряний час доставки.')],
+ legal:[t('Legal & Compliance','Правова інформація'),t('Website terms, permissions and third-party licences.','Умови використання сайту, дозволи та ліцензії третіх осіб.')]
+};
 for(const [key,body] of Object.entries(pages)){
  const links=nav.map(([id,en,uk])=>`<a href="${id}.html"${key===id?' aria-current="page"':''}>${t(en,uk)}</a>`).join('\n');
- const title=nav.find(([id])=>id===key)?.[1]||(key==='rights'?'Terms of use':'Sales & inventory checks');
- writeFileSync(key+'.html',`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | ApexQuorum</title>
-<link rel="icon" href="apexquorum.svg"><link rel="stylesheet" href="${asset('style.css')}">${body.includes("data-view")?'<script defer src="'+asset('screenshots.js')+'"></script>':''}<script defer src="${asset('app.js')}"></script></head>
+ const [title,description]=meta[key];
+ const url=route(lang,key);
+ const other=t('uk','en');
+ const html=`<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} | ApexQuorum</title><meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+${['en','uk','x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${route(code==='uk'?'uk':'en',key)}">`).join('\n')}
+<meta property="og:type" content="website"><meta property="og:locale" content="${t('en_GB','uk_UA')}">
+<meta property="og:url" content="${url}"><meta property="og:title" content="${title} | ApexQuorum">
+<meta property="og:description" content="${description}"><meta property="og:image" content="${site}/screenshots/overview.png">
+<link rel="icon" href="${asset('apexquorum.svg')}"><link rel="stylesheet" href="${asset('style.css')}"><script defer src="${asset('app.js')}"></script></head>
 <body><header><div class="wrap top">${brand}
-<nav id="nav">${links}${pilot}</nav>
-<button id="lang" aria-label="English / Українська">UA</button><button id="menu" aria-label="Menu / Меню" aria-controls="nav" aria-expanded="false">☰</button></div></header>
-<main class="wrap">${body}
-${key==='index'||key==='rights'?'':pilot}</main>
-<footer class="wrap">${brand}<div class="rights">© 2026 ApexQuorum · ${t("All rights reserved.","Усі права захищено.")} ${link("rights.html","Terms of use","Умови використання")}</div><a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
-${body.includes('data-view')?viewer:''}</body></html>\n`);
+<nav id="nav">${links}${link('product-tour.html#demo','Demo','Демо','secondary')}${request}</nav>
+<a id="lang" hreflang="${other}" href="../${other}/${key}.html" aria-label="${t('Українська','English')}">${other.toUpperCase()}</a>
+<button id="menu" aria-label="${t('Menu','Меню')}" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap">${body}</main>
+<footer class="wrap">${brand}<div class="rights">${link('performance-security.html','Performance & Security','Архітектура та безпека')}${link('legal.html','Legal & Compliance','Правова інформація')}<br>© 2026 ApexQuorum · ${t('All rights reserved.','Усі права захищено.')}</div>
+<a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
+${body.includes('data-view')?viewer:''}</body></html>\n`;
+ const localized=html.replace(/(src|href)="(screenshots\/|style\.css|app\.js|apexquorum\.svg|HS_Luna)/g,'$1="../$2');
+ writeFileSync(lang+'/'+key+'.html',localized);
+ if(lang==='en' && key==='index')writeFileSync('index.html',html.replaceAll('../uk/','uk/').replace(/href="(index|product-tour|use-cases|faq|pricing|performance-security|legal)\.html/g,'href="en/$1.html'));
+}
+}
+for(const [old,key] of Object.entries({...aliases,...Object.fromEntries([...nav.map(([id])=>id),'legal','performance-security'].map(id=>[id,id]))})){
+ const target='en/'+key+'.html';
+ writeFileSync(old+'.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ApexQuorum</title><link rel="canonical" href="${route('en',key)}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><a href="${target}">ApexQuorum</a></body></html>\n`);
 }
