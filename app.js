@@ -47,3 +47,21 @@ if (dialog) {
   };
   dialog.onclick = () => dialog.close();
 }
+
+// This flag only changes the link. The portal verifies its own HttpOnly cookie.
+const profile = document.querySelector('.login');
+const originalLabel = profile.textContent;
+function syncProfile(){
+ const active = document.cookie.split(';').some(pair=>pair.trim()==='aq_auth=1');
+ const title = active ? profile.dataset.profile : originalLabel;
+ profile.title=title;
+ profile.setAttribute('aria-label',title);
+ profile.classList.toggle('signed',active);
+ if(active){
+   profile.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>';
+ }else profile.textContent=originalLabel;
+}
+syncProfile();
+window.addEventListener('focus',syncProfile);
+window.addEventListener('pageshow',syncProfile);
+document.addEventListener('visibilitychange',syncProfile);

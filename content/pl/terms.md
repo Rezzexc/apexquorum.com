@@ -1,8 +1,10 @@
 # Warunki korzystania
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Obowiązuje od 2026-12-24
+
+ApexQuorum to autorskie oprogramowanie Oleksandra Novozhylova chronione prawem autorskim. Jest to produkt B2B do użytku komercyjnego przez osoby prawne i przedsiębiorców.
 
 ## Licencja
 

@@ -6,7 +6,7 @@ Prévoyez Node.js 24, Docker avec Compose 2.24.4 ou version ultérieure, des cer
 
 [Essayer gratuitement pendant 14 jours](https://account.apexquorum.com) Votre clé d’essai Business est délivrée automatiquement à l’inscription. Téléchargez le kit et vérifiez sa signature et ses images selon le guide fourni.
 
-Si le kit ne figure pas dans votre compte, demandez la version Sandbox à support@apexquorum.com.
+Si le kit ne figure pas dans votre compte, demandez la version d’essai à support@apexquorum.com.
 
 ## 2. Préparez un serveur neuf
 

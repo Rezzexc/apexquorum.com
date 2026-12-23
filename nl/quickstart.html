@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart">
 <link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart">
 <link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart">
-<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=e15736313d8a"><script defer src="/app.js?v=b535f5c8da70"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="/nl/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
   <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
@@ -17,10 +17,10 @@
 </svg><span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav"><a href="/nl/pricing">Prijzen</a><a href="/nl/quickstart" aria-current="page">Snelstart</a><a href="/nl/faq">FAQ</a></nav>
 <select id="lang" aria-label="Taal"><option value="/en/quickstart">EN</option><option value="/uk/quickstart">UK</option><option value="/de/quickstart">DE</option><option value="/fr/quickstart">FR</option><option value="/nl/quickstart" selected>NL</option><option value="/pl/quickstart">PL</option></select>
-<a class="secondary login" href="https://account.apexquorum.com">Inloggen</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
-<main class="wrap"><article class="reading"><h1>Snel aan de slag</h1><p>Zorg voor Node.js 24, Docker met Compose 2.24.4 of hoger, vertrouwde TLS-certificaten en ruimte voor images, databaselogboeken en back-ups.</p><p class="note">Testomgeving. Sleutels werken alleen in de Sandbox-versie.</p>
+<a class="secondary login" data-profile="Account" href="https://account.apexquorum.com">Inloggen</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><article class="reading"><h1>Snel aan de slag</h1><p>Zorg voor Node.js 24, Docker met Compose 2.24.4 of hoger, vertrouwde TLS-certificaten en ruimte voor images, databaselogboeken en back-ups.</p>
     <section><h2>1. Maak een account aan</h2><p><a href="https://account.apexquorum.com">14 dagen gratis proberen</a> Na registratie krijgt u automatisch de proefsleutel voor Business. Download het pakket en controleer de handtekening en images volgens de meegeleverde instructies.</p>
-<p>Ontbreekt het pakket in uw account? Vraag de Sandbox-versie aan via <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Bereid een nieuwe server voor</h2><p>Laad de images. Voer deze opdrachten één keer uit in de pakketmap. Beperk de toegang tot <code>.local/distribution</code>. Controleer de certificaatnamen en de vertrouwensketen.</p>
+<p>Ontbreekt het pakket in uw account? Vraag de proefversie aan via <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Bereid een nieuwe server voor</h2><p>Laad de images. Voer deze opdrachten één keer uit in de pakketmap. Beperk de toegang tot <code>.local/distribution</code>. Controleer de certificaatnamen en de vertrouwensketen.</p>
 <pre><code>node scripts/init-distribution.mjs
 node scripts/init-tls.mjs</code></pre></section><section><h2>3. Start de diensten</h2><p>Gebruik voor lokale toegang deze opdracht. Open https://127.0.0.1:24332 met een vertrouwd certificaat.</p>
 <pre><code>docker compose up -d --no-build --pull never
@@ -34,5 +34,5 @@ docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
 <p>Meld u als admin aan met het wachtwoord uit dit bestand. Wijzig het en meld u opnieuw aan. De installatie-eigenaar voert de sleutel in of kiest het ondertekende bestand. Vul voor online activering de volledige HTTPS-URL van de activeringsdienst in bij <code>AQ_ACTIVATION_URL</code>.</p>
 <p>Vóór activering zijn alleen oefengegevens beschikbaar. Maak een organisatie aan, kies de gewenste pakketten en controleer in AIS Bridge per bron één ondertekende gebeurtenis.</p>
 <pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
-<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
 <a href="/nl/terms">Gebruiksvoorwaarden</a><a href="/nl/privacy">Privacyverklaring</a><a href="/nl/refund">Terugbetalingsvoorwaarden</a></footer></body></html>

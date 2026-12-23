@@ -6,7 +6,7 @@ Przygotuj Node.js 24, Docker z Compose w wersji co najmniej 2.24.4, zaufane cert
 
 [Wypróbuj bezpłatnie przez 14 dni](https://account.apexquorum.com) Po rejestracji automatycznie otrzymasz klucz próbny Business. Pobierz pakiet i sprawdź podpis oraz obrazy zgodnie z dołączoną instrukcją.
 
-Jeśli w panelu nie ma pakietu, poproś o wersję Sandbox pod adresem support@apexquorum.com.
+Jeśli w panelu nie ma pakietu, poproś o wersję próbną pod adresem support@apexquorum.com.
 
 ## 2. Przygotuj nowy serwer
 

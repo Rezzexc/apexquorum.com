@@ -1,16 +1,18 @@
 # Erstattungsbedingungen
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Gültig ab 2026-12-24
 
 ## Vor dem Kauf
 
-[Business 14 Tage kostenlos testen](https://account.apexquorum.com). Pro Installation ist ein Test möglich. Daraus ergibt sich keine zusätzliche Erstattungsfrist nach dem Kauf.
+[Business 14 Tage kostenlos testen](https://account.apexquorum.com) und prüfen Sie vor dem Kauf die Kompatibilität in Ihrer Umgebung. Nur für Geschäftskunden. Ein Test pro Installation.
 
 ## Bezahlte Bestellungen
 
-Für Paddle-Käufe gelten die [Paddle-Richtlinie](https://www.paddle.com/legal/refund-policy) und zwingende gesetzliche Rechte. Wir gewähren keine zusätzliche bedingungslose Erstattung. Paddle kann im Einzelfall eine Erstattung gewähren. Eine Kündigung allein erstattet keine frühere Zahlung.
+Vor der Zahlung verlangt der Käufer die sofortige Bereitstellung der digitalen Lizenz nach Zahlungsbestätigung. Für Geschäftskäufe gewähren wir kein zusätzliches bedingungsloses Widerrufsrecht. Soweit Verbraucherrechte gelten, erlischt das 14-tägige Widerrufsrecht nur unter allen Voraussetzungen von Art. 16 Buchst. m der Richtlinie 2011/83/EU, insbesondere nach ausdrücklicher vorheriger Zustimmung, Kenntnisbestätigung des Rechtsverlusts, Beginn der Bereitstellung digitaler Inhalte und ordnungsgemäßer Vertragsbestätigung.
+
+Erstattungen erfolgen nach zwingendem Recht oder gemäß [Paddles Erstattungsrichtlinie](https://www.paddle.com/legal/refund-policy). Eine Kündigung allein erstattet keine bisherigen Zahlungen.
 
 ## Antrag
 

@@ -1,16 +1,18 @@
 # Politique de remboursement
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 En vigueur le 2026-12-24
 
 ## Avant l’achat
 
-[Essayez Business gratuitement pendant 14 jours](https://account.apexquorum.com), une fois par installation. Cet essai ne crée aucun délai supplémentaire de remboursement après paiement.
+[Essayez Business gratuitement pendant 14 jours](https://account.apexquorum.com) pour vérifier la compatibilité avec votre infrastructure avant de payer. Usage professionnel uniquement. Un essai par installation.
 
 ## Achats payants
 
-Les achats via Paddle relèvent des [conditions de Paddle](https://www.paddle.com/legal/refund-policy) et des droits légaux impératifs. Nous n’accordons pas de garantie supplémentaire de remboursement inconditionnel. Paddle peut examiner les demandes au cas par cas. L’arrêt du renouvellement ne rembourse pas les paiements passés.
+Avant le paiement, l’acheteur demande la fourniture immédiate de la licence numérique dès confirmation du paiement. Aucun droit de rétractation inconditionnel supplémentaire n’est accordé aux professionnels. Si le droit de la consommation s’applique, le droit de rétractation de 14 jours ne disparaît que si toutes les conditions de l’article 16 m) de la directive 2011/83/UE sont remplies, notamment le consentement exprès préalable, la reconnaissance de la perte de ce droit, le début de la fourniture du contenu numérique et la confirmation régulière du contrat.
+
+Les remboursements suivent les règles impératives ou la [politique de Paddle](https://www.paddle.com/legal/refund-policy). La résiliation seule ne rembourse pas les paiements antérieurs.
 
 ## Déposer une demande
 

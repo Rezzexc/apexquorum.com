@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/">
 <link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/">
 <link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/">
-<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=e15736313d8a"><script defer src="/app.js?v=b535f5c8da70"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="/uk/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
   <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
@@ -17,8 +17,8 @@
 </svg><span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav"><a href="/uk/pricing">Тарифи</a><a href="/uk/quickstart">Швидкий старт</a><a href="/uk/faq">Запитання</a></nav>
 <select id="lang" aria-label="Мова"><option value="/en/">EN</option><option value="/uk/" selected>UK</option><option value="/de/">DE</option><option value="/fr/">FR</option><option value="/nl/">NL</option><option value="/pl/">PL</option></select>
-<a class="secondary login" href="https://account.apexquorum.com">Увійти</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
-<main class="wrap"><section class="hero"><div class="pitch"><h1>Знаходьте помилки в цінах, через які втрачаєте маржу</h1><p>Знайдіть замовлення зі заниженою ціною та перевірте, хто погодив зміну.</p><p>ApexQuorum зіставляє дані магазину, ERP і складу на вашому сервері. Відкрийте заявку й простежте, що відбулося під час продажу або видачі товару.</p><a class="primary" href="https://account.apexquorum.com">Спробувати безкоштовно на 14 днів</a><p class="note">Тестове середовище. Ключі діють лише в збірці Sandbox.</p></div><div class="demo"><div class="bar"><strong>Divergence Field</strong><small>Приклад</small></div>
+<a class="secondary login" data-profile="Кабінет" href="https://account.apexquorum.com">Увійти</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><section class="hero"><div class="pitch"><h1>Знаходьте помилки в цінах, через які втрачаєте маржу</h1><p>Знайдіть замовлення зі заниженою ціною та перевірте, хто погодив зміну.</p><p>ApexQuorum зіставляє дані магазину, ERP і складу на вашому сервері. Відкрийте заявку й простежте, що відбулося під час продажу або видачі товару.</p><a class="primary" href="https://account.apexquorum.com">Спробувати безкоштовно на 14 днів</a></div><div class="demo"><div class="bar"><strong>Divergence Field</strong><small>Приклад</small></div>
     <div class="trace"><div class="delta"><strong>€108</strong><span>Різниця за одиницю</span><em>◈ Потребує перевірки</em></div>
     <ol><li class=""><time>09:12:01</time><i></i><div><b>Замовлення #421</b><code>SKU 1842</code></div><strong>€120</strong></li><li class="warn"><time>09:13:17</time><i></i><div><b>Зміна ціни</b><code>SKU 1842</code></div><strong>€120 → €12</strong></li><li class=""><time>09:14:09</time><i></i><div><b>Замовлення #428</b><code>SKU 1842</code></div><strong>€12</strong></li></ol>
     <a href="#signal">SIGNAL · Перевірте погодження ↓</a></div></div></section>
@@ -34,5 +34,5 @@
    <section class="band" id="cases"><h2>Що варто перевірити</h2><div class="cards cases"><article><h3>Знижка без підтвердження</h3><p>Погодили 100 €, а в замовленні вказано 80 €. Знайдіть продажі за цією ціною й перевірте, чи пояснює різницю у 20 € окрема акція.</p></article><article><h3>Зі складу видали інший ноутбук</h3><p>У заявці та погодженні вказано ноутбук A, у журналі видачі записано B. Звірте інвентарні номери, перш ніж звертатися до одержувача.</p></article><article><h3>Масове коригування залишків</h3><p>Після імпорту кількість змін різко зросла. Зіставте перелік товарів із планом оновлення.</p></article><article><h3>Сервісний обліковий запис змінив ціни</h3><p>Якщо джерело передає зв’язок з ініціатором, перевірте, хто запустив операцію та на які товари поширювалося погодження.</p></article></div></section>
    <section class="band" id="security"><h2>Захист даних на вашому сервері</h2><p>Події, докази та навчання моделей залишаються у вашій мережі. Служби запускає Docker Compose. Після перевірки домену Caddy автоматично отримує та поновлює сертифікат HTTPS.</p>
 <p>Підпис запиту допомагає виявити підміну даних. Планове очищення оминає журнал аудиту. Для незмінного архіву окремо експортуйте записи до захищеного від змін сховища й перевіряйте контрольні суми.</p><a href="/uk/quickstart">Швидкий старт →</a></section></main>
-<footer class="wrap"><div>© 2026 ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov)<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<footer class="wrap"><div>© 2026 ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov) · Миколаїв, Україна (Mykolaiv, Ukraine) · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
 <a href="/uk/terms">Умови користування</a><a href="/uk/privacy">Політика конфіденційності</a><a href="/uk/refund">Умови повернення коштів</a></footer></body></html>

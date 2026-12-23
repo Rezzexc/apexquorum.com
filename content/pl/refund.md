@@ -1,16 +1,18 @@
 # Zasady zwrotu środków
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Obowiązuje od 2026-12-24
 
 ## Przed zakupem
 
-[Wypróbuj Business bezpłatnie przez 14 dni](https://account.apexquorum.com) raz na instalację. Okres próbny nie tworzy dodatkowego terminu na zwrot po zakupie.
+[Wypróbuj Business bezpłatnie przez 14 dni](https://account.apexquorum.com), aby przed zakupem sprawdzić zgodność z infrastrukturą firmy. Wyłącznie do użytku biznesowego. Jeden okres próbny na instalację.
 
 ## Płatne zamówienia
 
-Przy zakupach przez Paddle obowiązują [zasady Paddle](https://www.paddle.com/legal/refund-policy) i bezwzględnie obowiązujące przepisy. Nie oferujemy dodatkowego bezwarunkowego zwrotu. Paddle może rozpatrzyć wniosek indywidualnie. Rezygnacja z odnowienia sama w sobie nie powoduje zwrotu poprzedniej płatności.
+Przed płatnością kupujący żąda dostarczenia licencji cyfrowej natychmiast po potwierdzeniu płatności. Przy zakupach biznesowych nie przyznajemy dodatkowego bezwarunkowego prawa odstąpienia. Gdy obowiązują prawa konsumenta, utrata 14-dniowego prawa odstąpienia następuje wyłącznie po spełnieniu wszystkich warunków art. 16 lit. m dyrektywy 2011/83/UE, w tym po uprzedniej wyraźnej zgodzie, przyjęciu do wiadomości utraty prawa, rozpoczęciu dostarczania treści cyfrowych i prawidłowym potwierdzeniu umowy.
+
+Zwroty przysługują zgodnie z bezwzględnie obowiązującym prawem lub [zasadami Paddle](https://www.paddle.com/legal/refund-policy). Samo anulowanie odnowienia nie skutkuje zwrotem wcześniejszej płatności.
 
 ## Jak złożyć wniosek
 

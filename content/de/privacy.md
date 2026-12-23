@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Gültig ab 2026-12-24
 
@@ -16,11 +16,15 @@ Online binden Schlüssel und Installation ID die Lizenz an die Installation und 
 
 ## Rechtsgrundlagen und Speicherfristen
 
-Wir verarbeiten Ihre E-Mail-Adresse zur Kontoanmeldung, Transaktionsdaten von Paddle zur Lizenzverwaltung sowie technische Sicherheitsprotokolle (IP-Adresse, Zeitstempel) auf Grundlage der Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) und berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO). Konto- und Lizenzdaten werden für die Dauer des Abonnements sowie 3 Jahre danach zur Buchhaltung und Rechtsverteidigung gespeichert; Sicherheitsprotokolle bis zu 30 Tage.
+Konten und Lizenzen dienen der Vertragserfüllung. Unsere berechtigten Interessen sind Zugangsschutz, Vermeidung mehrfacher Tests und Rechtsverteidigung. Konto-, Lizenz- und Transaktionsdaten bleiben während des Abos und danach für steuerliche Aufbewahrungsfristen und Streitfälle gespeichert. Art. 44 des ukrainischen Steuergesetzbuchs sieht für relevante Belege je nach Kategorie mindestens 1095 oder 1825 Tage ab dem gesetzlichen Fristbeginn vor. Verlängerungen sind möglich. Testzugänge bleiben zur Missbrauchsvermeidung mit E-Mail-Adresse und Installation ID verknüpft.
+
+Anmeldecodes gelten 10 Minuten, Sitzungen eine Stunde. Abgelaufene Einträge werden im Betrieb minütlich entfernt. Sicherheitsprotokolle des Portals bleiben bis zu 30 Tage gespeichert. IP-Adressen dienen der kurzfristigen Anfragebegrenzung. Sicherungen des Registers bleiben 14 Tage erhalten.
+
+Technische Cookies für eine Stunde. `__Host-aq` authentifiziert die Portalsitzung (HttpOnly). `aq_auth` zeigt das Profilsymbol auf der Website und gewährt keinen Zugriff. Beide verwenden Secure und SameSite=Lax und werden bei Abmeldung gelöscht.
 
 ## Empfänger und internationale Übermittlungen
 
-Wir setzen folgende Auftragsverarbeiter ein: Paddle.com Market Ltd (Vereinigtes Königreich / EU — autorisierter Wiederverkäufer und Zahlungsabwicklung), Oracle Cloud Infrastructure (Rechenzentrum Frankfurt, EU — Hosting des Lizenzportals), Cloudflare, Inc. (USA / globales Netzwerk — DNS, Sicherheit und Website-Hosting) sowie Resend (Region Irland, EU — Versand transaktionaler E-Mails). Übermittlungen außerhalb des EWR erfolgen auf Basis von Angemessenheitsbeschlüssen (EU-US Data Privacy Framework) oder Standardvertragsklauseln (SCC).
+Oracle Cloud hostet das Portal in Frankfurt (EU). Cloudflare betreibt Website und DNS. Paddle.com Market Ltd oder die zuständige Konzerngesellschaft ist für Zahlungsdaten eigenständig verantwortlich. Es gelten [Paddles Datenschutzhinweise](https://www.paddle.com/legal/privacy). Resend erhält Adresse und Nachricht mit Code. Der Versand kann über Irland erfolgen. Nachrichteninhalt und Zustellprotokolle werden bei Standardtarifen bis zu 30 Tage in den USA gespeichert. Resend nutzt Standardvertragsklauseln (SCC) und gegebenenfalls das EU–US Data Privacy Framework. Angaben zu Garantien erhalten Sie auf Anfrage.
 
 ## Ihre Rechte
 

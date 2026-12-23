@@ -27,11 +27,10 @@ for(const lang of languages){
      if(!href.startsWith('/')&&!href.startsWith('https://'))throw Error(target);
      return `<a href="${href}">${text}</a>`;
    });
- const notice=`<p class="note">${t[16]}</p>`;
  function block(s){
    if(s.startsWith('\x60\x60\x60'))return `<pre><code>${esc(s.split('\n').slice(1,-1).join('\n'))}</code></pre>`;
    if(s.startsWith('### '))return `<h3>${inline(title(s))}</h3>`;
-   if(s.startsWith('[')&&s.endsWith('('+account+')'))return inline(s).replace('<a ','<a class="primary" ')+notice;
+   if(s.startsWith('[')&&s.endsWith('('+account+')'))return inline(s).replace('<a ','<a class="primary" ');
    return '<p>'+inline(s)+'</p>';
  }
  const paragraphs=a=>a.map(block).join('\n');
@@ -53,7 +52,7 @@ for(const lang of languages){
    const [[heading],[lead,description,cta],[how,...steps],[cases,...examples],[security,...notes]]=parts(docs.home);
    return `<section class="hero"><div class="pitch"><h1>${title(heading)}</h1><p>${title(lead)}</p><p>${description}</p>${block(cta)}</div>${trace()}</section>
    <section class="showcase" id="demo">${screens.map(feature).join('')}</section>
-   <dialog class="lightbox"><button aria-label="${t[17]}">×</button><img alt=""></dialog>
+   <dialog class="lightbox"><button aria-label="${t[16]}">×</button><img alt=""></dialog>
    <section class="band"><h2>${title(how)}</h2><ol class="steps">${steps.map(s=>`<li>${inline(s.replace(/^\d+\. /,''))}</li>`).join('')}</ol></section>
    <section class="band" id="cases"><h2>${title(cases)}</h2><div class="cards cases">${examples.map((s,i)=>i%2?'':`<article>${block(s)}${block(examples[i+1])}</article>`).join('')}</div></section>
    <section class="band" id="security"><h2>${title(security)}</h2>${paragraphs(notes)}<a href="${url('quickstart')}">${t[1]} →</a></section>`;
@@ -70,7 +69,7 @@ for(const lang of languages){
  function section([h,...body]){return `<section><h2>${title(h)}</h2>${paragraphs(body)}</section>`;}
  function article(page){
    const [[h,...intro],...sections]=parts(docs[page]);
-   return `<article class="reading"><h1>${title(h)}</h1>${paragraphs(intro)}${page==='quickstart'||page==='refund'?notice:''}
+   return `<article class="reading"><h1>${title(h)}</h1>${paragraphs(intro)}
     ${sections.map(([heading,...body])=>page==='faq'?`<details><summary>${title(heading)}</summary>${paragraphs(body)}</details>`:section([heading,...body])).join('')}</article>`;
  }
 
@@ -86,9 +85,9 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
 <select id="lang" aria-label="${t[4]}">${languages.map(l=>`<option value="${path(l,page)}"${l===lang?' selected':''}>${l.toUpperCase()}</option>`).join('')}</select>
-<a class="secondary login" href="${account}">${t[3]}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${account}">${t[3]}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
-<footer class="wrap"><div>© 2026 ApexQuorum · ${seller}<br>${mail}</div>
+<footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}</div>
 ${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);

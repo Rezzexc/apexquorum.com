@@ -6,7 +6,7 @@ Prepare Node.js 24, Docker with Compose 2.24.4 or later, trusted TLS certificate
 
 [Try free for 14 days](https://account.apexquorum.com) Register to receive your Business trial key automatically. Download the kit and verify its signature and images against the distribution guide.
 
-If the kit is missing from your account, request the Sandbox build at support@apexquorum.com.
+If the kit is missing from your account, request the trial build at support@apexquorum.com.
 
 ## 2. Prepare a new server
 

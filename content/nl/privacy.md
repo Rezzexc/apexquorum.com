@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Geldig vanaf 2026-12-24
 
@@ -16,11 +16,15 @@ Online koppelen de sleutel en Installation ID de licentie aan de installatie en 
 
 ## Rechtsgronden en bewaartermijnen
 
-Wij verwerken uw e-mailadres voor accounttoegang, transactiegegevens van Paddle voor licentiebeheer en technische beveiligingslogs (IP-adres, tijdstempels) op basis van de uitvoering van de overeenkomst (art. 6 lid 1 onder b AVG) en gerechtvaardigd belang (art. 6 lid 1 onder f AVG). Account- en licentiegegevens worden bewaard gedurende het abonnement plus 3 jaar voor administratie en geschillenbeslechting; beveiligingslogs maximaal 30 dagen.
+Account en licentie dienen voor de uitvoering van de overeenkomst. Toegangsbeveiliging, het tegengaan van herhaalde proefperiodes en verweer bij geschillen zijn onze gerechtvaardigde belangen. Wij bewaren account-, licentie- en transactiegegevens tijdens het abonnement en daarna volgens fiscale termijnen en voor geschillen. Artikel 44 van het Oekraïense belastingwetboek vereist voor relevante bewijsstukken afhankelijk van de categorie minimaal 1095 of 1825 dagen vanaf de wettelijke begindatum, met mogelijke verlenging. Proefgebruik blijft gekoppeld aan e-mail en Installation ID om hergebruik te voorkomen.
+
+Aanmeldcodes zijn 10 minuten geldig, sessies één uur. Verlopen gegevens worden tijdens bedrijf elke minuut verwijderd. Beveiligingslogboeken van het portaal blijven maximaal 30 dagen bewaard. IP-adressen dienen voor tijdelijke verzoeklimieten. Back-ups van het register blijven 14 dagen bewaard.
+
+Technische cookies voor één uur. `__Host-aq` verifieert de portaalsessie (HttpOnly). `aq_auth` toont het profielpictogram op de site en geeft geen toegang. Beide gebruiken Secure en SameSite=Lax en worden bij afmelding verwijderd.
 
 ## Ontvangers en internationale doorgiften
 
-Wij schakelen de volgende verwerkers in: Paddle.com Market Ltd (VK / EU — erkend wederverkoper en betalingsverwerking), Oracle Cloud Infrastructure (datacenter Frankfurt, EU — hosting van het licentieportaal), Cloudflare, Inc. (VS / wereldwijd netwerk — DNS, beveiliging en websitehosting) en Resend (regio Ierland, EU — transactionele e-mails). Doorgifte buiten de EER vindt plaats op basis van adequaatheidsbesluiten (EU-US Data Privacy Framework) of standaardcontractbepalingen (SCC's).
+Oracle Cloud host het portaal in Frankfurt (EU). Cloudflare verzorgt de website en DNS. Paddle.com Market Ltd of de betrokken groepsmaatschappij is zelfstandig verwerkingsverantwoordelijke voor betaalgegevens volgens [het privacybeleid van Paddle](https://www.paddle.com/legal/privacy). Resend ontvangt het adres en de e-mail met de code. Verzending kan via Ierland verlopen. Inhoud en afleverlogboeken worden bij standaardpakketten maximaal 30 dagen in de VS bewaard. Resend gebruikt standaardcontractbepalingen (SCC) en waar van toepassing het EU–US Data Privacy Framework. Vraag ons naar de waarborgen.
 
 ## Uw rechten
 

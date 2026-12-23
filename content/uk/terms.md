@@ -1,8 +1,10 @@
 # Умови користування
 
-ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov) · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov) · Миколаїв, Україна (Mykolaiv, Ukraine) · support@apexquorum.com
 
 Чинність 2026-12-24
+
+ApexQuorum — авторське програмне забезпечення Олександра Новожилова, захищене авторським правом. Це B2B-продукт для комерційного використання юридичними особами й підприємцями.
 
 ## Право користування
 

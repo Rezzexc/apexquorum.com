@@ -6,7 +6,7 @@ Zorg voor Node.js 24, Docker met Compose 2.24.4 of hoger, vertrouwde TLS-certifi
 
 [14 dagen gratis proberen](https://account.apexquorum.com) Na registratie krijgt u automatisch de proefsleutel voor Business. Download het pakket en controleer de handtekening en images volgens de meegeleverde instructies.
 
-Ontbreekt het pakket in uw account? Vraag de Sandbox-versie aan via support@apexquorum.com.
+Ontbreekt het pakket in uw account? Vraag de proefversie aan via support@apexquorum.com.
 
 ## 2. Bereid een nieuwe server voor
 

@@ -1,16 +1,18 @@
 # Refund Policy
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 Effective 2026-12-24
 
 ## Before you pay
 
-[Test Business free for 14 days](https://account.apexquorum.com) on your own server. The trial is available once per installation. It creates no additional refund period after payment.
+[Test Business free for 14 days](https://account.apexquorum.com) to check compatibility in your infrastructure before paying. This product is for business use. One trial is available per installation.
 
 ## Paid orders
 
-For Paddle purchases, the [Paddle refund policy](https://www.paddle.com/legal/refund-policy) and mandatory legal rights apply. We offer no additional unconditional refund. Paddle may consider discretionary requests. Cancelling renewal alone does not refund a previous charge.
+Before payment, the buyer requests immediate digital licence delivery once payment is confirmed. We grant no additional unconditional right of withdrawal for business purchases. Where consumer rights apply, the 14-day right of withdrawal is lost only if all conditions of Article 16(m) of Directive 2011/83/EU are met, including prior express consent, acknowledgement of the loss, commencement of supply of digital content and proper confirmation of the contract.
+
+Refunds are available as required by mandatory law or under [Paddle’s refund policy](https://www.paddle.com/legal/refund-policy). Cancelling renewal alone does not refund a previous charge.
 
 ## Submit a request
 

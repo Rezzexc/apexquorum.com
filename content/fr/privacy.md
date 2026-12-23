@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-ApexQuorum · Oleksandr Novozhylov · Andriia Pokrovskoho St, 15, Mykolaiv, 54005, Ukraine · support@apexquorum.com
+ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · support@apexquorum.com
 
 En vigueur le 2026-12-24
 
@@ -16,11 +16,15 @@ En ligne, la clé et l’Installation ID permettent de rattacher la licence et d
 
 ## Bases légales et durées de conservation
 
-Nous traitons votre adresse électronique pour l'accès au compte, les données de transaction Paddle pour la gestion des licences et les journaux techniques de sécurité (adresse IP, horodatage) sur la base de l'exécution du contrat (art. 6.1.b RGPD) et de notre intérêt légitime (art. 6.1.f RGPD). Les données de compte et de licence sont conservées pendant la durée de l'abonnement augmentée de 3 ans à des fins comptables et de preuve ; les journaux techniques jusqu'à 30 jours.
+La gestion du compte et des licences permet l’exécution du contrat. Nos intérêts légitimes comprennent la sécurité des accès, la prévention des essais multiples et la défense de nos droits. Les données de compte, de licence et de transaction sont conservées durant l’abonnement puis selon les délais fiscaux et les besoins liés aux litiges. L’article 44 du code fiscal ukrainien prévoit selon les justificatifs au moins 1095 ou 1825 jours à partir de la date légale, sous réserve de prolongation. Les essais restent associés à l’adresse électronique et à l’Installation ID pour éviter leur réutilisation.
+
+Codes de connexion valables 10 minutes, sessions une heure. Les données expirées sont supprimées chaque minute en fonctionnement. Journaux de sécurité du portail conservés jusqu’à 30 jours. L’adresse IP sert à limiter temporairement les requêtes. Sauvegardes du registre conservées 14 jours.
+
+Cookies techniques valables une heure. `__Host-aq` authentifie la session du portail (HttpOnly). `aq_auth` affiche l’icône du profil sur le site sans accorder de droit d’accès. Tous deux utilisent Secure et SameSite=Lax et sont supprimés à la déconnexion.
 
 ## Destinataires et transferts internationaux
 
-Nous faisons appel aux sous-traitants suivants : Paddle.com Market Ltd (Royaume-Uni / UE — revendeur agréé et facturation), Oracle Cloud Infrastructure (centre de données de Francfort, UE — hébergement du portail de licences), Cloudflare, Inc. (États-Unis / réseau mondial — DNS, sécurité et hébergement du site) et Resend (région Irlande, UE — envoi d'e-mails transactionnels). Les transferts hors EEE reposent sur les décisions d'adéquation (EU-US Data Privacy Framework) ou les clauses contractuelles types (CCT).
+Oracle Cloud héberge le portail à Francfort (UE). Cloudflare fournit le site et le DNS. Paddle.com Market Ltd ou la société compétente du groupe agit comme responsable indépendant du traitement des données de paiement selon [sa politique](https://www.paddle.com/legal/privacy). Resend reçoit l’adresse et le courriel contenant le code. L’envoi peut passer par l’Irlande. Le contenu et les journaux de livraison sont conservés aux États-Unis jusqu’à 30 jours pour les offres standard. Resend utilise les clauses contractuelles types (SCC) et, le cas échéant, le cadre EU–US Data Privacy Framework. Contactez-nous pour connaître les garanties.
 
 ## Vos droits
 
