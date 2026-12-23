@@ -1,57 +1,38 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Контроль замовлень і запасів | ApexQuorum</title><meta name="description" content="Звірте зміну ціни між замовленнями та перевірте видачу обладнання за погодженням.">
+<title>Знаходьте помилки в цінах, через які втрачаєте маржу | ApexQuorum</title>
 <link rel="canonical" href="https://apexquorum.com/uk/">
 <link rel="alternate" hreflang="en" href="https://apexquorum.com/en/">
 <link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/">
-<link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/">
-<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA">
-<meta property="og:url" content="https://apexquorum.com/uk/"><meta property="og:title" content="Контроль замовлень і запасів | ApexQuorum">
-<meta property="og:description" content="Звірте зміну ціни між замовленнями та перевірте видачу обладнання за погодженням."><meta property="og:image" content="https://apexquorum.com/screenshots/overview.png">
-<link rel="icon" href="../apexquorum.svg?v=67567d3c6492"><link rel="stylesheet" href="../style.css?v=e2f58319f19d"><script defer src="../app.js?v=7fc632a94783"></script></head>
-<body><header><div class="wrap top"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+<link rel="alternate" hreflang="de" href="https://apexquorum.com/de/">
+<link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/">
+<link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/">
+<link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/">
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<body><header><div class="wrap top">
+<a class="brand" href="/uk/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
   <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
   <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
   <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
 </svg><span class="brand-name">PEXQUORUM</span></a>
-<nav id="nav"><a href="product-tour.html">Як це працює</a>
-<a href="use-cases.html">Сценарії</a>
-<a href="pricing.html">Тарифи</a>
-<a href="faq.html">FAQ</a><a class="secondary" href="product-tour.html#demo">Демо</a><a class="primary" href="pricing.html#trial">Спробувати безкоштовно</a></nav>
-<a id="lang" hreflang="en" href="../en/index.html" aria-label="English">EN</a>
-<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button></div></header>
-<main class="wrap"><section class="hero"><div class="pitch"><small>Перевірка замовлень і запасів</small>
-<h1>Знаходьте помилки в цінах і складському обліку.</h1>
-<p>Товар за 120 € продали за 12 €. ApexQuorum показує зміну ціни поруч із замовленнями. Звірте час, обліковий запис працівника і погоджену знижку.</p>
-
-<div class="actions"><a class="primary" href="pricing.html#trial">Спробувати безкоштовно на 14 днів</a><a class="secondary" href="product-tour.html">Як це працює · 2 хв</a></div>
-<p class="note">На вашому сервері. Пробний доступ узгоджуємо поштою.</p></div>
-<div class="demo"><div class="bar"><small>Divergence Field · Live Trace</small><em>Приклад</em></div>
-<div class="tabs"><a href="#case-0">Зміна ціни</a><a href="#case-1">Обладнання</a><a href="#case-2">Автоматизація</a></div><article id="case-0" class="trace"><h3>Чи погодили знижку?</h3><p>Товар за 120 € продали за 12 €.</p>
- <ol><li class=""><time>09:12:01</time><i></i><div><small>Store</small><b>Замовлення №421 · 120 €</b><code>SKU 1842 · €120</code></div></li><li class="warn"><time>09:13:17</time><i></i><div><small>Catalog</small><b>Ціну знижено на 90%</b><code>SKU 1842 · €120 → €12</code></div></li><li class=""><time>09:14:09</time><i></i><div><small>Store</small><b>Замовлення №428 · 12 €</b><code>SKU 1842 · €12</code></div></li></ol>
- <aside><b>Що звірити</b> В обох замовленнях той самий товар. Звірте умови акції та автора зміни, перш ніж повертати кошти чи скасовувати замовлення.</aside></article><article id="case-1" class="trace"><h3>Чи той ноутбук видали зі складу?</h3><p>У погодженого й виданого ноутбуків різні інвентарні номери.</p>
- <ol><li class=""><time>11:08:21</time><i></i><div><small>Helpdesk</small><b>Запит на ноутбук</b><code>IT-42 · LT-071</code></div></li><li class=""><time>11:13:05</time><i></i><div><small>Approval</small><b>Погоджено LT-071</b><code>IT-42 · AP-16 · LT-071</code></div></li><li class="warn"><time>11:19:37</time><i></i><div><small>Inventory</small><b>Видано LT-087</b><code>IT-42 · AP-16 · LT-087</code></div></li></ol>
- <aside><b>Що звірити</b> Звірте акт видачі та дозвіл на заміну. Інший номер також може означати помилку в записі.</aside></article><article id="case-2" class="trace"><h3>Чи планували масове оновлення?</h3><p>Сервісний обліковий запис змінив 40 товарів за один запуск.</p>
- <ol><li class=""><time>02:00:00</time><i></i><div><small>Scheduler</small><b>Початок імпорту</b><code>Job 306 · sync-02</code></div></li><li class="warn"><time>02:01:04</time><i></i><div><small>API</small><b>Змінено 40 товарів</b><code>Job 306 · 40 × update</code></div></li><li class=""><time>02:01:48</time><i></i><div><small>Catalog</small><b>Імпорт завершено</b><code>Job 306 · 40/40</code></div></li></ol>
- <aside><b>Що звірити</b> Звірте ID завдання з графіком робіт. Сам обсяг змін не доводить порушення.</aside></article></div></section><section class="showcase" id="demo"><article class="feature"><div class="feature-title"><small>ApexQuorum · Демо</small><strong>Divergence Field</strong></div>
- <div class="frame"><div class="chrome" aria-hidden="true">● ● ●　 ApexQuorum / Divergence Field</div><div class="shot">
- <button class="screen" type="button" data-view aria-haspopup="dialog"><img src="../screenshots/overview.png" alt="Що змінилося між замовленнями?" width="3360" height="1880"></button>
- <button class="pin" style="left:60%;top:48%" aria-label="Між замовленнями видно зміну товару. Виберіть її для перегляду доказів." aria-pressed="false">1</button><button class="pin" style="left:30%;top:61%" aria-label="Під графіком видно підставу зв’язку. Спільний код товару сам по собі не доводить причину." aria-pressed="false">2</button></div></div>
- <div class="explain"><small>Інспектор доказів</small><h2>Що змінилося між замовленнями?</h2><p>На шкалі знайдіть зміну товару між двома замовленнями.</p>
- <aside><b>Звірте записи</b><span class="check" aria-live="polite">Порівняйте коди товарів і ціни за одиницю з урахуванням знижки.</span></aside></div></article><article class="feature"><div class="feature-title"><small>ApexQuorum · Демо</small><strong>SIGNAL</strong></div>
- <div class="frame"><div class="chrome" aria-hidden="true">● ● ●　 ApexQuorum / SIGNAL</div><div class="shot">
- <button class="screen" type="button" data-view aria-haspopup="dialog"><img src="../screenshots/signal.png" alt="Що магазин зафіксував о 09:13?" width="3360" height="1880"></button>
- <button class="pin" style="left:41%;top:53%" aria-label="Вибрано зміну товару о 09:13." aria-pressed="false">1</button><button class="pin" style="left:69%;top:65%" aria-label="Перевірте поле виконавця. Тут підтвердженої особи немає." aria-pressed="false">2</button></div></div>
- <div class="explain"><small>Інспектор доказів</small><h2>Що магазин зафіксував о 09:13?</h2><p>Виберіть зміну товару між двома замовленнями. В інспекторі видно джерело, час і результат операції.</p>
- <aside><b>Звірте записи</b><span class="check" aria-live="polite">Зміну виконано успішно. Запис не ідентифікує виконавця. Перш ніж визначати відповідального, звірте журнал аудиту магазину.</span></aside></div></article></section><section class="quiz"><div><small>Самоперевірка</small><h2>Які процеси варто перевірити?</h2>
-<p>Позначте, що є у вашій компанії. Відповіді залишаються у браузері.</p></div>
-<div><label><input type="checkbox"> Ручні знижки на касі</label><label><input type="checkbox"> Понад один склад</label><label><input type="checkbox"> Сервісні акаунти чи боти</label>
-<p aria-live="polite">Зон для перевірки · <strong id="count">0</strong></p>
-<a class="" href="use-cases.html#audit">Запросити безкоштовний аудит →</a></div></section></main>
-<footer class="wrap"><a class="brand" href="index.html" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
-  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
-  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
-  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
-</svg><span class="brand-name">PEXQUORUM</span></a><div class="rights"><a class="" href="performance-security.html">Архітектура та безпека</a><a class="" href="legal.html">Правова інформація</a><br>© 2026 ApexQuorum · Усі права захищено.</div>
-<a href="mailto:contact@apexquorum.com">contact@apexquorum.com</a></footer>
-<dialog class="lightbox"><button type="button" aria-label="Close / Закрити" autofocus>×</button><img alt=""></dialog></body></html>
+<nav id="nav"><a href="/uk/pricing">Тарифи</a><a href="/uk/quickstart">Швидкий старт</a><a href="/uk/faq">Запитання</a></nav>
+<select id="lang" aria-label="Мова"><option value="/en/">EN</option><option value="/uk/" selected>UK</option><option value="/de/">DE</option><option value="/fr/">FR</option><option value="/nl/">NL</option><option value="/pl/">PL</option></select>
+<a class="secondary login" href="https://account.apexquorum.com">Увійти</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><section class="hero"><div class="pitch"><h1>Знаходьте помилки в цінах, через які втрачаєте маржу</h1><p>Знайдіть замовлення зі заниженою ціною та перевірте, хто погодив зміну.</p><p>ApexQuorum зіставляє дані магазину, ERP і складу на вашому сервері. Відкрийте заявку й простежте, що відбулося під час продажу або видачі товару.</p><a class="primary" href="https://account.apexquorum.com">Спробувати безкоштовно на 14 днів</a><p class="note">Тестове середовище. Ключі діють лише в збірці Sandbox.</p></div><div class="demo"><div class="bar"><strong>Divergence Field</strong><small>Приклад</small></div>
+    <div class="trace"><div class="delta"><strong>€108</strong><span>Різниця за одиницю</span><em>◈ Потребує перевірки</em></div>
+    <ol><li class=""><time>09:12:01</time><i></i><div><b>Замовлення #421</b><code>SKU 1842</code></div><strong>€120</strong></li><li class="warn"><time>09:13:17</time><i></i><div><b>Зміна ціни</b><code>SKU 1842</code></div><strong>€120 → €12</strong></li><li class=""><time>09:14:09</time><i></i><div><b>Замовлення #428</b><code>SKU 1842</code></div><strong>€12</strong></li></ol>
+    <a href="#signal">SIGNAL · Перевірте погодження ↓</a></div></div></section>
+   <section class="showcase" id="demo"><article class="feature" id="divergence"><div class="feature-title"><strong>Divergence Field</strong></div>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/overview.png" alt="Divergence Field · Порівняйте замовлення" width="3360" height="1880"></button>
+    <button class="pin" style="left:30%;top:61%" aria-label="Звірте код товару та ціну за одиницю в обох замовленнях." aria-pressed="false">1</button><button class="pin" style="left:60%;top:48%" aria-label="Між замовленнями ціна в каталозі знизилася на 90%." aria-pressed="false">2</button></div></div>
+    <div class="explain"><h2>Порівняйте замовлення</h2><aside class="check" aria-live="polite">Звірте код товару та ціну за одиницю в обох замовленнях.</aside><a href="/uk/quickstart">Швидкий старт →</a></div></article><article class="feature" id="signal"><div class="feature-title"><strong>SIGNAL</strong></div>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/signal.png" alt="SIGNAL · Перевірте погодження" width="3360" height="1880"></button>
+    <button class="pin" style="left:41%;top:53%" aria-label="У SIGNAL видно час, джерело та результат зміни." aria-pressed="false">1</button><button class="pin" style="left:69%;top:65%" aria-label="Зміну виконано. Особу виконавця не підтверджено." aria-pressed="false">2</button></div></div>
+    <div class="explain"><h2>Перевірте погодження</h2><aside class="check" aria-live="polite">У SIGNAL видно час, джерело та результат зміни.</aside><a href="/uk/quickstart">Швидкий старт →</a></div></article></section>
+   <dialog class="lightbox"><button aria-label="Закрити">×</button><img alt=""></dialog>
+   <section class="band"><h2>Як це працює</h2><ol class="steps"><li>Під’єднайте джерела в AIS Bridge. Надішліть підписаний приклад із кожної системи й перевірте його надходження.</li><li>Система автоматично звіряє кожну операцію з історією цін, погоджень і залишків та показує розбіжності. Вам не доводиться порівнювати таблиці вручну.</li><li>Відкрийте подію в SIGNAL. У Divergence Field порівняйте записи й визначте, де виникла розбіжність.</li><li>Зафіксуйте рішення в Reviews. Запис про дію залишиться в журналі аудиту.</li></ol></section>
+   <section class="band" id="cases"><h2>Що варто перевірити</h2><div class="cards cases"><article><h3>Знижка без підтвердження</h3><p>Погодили 100 €, а в замовленні вказано 80 €. Знайдіть продажі за цією ціною й перевірте, чи пояснює різницю у 20 € окрема акція.</p></article><article><h3>Зі складу видали інший ноутбук</h3><p>У заявці та погодженні вказано ноутбук A, у журналі видачі записано B. Звірте інвентарні номери, перш ніж звертатися до одержувача.</p></article><article><h3>Масове коригування залишків</h3><p>Після імпорту кількість змін різко зросла. Зіставте перелік товарів із планом оновлення.</p></article><article><h3>Сервісний обліковий запис змінив ціни</h3><p>Якщо джерело передає зв’язок з ініціатором, перевірте, хто запустив операцію та на які товари поширювалося погодження.</p></article></div></section>
+   <section class="band" id="security"><h2>Захист даних на вашому сервері</h2><p>Події, докази та навчання моделей залишаються у вашій мережі. Служби запускає Docker Compose. Після перевірки домену Caddy автоматично отримує та поновлює сертифікат HTTPS.</p>
+<p>Підпис запиту допомагає виявити підміну даних. Планове очищення оминає журнал аудиту. Для незмінного архіву окремо експортуйте записи до захищеного від змін сховища й перевіряйте контрольні суми.</p><a href="/uk/quickstart">Швидкий старт →</a></section></main>
+<footer class="wrap"><div>© 2026 ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov)<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<a href="/uk/terms">Умови користування</a><a href="/uk/privacy">Політика конфіденційності</a><a href="/uk/refund">Умови повернення коштів</a></footer></body></html>

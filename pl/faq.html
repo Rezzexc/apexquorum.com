@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Najczęstsze pytania | ApexQuorum</title>
+<link rel="canonical" href="https://apexquorum.com/pl/faq">
+<link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq">
+<link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq">
+<link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq">
+<link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq">
+<link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq">
+<link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq">
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<body><header><div class="wrap top">
+<a class="brand" href="/pl/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a>
+<nav id="nav"><a href="/pl/pricing">Cennik</a><a href="/pl/quickstart">Pierwsze kroki</a><a href="/pl/faq" aria-current="page">FAQ</a></nav>
+<select id="lang" aria-label="Język"><option value="/en/faq">EN</option><option value="/uk/faq">UK</option><option value="/de/faq">DE</option><option value="/fr/faq">FR</option><option value="/nl/faq">NL</option><option value="/pl/faq" selected>PL</option></select>
+<a class="secondary login" href="https://account.apexquorum.com">Zaloguj się</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><article class="reading"><h1>Najczęstsze pytania</h1>
+    <details><summary>Jakie dane trafiają do dostawcy?</summary><p>Operacje i modele pozostają na Twoim serwerze. Aktywacja online przekazuje klucz i Installation ID.</p></details><details><summary>Jak dobrać wydajność serwera?</summary><p>W trakcie testu zmierz wykorzystanie procesora i pamięci, przyrost danych i opóźnienia kolejek przy zwykłym i szczytowym obciążeniu. Uwzględnij kopie zapasowe. Nie opublikowano uniwersalnych minimów sprzętowych.</p></details><details><summary>Co zyskam obok logów i SIEM?</summary><p>Log rejestruje zmianę ceny. ApexQuorum pozwala zestawić cenę zatwierdzoną z cenami w zamówieniach. Równolegle możesz korzystać z SIEM.</p></details><details><summary>Czy system działa bez internetu?</summary><p>Tak. Przenieś pakiet i podpisany plik license.json do sieci wewnętrznej. System sprawdzi podpis Ed25519 lokalnie. Użyj wewnętrznego certyfikatu z AQ_TLS_MODE=manual.</p></details><details><summary>Jak podłączyć własną aplikację?</summary><p>Wysyłaj zdarzenia przez webhook HTTP z kluczem integracji. Przy ponownej wysyłce zachowaj event_id i treść. Sprawdź ceny, identyfikatory produktów i odwołania do zgód.</p></details><details><summary>Czy profil Shopify pobiera historię?</summary><p>Profile Shopify i WooCommerce odbierają webhooki. Skonfiguruj wysyłkę u źródła lub przez integrację. Sam profil nie pobiera historii.</p></details><details><summary>Dlaczego model jeszcze nie zwrócił wyniku?</summary><p>Odbiór potwierdza dostawę. Model wymaga też odpowiednich pól i wystarczającej historii. Przy braku dowodów wynik kontroli może pozostać nierozstrzygnięty. Przy wystarczającej historii dostępne są metody Median/MAD, Isolation Forest, MAGI.</p></details><details><summary>Czy dziennik audytu jest niezmienny?</summary><p>Rutynowe czyszczenie go pomija. Niezmienne archiwum wymaga osobnego eksportu, sum kontrolnych i próby odtworzenia. Archiwizacja odbywa się ręcznie.</p></details><details><summary>Jak zaktualizować instalację?</summary><p>Zabezpiecz kopie bazy, sekretów, kluczy TLS i modeli. Postępuj według instrukcji wydania, zachowaj woluminy i pomiń pierwszą inicjalizację. Sprawdź migrację i odbiór zdarzeń.</p></details><details><summary>Jak uzyskać zwrot?</summary><p>Przed zakupem <a href="https://account.apexquorum.com">wypróbuj Business przez 14 dni</a>. Sprawdź <a href="/pl/refund">warunki</a> i w przypadku zakupów przez Paddle złóż wniosek w <a href="https://paddle.net">Paddle</a>.</p></details></article></main>
+<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<a href="/pl/terms">Warunki korzystania</a><a href="/pl/privacy">Polityka prywatności</a><a href="/pl/refund">Zasady zwrotu środków</a></footer></body></html>

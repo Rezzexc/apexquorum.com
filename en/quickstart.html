@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quickstart | ApexQuorum</title>
+<link rel="canonical" href="https://apexquorum.com/en/quickstart">
+<link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart">
+<link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart">
+<link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart">
+<link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart">
+<link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart">
+<link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart">
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<body><header><div class="wrap top">
+<a class="brand" href="/en/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a>
+<nav id="nav"><a href="/en/pricing">Pricing</a><a href="/en/quickstart" aria-current="page">Quickstart</a><a href="/en/faq">FAQ</a></nav>
+<select id="lang" aria-label="Language"><option value="/en/quickstart" selected>EN</option><option value="/uk/quickstart">UK</option><option value="/de/quickstart">DE</option><option value="/fr/quickstart">FR</option><option value="/nl/quickstart">NL</option><option value="/pl/quickstart">PL</option></select>
+<a class="secondary login" href="https://account.apexquorum.com">Sign in</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><article class="reading"><h1>Quickstart</h1><p>Prepare Node.js 24, Docker with Compose 2.24.4 or later, trusted TLS certificates and space for images, database logs and backups.</p><p class="note">Test environment only. Keys work in the Sandbox build.</p>
+    <section><h2>1. Create your account</h2><p><a href="https://account.apexquorum.com">Try free for 14 days</a> Register to receive your Business trial key automatically. Download the kit and verify its signature and images against the distribution guide.</p>
+<p>If the kit is missing from your account, request the Sandbox build at <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Prepare a new server</h2><p>Load the supplied images. Run these commands once from the kit directory. Restrict access to <code>.local/distribution</code> and check certificate names and trust.</p>
+<pre><code>node scripts/init-distribution.mjs
+node scripts/init-tls.mjs</code></pre></section><section><h2>3. Start the services</h2><p>For access on this machine only, run the following command. Open https://127.0.0.1:24332 with a trusted certificate.</p>
+<pre><code>docker compose up -d --no-build --pull never
+docker compose ps -a</code></pre>
+<p>For a public domain, point DNS to the server, open inbound TCP 80 and 443 and allow outbound ACME traffic. Set these values in <code>.env</code> with your hostname and use the two-file command instead.</p>
+<pre><code>AQ_DOMAIN=monitor.example.org
+AQ_TLS_MODE=auto</code></pre>
+<pre><code>docker compose -f compose.yaml -f compose.edge.yaml up -d --no-build --pull never
+docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
+<p>Check that <code>migrate</code> exited with code 0.</p></section><section><h2>4. Activate and verify</h2><p><code>.local/distribution/activation/admin.password</code></p>
+<p>Sign in as admin with the password from the file above. Change it and sign in again. The installation owner enters the trial key or selects the signed file. Online activation requires the issuer’s full HTTPS endpoint in <code>AQ_ACTIVATION_URL</code>.</p>
+<p>Until activation, only training data is available. Create an organisation, choose business packs and verify a signed event from each source in AIS Bridge.</p>
+<pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
+<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<a href="/en/terms">Terms of Service</a><a href="/en/privacy">Privacy Policy</a><a href="/en/refund">Refund Policy</a></footer></body></html>

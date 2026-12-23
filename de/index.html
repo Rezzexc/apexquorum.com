@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preisfehler erkennen, bevor sie weitere Marge kosten | ApexQuorum</title>
+<link rel="canonical" href="https://apexquorum.com/de/">
+<link rel="alternate" hreflang="en" href="https://apexquorum.com/en/">
+<link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/">
+<link rel="alternate" hreflang="de" href="https://apexquorum.com/de/">
+<link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/">
+<link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/">
+<link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/">
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=cc8f7884aa1c"><script defer src="/app.js?v=e4254c2282e4"></script></head>
+<body><header><div class="wrap top">
+<a class="brand" href="/de/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a>
+<nav id="nav"><a href="/de/pricing">Preise</a><a href="/de/quickstart">Schnellstart</a><a href="/de/faq">FAQ</a></nav>
+<select id="lang" aria-label="Sprache"><option value="/en/">EN</option><option value="/uk/">UK</option><option value="/de/" selected>DE</option><option value="/fr/">FR</option><option value="/nl/">NL</option><option value="/pl/">PL</option></select>
+<a class="secondary login" href="https://account.apexquorum.com">Anmelden</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><section class="hero"><div class="pitch"><h1>Preisfehler erkennen, bevor sie weitere Marge kosten</h1><p>Finden Sie Bestellungen mit zu niedrigen Preisen und prüfen Sie, wer die Änderung freigegeben hat.</p><p>ApexQuorum verknüpft Daten aus Shop, ERP und Lager auf Ihrem Server. Verfolgen Sie einen Vorgang vom Antrag bis zur tatsächlichen Buchung.</p><a class="primary" href="https://account.apexquorum.com">14 Tage kostenlos testen</a><p class="note">Testumgebung. Schlüssel gelten nur für die Sandbox-Version.</p></div><div class="demo"><div class="bar"><strong>Divergence Field</strong><small>Beispiel</small></div>
+    <div class="trace"><div class="delta"><strong>€108</strong><span>Preisdifferenz pro Stück</span><em>◈ Prüfung offen</em></div>
+    <ol><li class=""><time>09:12:01</time><i></i><div><b>Bestellung #421</b><code>SKU 1842</code></div><strong>€120</strong></li><li class="warn"><time>09:13:17</time><i></i><div><b>Preisänderung</b><code>SKU 1842</code></div><strong>€120 → €12</strong></li><li class=""><time>09:14:09</time><i></i><div><b>Bestellung #428</b><code>SKU 1842</code></div><strong>€12</strong></li></ol>
+    <a href="#signal">SIGNAL · Freigabe prüfen ↓</a></div></div></section>
+   <section class="showcase" id="demo"><article class="feature" id="divergence"><div class="feature-title"><strong>Divergence Field</strong></div>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/overview.png" alt="Divergence Field · Bestellungen vergleichen" width="3360" height="1880"></button>
+    <button class="pin" style="left:30%;top:61%" aria-label="Prüfen Sie Artikelnummer und Stückpreis beider Bestellungen." aria-pressed="false">1</button><button class="pin" style="left:60%;top:48%" aria-label="Der Katalogpreis sank zwischen den Bestellungen um 90 %." aria-pressed="false">2</button></div></div>
+    <div class="explain"><h2>Bestellungen vergleichen</h2><aside class="check" aria-live="polite">Prüfen Sie Artikelnummer und Stückpreis beider Bestellungen.</aside><a href="/de/quickstart">Schnellstart →</a></div></article><article class="feature" id="signal"><div class="feature-title"><strong>SIGNAL</strong></div>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/signal.png" alt="SIGNAL · Freigabe prüfen" width="3360" height="1880"></button>
+    <button class="pin" style="left:41%;top:53%" aria-label="SIGNAL zeigt Zeitpunkt, Quelle und Ergebnis der Änderung." aria-pressed="false">1</button><button class="pin" style="left:69%;top:65%" aria-label="Änderung erfolgreich. Die Identität ist nicht bestätigt." aria-pressed="false">2</button></div></div>
+    <div class="explain"><h2>Freigabe prüfen</h2><aside class="check" aria-live="polite">SIGNAL zeigt Zeitpunkt, Quelle und Ergebnis der Änderung.</aside><a href="/de/quickstart">Schnellstart →</a></div></article></section>
+   <dialog class="lightbox"><button aria-label="Schließen">×</button><img alt=""></dialog>
+   <section class="band"><h2>So funktioniert es</h2><ol class="steps"><li>Binden Sie die Quellen in AIS Bridge an. Senden Sie je System ein signiertes Testereignis und prüfen Sie den Eingang.</li><li>ApexQuorum prüft jeden Vorgang anhand von Preisverlauf, Freigaben und Lagerbeständen. Abweichungen werden markiert, der manuelle Tabellenvergleich entfällt.</li><li>Öffnen Sie das Ereignis in SIGNAL. Vergleichen Sie in Divergence Field die abweichenden Einträge.</li><li>Halten Sie Ihre Entscheidung in Reviews fest. Die Aktion erscheint im Prüfprotokoll.</li></ol></section>
+   <section class="band" id="cases"><h2>Vier typische Prüffälle</h2><div class="cards cases"><article><h3>Ungeklärter Rabatt</h3><p>Freigegeben waren 100 €, berechnet wurden 80 €. Prüfen Sie die betroffenen Bestellungen. Erklärt eine Aktion die Differenz von 20 € pro Stück?</p></article><article><h3>Falsches Gerät ausgegeben</h3><p>Im Antrag und in der Freigabe steht Laptop A, im Ausgabebeleg Laptop B. Gleichen Sie vor der Rückfrage die Inventarnummern ab.</p></article><article><h3>Ungewöhnlich viele Bestandskorrekturen</h3><p>Nach einem Import häufen sich Änderungen. Vergleichen Sie die betroffenen Artikel mit der geplanten Aktualisierung.</p></article><article><h3>Preisänderung durch ein Dienstkonto</h3><p>Wenn die Quelle den Auslöser übermittelt, lässt sich prüfen, wer den Auftrag gestartet hat und welche Artikel freigegeben waren.</p></article></div></section>
+   <section class="band" id="security"><h2>Sicherheit auf Ihrem Server</h2><p>Geschäftsdaten, Belege und Modelltraining bleiben in Ihrer Umgebung. Docker Compose startet die Dienste. Nach erfolgreicher Domainprüfung bezieht und erneuert Caddy das öffentliche HTTPS-Zertifikat automatisch.</p>
+<p>Signierte Anfragen helfen, manipulierte Daten zu erkennen. Die reguläre Bereinigung lässt das Prüfprotokoll aus. Exportieren Sie es für eine unveränderbare Archivierung separat in einen schreibgeschützten Speicher und prüfen Sie die Prüfsummen.</p><a href="/de/quickstart">Schnellstart →</a></section></main>
+<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov<br><a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<a href="/de/terms">Nutzungsbedingungen</a><a href="/de/privacy">Datenschutzerklärung</a><a href="/de/refund">Erstattungsbedingungen</a></footer></body></html>

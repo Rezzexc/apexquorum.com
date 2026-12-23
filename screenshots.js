@@ -1,16 +1,13 @@
-// Add public demo screenshots here, then run node render.mjs.
-export const productScreenshots = [
-  {
-    screen: 'Divergence Field',
-    file: 'overview.png',
-    en: ['What changed between two orders?', 'Find the catalog change between the two orders on the timeline.', 'Compare product IDs and unit prices, including any discount.'],
-    uk: ['Що змінилося між замовленнями?', 'На шкалі знайдіть зміну товару між двома замовленнями.', 'Порівняйте коди товарів і ціни за одиницю з урахуванням знижки.']
-  },
-
-  {
-    screen: 'SIGNAL',
-    file: 'signal.png',
-    en: ['What did the store record at 09:13?', 'Select the product update between the two orders. The inspector shows the source, time and outcome of the change.', 'The update succeeded. The record does not identify the operator. Check the store’s audit log before assigning responsibility.'],
-    uk: ['Що магазин зафіксував о 09:13?', 'Виберіть зміну товару між двома замовленнями. В інспекторі видно джерело, час і результат операції.', 'Зміну виконано успішно. Запис не ідентифікує виконавця. Перш ніж визначати відповідального, звірте журнал аудиту магазину.']
-  },
+// Navigation, interactive order trace and evidence notes in display order.
+export const labels = {
+ en: ['Pricing','Quickstart','FAQ','Sign in','Language','Example','Order','Price changed','Price difference per item','Needs review','Compare the orders','Check the product ID and unit price on both orders.','The catalog price fell by 90% between the two orders.','Check the approval','SIGNAL shows the time, source and result of the change.','An update succeeded. The operator’s identity is unverified.','Test environment only. Keys work in the Sandbox build.','Close'],
+ uk: ['Тарифи','Швидкий старт','Запитання','Увійти','Мова','Приклад','Замовлення','Зміна ціни','Різниця за одиницю','Потребує перевірки','Порівняйте замовлення','Звірте код товару та ціну за одиницю в обох замовленнях.','Між замовленнями ціна в каталозі знизилася на 90%.','Перевірте погодження','У SIGNAL видно час, джерело та результат зміни.','Зміну виконано. Особу виконавця не підтверджено.','Тестове середовище. Ключі діють лише в збірці Sandbox.','Закрити'],
+ de: ['Preise','Schnellstart','FAQ','Anmelden','Sprache','Beispiel','Bestellung','Preisänderung','Preisdifferenz pro Stück','Prüfung offen','Bestellungen vergleichen','Prüfen Sie Artikelnummer und Stückpreis beider Bestellungen.','Der Katalogpreis sank zwischen den Bestellungen um 90 %.','Freigabe prüfen','SIGNAL zeigt Zeitpunkt, Quelle und Ergebnis der Änderung.','Änderung erfolgreich. Die Identität ist nicht bestätigt.','Testumgebung. Schlüssel gelten nur für die Sandbox-Version.','Schließen'],
+ fr: ['Tarifs','Démarrage','FAQ','Connexion','Langue','Exemple','Commande','Prix modifié','Écart par article','À vérifier','Comparez les commandes','Vérifiez la référence et le prix unitaire des deux commandes.','Le prix catalogue a baissé de 90 % entre les deux commandes.','Vérifiez la validation','SIGNAL indique l’heure, la source et le résultat.','La modification a réussi. L’identité de l’opérateur reste à confirmer.','Environnement de test. Clés valables uniquement dans la version Sandbox.','Fermer'],
+ nl: ['Prijzen','Snelstart','FAQ','Inloggen','Taal','Voorbeeld','Bestelling','Prijs gewijzigd','Prijsverschil per stuk','Te controleren','Vergelijk de bestellingen','Controleer artikelnummer en stukprijs van beide bestellingen.','De catalogusprijs daalde met 90% tussen de bestellingen.','Controleer de goedkeuring','SIGNAL toont tijdstip, bron en resultaat van de wijziging.','De wijziging is gelukt. De identiteit is niet bevestigd.','Testomgeving. Sleutels werken alleen in de Sandbox-versie.','Sluiten'],
+ pl: ['Cennik','Pierwsze kroki','FAQ','Zaloguj się','Język','Przykład','Zamówienie','Zmiana ceny','Różnica za sztukę','Do sprawdzenia','Porównaj zamówienia','Sprawdź kod produktu i cenę jednostkową w obu zamówieniach.','Cena katalogowa spadła o 90% między zamówieniami.','Sprawdź zatwierdzenie','SIGNAL pokazuje czas, źródło i wynik zmiany.','Zmiana się powiodła. Nie potwierdzono tożsamości operatora.','Środowisko testowe. Klucze działają tylko w wersji Sandbox.','Zamknij']
+};
+export const screens = [
+ ['Divergence Field','overview.png',[[30,61],[60,48]]],
+ ['SIGNAL','signal.png',[[41,53],[69,65]]]
 ];
