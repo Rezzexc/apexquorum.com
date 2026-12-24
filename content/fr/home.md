@@ -1,8 +1,8 @@
-# Repérez les erreurs de prix qui réduisent vos marges
+# D’où vient cette remise ?
 
-## Retrouvez les commandes facturées au mauvais prix et vérifiez qui a validé la modification.
+## Comparez le prix du catalogue à celui de la commande.
 
-ApexQuorum rapproche les données de la boutique, de l’ERP et de l’entrepôt sur votre serveur. Suivez chaque opération de la demande initiale à son exécution.
+Ouvrez la vente dans ApexQuorum. Vérifiez qui a changé le prix, à quel moment et avec quel accord. Ces vérifications dépendent des données transmises par vos systèmes.
 
 [Essayer gratuitement pendant 14 jours](https://account.apexquorum.com)
 
@@ -15,6 +15,12 @@ ApexQuorum rapproche les données de la boutique, de l’ERP et de l’entrepôt
 3. Ouvrez l’événement dans SIGNAL. Comparez les enregistrements dans Divergence Field pour localiser l’écart.
 
 4. Consignez votre décision dans Reviews. Le journal d’audit conserve une trace de cette action.
+
+## Relier vos outils avec System Bridge
+
+Pour KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo, choisissez le profil, indiquez l’URL HTTPS de l’agent dans le webhook et configurez la signature ou le jeton d’accès. Modifiez une commande test et vérifiez son arrivée dans SIGNAL.
+
+BAS dispose d’un modèle d’export HTTP. Pour Subiekt GT et Comarch Optima, votre administrateur adapte la requête SQL aux vues de reporting. L’agent utilise un accès en lecture seule. Pour les autres outils, associez les champs JSON dans `generic_webhook`.
 
 ## Quatre situations à examiner
 

@@ -4,7 +4,7 @@ Przygotuj Node.js 24, Docker z Compose w wersji co najmniej 2.24.4, zaufane cert
 
 ## 1. Załóż konto
 
-[Wypróbuj bezpłatnie przez 14 dni](https://account.apexquorum.com) Po rejestracji automatycznie otrzymasz klucz próbny Business. Pobierz pakiet i sprawdź podpis oraz obrazy zgodnie z dołączoną instrukcją.
+[Wypróbuj bezpłatnie przez 14 dni](https://account.apexquorum.com) W panelu wybierz „Wypróbuj Business przez 14 dni”. Pobierz pakiet i sprawdź podpis oraz obrazy zgodnie z instrukcją.
 
 Jeśli w panelu nie ma pakietu, poproś o wersję próbną pod adresem support@apexquorum.com.
 
@@ -51,3 +51,11 @@ Przed aktywacją dostępne są tylko dane szkoleniowe. Utwórz organizację, wyb
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate
 ```
+
+## Podłącz systemy przez System Bridge
+
+Dla KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo wybierz profil, wpisz adres HTTPS agenta w ustawieniach webhooka i skonfiguruj podpis lub token dostępu. Zmień zamówienie testowe i sprawdź je w SIGNAL.
+
+Dla BAS użyj szablonu eksportu HTTP. W systemach Subiekt GT i Comarch Optima administrator dopasowuje szablon SQL do widoków raportowych. Agent ma tylko dostęp do odczytu. Dla pozostałych systemów przypisz pola JSON w `generic_webhook`.
+
+Otwórz CONNECTORS.md w pakiecie. Utwórz oddzielny klucz dla każdego źródła i zapisz go na serwerze agenta. Sprawdź czas zdarzenia i numer zamówienia.

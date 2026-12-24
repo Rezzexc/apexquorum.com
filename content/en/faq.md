@@ -20,6 +20,10 @@ Yes. Transfer the kit and signed license.json into the network. Ed25519 verifica
 
 Use the HTTP webhook with an integration key. For retries, keep the same event_id and payload. Check whether the source provides prices, item IDs and approval references.
 
+## How long does setup take? Do I need to write code?
+
+Allow about 15 minutes for the first event if the agent is running and your fields and authentication match a preset. You won’t need to write a parser. Local ERP systems need export or reporting access. Permissions and field mapping can take longer. Webhooks deliver new events without importing past orders.
+
 ## Does Shopify connect automatically?
 
 The Shopify and WooCommerce profiles accept webhook events. Configure the source or an integration to send them. The profile alone does not fetch order history.

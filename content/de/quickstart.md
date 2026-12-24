@@ -4,7 +4,7 @@ Sie benötigen Node.js 24, Docker mit Compose ab 2.24.4, vertrauenswürdige TLS-
 
 ## 1. Konto anlegen
 
-[14 Tage kostenlos testen](https://account.apexquorum.com) Nach der Registrierung erhalten Sie automatisch den Testschlüssel für Business. Laden Sie das Paket herunter und prüfen Sie Signatur und Images gemäß Lieferanleitung.
+[14 Tage kostenlos testen](https://account.apexquorum.com) Wählen Sie im Konto „Business 14 Tage testen“. Laden Sie das Paket herunter und prüfen Sie Signatur und Images gemäß Anleitung.
 
 Falls das Paket im Konto fehlt, erhalten Sie die Testversion auf Anfrage unter support@apexquorum.com.
 
@@ -51,3 +51,11 @@ Bis zur Aktivierung stehen nur Übungsdaten bereit. Legen Sie eine Organisation 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate
 ```
+
+## Systeme mit System Bridge verbinden
+
+Wählen Sie für KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo das passende Profil. Tragen Sie die HTTPS-Adresse des Agenten im Webhook ein und richten Sie die Signatur oder den Zugriff ein. Ändern Sie einen Testauftrag und prüfen Sie ihn in SIGNAL.
+
+Für BAS gibt es eine HTTP-Exportvorlage. Für Subiekt GT und Comarch Optima passt die Administration die SQL-Vorlage an die Berichtsansichten an. Der Agent liest nur. Für andere Systeme ordnen Sie die JSON-Felder in `generic_webhook` zu.
+
+Öffnen Sie CONNECTORS.md im Paket. Erstellen Sie einen Schlüssel je Quelle und speichern Sie ihn auf dem Agentenserver. Prüfen Sie Zeitpunkt und Auftragsnummer.

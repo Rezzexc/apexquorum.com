@@ -1,8 +1,8 @@
-# Wykrywaj błędy cenowe, które obniżają marżę
+# Skąd wziął się ten rabat?
 
-## Znajdź zamówienia ze zbyt niską ceną i sprawdź, kto zatwierdził zmianę.
+## Porównaj cenę katalogową z ceną na zamówieniu.
 
-ApexQuorum porównuje dane ze sklepu, systemu ERP i magazynu na Twoim serwerze. Prześledź operację od wniosku po faktyczną sprzedaż lub wydanie towaru.
+Otwórz sprzedaż w ApexQuorum. Sprawdź, kto zmienił cenę, kiedy i za czyją zgodą. Zakres kontroli zależy od danych przesłanych przez Twoje systemy.
 
 [Wypróbuj bezpłatnie przez 14 dni](https://account.apexquorum.com)
 
@@ -15,6 +15,12 @@ ApexQuorum porównuje dane ze sklepu, systemu ERP i magazynu na Twoim serwerze. 
 3. Otwórz zdarzenie w SIGNAL. Porównaj wpisy w Divergence Field i znajdź miejsce, w którym pojawiła się różnica.
 
 4. Zapisz decyzję w Reviews. Dziennik audytu zachowa ślad tej czynności.
+
+## Podłącz systemy przez System Bridge
+
+Dla KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo wybierz profil, wpisz adres HTTPS agenta w ustawieniach webhooka i skonfiguruj podpis lub token dostępu. Zmień zamówienie testowe i sprawdź je w SIGNAL.
+
+Dla BAS użyj szablonu eksportu HTTP. W systemach Subiekt GT i Comarch Optima administrator dopasowuje szablon SQL do widoków raportowych. Agent ma tylko dostęp do odczytu. Dla pozostałych systemów przypisz pola JSON w `generic_webhook`.
 
 ## Cztery sytuacje warte sprawdzenia
 

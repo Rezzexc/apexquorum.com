@@ -1,8 +1,8 @@
-# Find pricing errors that eat into your margins
+# Where did that discount come from?
 
-## See which orders went through at the wrong price and who approved the change.
+## Compare the catalogue price with the order.
 
-ApexQuorum links store, ERP and warehouse records on your own server. Your team can trace a discrepancy from the original request to the actual transaction.
+Open the sale in ApexQuorum. Check when the price changed, who changed it and whether anyone approved it. What you can verify depends on the records your systems send.
 
 [Try free for 14 days](https://account.apexquorum.com)
 
@@ -15,6 +15,12 @@ ApexQuorum links store, ERP and warehouse records on your own server. Your team 
 3. Open the event in SIGNAL. Use Divergence Field to compare the records and see where they differ.
 
 4. Record your decision in Reviews. The audit log keeps a record of the action.
+
+## Connect your systems with System Bridge
+
+For KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo, select a profile, enter the agent’s HTTPS URL in the webhook settings and configure the signature or access token. Update a test order and check it in SIGNAL.
+
+Use the HTTP export template for BAS. For Subiekt GT and Comarch Optima, have an administrator match the SQL template to your reporting views. The agent only reads data. For other systems, map JSON fields in `generic_webhook`.
 
 ## Four cases worth checking
 

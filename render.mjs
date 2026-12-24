@@ -51,11 +51,12 @@ for(const lang of languages){
     <div class="explain"><h2>${t[n]}</h2><aside class="check" aria-live="polite">${t[n+1]}</aside><a href="${url('quickstart')}">${t[1]} →</a></div></article>`;
  }
  function home(){
-   const [[heading],[lead,description,cta],[how,...steps],[cases,...examples],[security,...notes]]=parts(docs.home);
+   const [[heading],[lead,description,cta],[how,...steps],[connect,...sources],[cases,...examples],[security,...notes]]=parts(docs.home);
    return `<section class="hero"><div class="pitch"><h1>${title(heading)}</h1><p>${title(lead)}</p><p>${description}</p>${block(cta)}</div>${trace()}</section>
    <section class="showcase" id="demo">${screens.map(feature).join('')}</section>
    <dialog class="lightbox"><button aria-label="${t[16]}">×</button><img alt=""></dialog>
    <section class="band"><h2>${title(how)}</h2><ol class="steps">${steps.map(s=>`<li>${inline(s.replace(/^\d+\. /,''))}</li>`).join('')}</ol></section>
+   <section class="band" id="connectors"><h2>${title(connect)}</h2>${paragraphs(sources)}<a href="${url('quickstart')}">${t[1]} →</a></section>
    <section class="band" id="cases"><h2>${title(cases)}</h2><div class="cards cases">${examples.map((s,i)=>i%2?'':`<article>${block(s)}${block(examples[i+1])}</article>`).join('')}</div></section>
    <section class="band" id="security"><h2>${title(security)}</h2>${paragraphs(notes)}<a href="${url('quickstart')}">${t[1]} →</a></section>`;
  }

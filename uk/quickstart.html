@@ -20,7 +20,7 @@
 <a class="secondary login" data-profile="Кабінет" href="https://account.apexquorum.com/?mode=login&amp;lang=uk">Увійти</a>
 <a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=uk">Реєстрація</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap"><article class="reading"><h1>Швидкий старт</h1><p>Потрібні Node.js 24, Docker із Compose від 2.24.4, довірені сертифікати TLS і місце для образів, журналів бази даних та резервних копій.</p>
-    <section><h2>1. Створіть обліковий запис</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=uk">Спробувати безкоштовно на 14 днів</a> Після реєстрації ви автоматично отримаєте пробний ключ Business. Завантажте комплект, перевірте підпис і образи за інструкцією постачання.</p>
+    <section><h2>1. Створіть обліковий запис</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=uk">Спробувати безкоштовно на 14 днів</a> У кабінеті натисніть «Спробувати Business на 14 днів». Завантажте комплект і перевірте підпис та образи за інструкцією.</p>
 <p>Якщо архіву немає в кабінеті, запитайте тестову збірку на <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Підготуйте новий сервер</h2><p>Завантажте образи в Docker. У каталозі комплекту один раз виконайте команди нижче. Обмежте доступ до <code>.local/distribution</code>. Перевірте імена в сертифікатах і довіру до них.</p>
 <pre><code>node scripts/init-distribution.mjs
 node scripts/init-tls.mjs</code></pre></section><section><h2>3. Запустіть служби</h2><p>Для локального доступу виконайте команду й відкрийте https://127.0.0.1:24332 з довіреним сертифікатом.</p>
@@ -34,6 +34,8 @@ docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
 <p>Перевірте, чи завершилася служба <code>migrate</code> з кодом 0.</p></section><section><h2>4. Активуйте ліцензію</h2><p><code>.local/distribution/activation/admin.password</code></p>
 <p>Увійдіть як admin із паролем із цього файлу. Змініть пароль і ввійдіть знову. Власник інсталяції вводить ключ або обирає підписаний файл. Для онлайн-активації вкажіть повну HTTPS-адресу сервісу активації в <code>AQ_ACTIVATION_URL</code>.</p>
 <p>До активації доступні лише навчальні дані. Створіть організацію, оберіть бізнес-комплекси та перевірте в System Bridge підписану подію з кожного джерела.</p>
-<pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
+<pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section><section><h2>Підключення через System Bridge</h2><p>Для KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo виберіть профіль, вкажіть HTTPS-адресу агента у вебхуку та налаштуйте підпис або доступ. Змініть тестове замовлення й перевірте його в SIGNAL.</p>
+<p>Для BAS використайте шаблон HTTP-експорту. Для Subiekt GT та Comarch Optima адміністратор підставить назви полів у SQL-шаблон. Агент лише читає дані. Для інших систем у <code>generic_webhook</code> вкажіть шляхи до полів JSON.</p>
+<p>Відкрийте CONNECTORS.md з комплекту. Для кожного джерела створіть окремий ключ і збережіть його на сервері агента. Перевірте час події та номер замовлення.</p></section></article></main>
 <footer class="wrap"><div>© 2026 ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov) · Миколаїв, Україна (Mykolaiv, Ukraine) · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
 <div class="legal-links"><a href="/uk/terms">Умови користування</a><a href="/uk/privacy">Політика конфіденційності</a><a href="/uk/refund">Умови повернення коштів</a></div></footer></body></html>

@@ -14,17 +14,17 @@ Bij jaarbetaling bespaart u minstens 20% ten opzichte van twaalf maandbetalingen
 
 ## Starter
 
-Vergelijk uw webshop met uw ERP. Als u € 20 verlies per stuk voorkomt, dekken vijf stuks het maandbedrag van € 99.
+Begin met twee systemen, zoals je winkel en ERP. Controleer welke bestellingen na een prijswijziging zijn geplaatst.
 
 ## Business
 
-Volg een aanvraag via de goedkeuring tot de uitgifte in verschillende systemen. Een correctie die € 300 verlies voorkomt, dekt het maandbedrag van € 299.
+Vergelijk aanvragen, goedkeuringen en leveringen uit meerdere systemen. Je licentie bepaalt het aantal bronnen.
 
 ## Enterprise
 
 Mail support@apexquorum.com om het aantal systemen af te stemmen en een offerte op maat te krijgen.
 
-De voorbeelden betreffen alleen het abonnement. Tel ook integratie, infrastructuur en werkuren mee.
+Plan tijd in voor het instellen van toegang, exports en back-ups.
 
 ## Wat gebeurt er als de licentie verloopt?
 

@@ -4,7 +4,7 @@ Prévoyez Node.js 24, Docker avec Compose 2.24.4 ou version ultérieure, des cer
 
 ## 1. Créez votre compte
 
-[Essayer gratuitement pendant 14 jours](https://account.apexquorum.com) Votre clé d’essai Business est délivrée automatiquement à l’inscription. Téléchargez le kit et vérifiez sa signature et ses images selon le guide fourni.
+[Essayer gratuitement pendant 14 jours](https://account.apexquorum.com) Dans votre compte, choisissez « Essayer Business pendant 14 jours ». Téléchargez le kit et suivez les instructions pour vérifier la signature et les images.
 
 Si le kit ne figure pas dans votre compte, demandez la version d’essai à support@apexquorum.com.
 
@@ -51,3 +51,11 @@ Seules les données d’exercice sont accessibles avant activation. Créez une o
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate
 ```
+
+## Relier vos outils avec System Bridge
+
+Pour KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo, choisissez le profil, indiquez l’URL HTTPS de l’agent dans le webhook et configurez la signature ou le jeton d’accès. Modifiez une commande test et vérifiez son arrivée dans SIGNAL.
+
+BAS dispose d’un modèle d’export HTTP. Pour Subiekt GT et Comarch Optima, votre administrateur adapte la requête SQL aux vues de reporting. L’agent utilise un accès en lecture seule. Pour les autres outils, associez les champs JSON dans `generic_webhook`.
+
+Ouvrez CONNECTORS.md dans le kit. Créez une clé par source et conservez-la sur le serveur de l’agent. Vérifiez l’heure et le numéro de commande.

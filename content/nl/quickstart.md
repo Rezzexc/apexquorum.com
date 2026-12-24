@@ -4,7 +4,7 @@ Zorg voor Node.js 24, Docker met Compose 2.24.4 of hoger, vertrouwde TLS-certifi
 
 ## 1. Maak een account aan
 
-[14 dagen gratis proberen](https://account.apexquorum.com) Na registratie krijgt u automatisch de proefsleutel voor Business. Download het pakket en controleer de handtekening en images volgens de meegeleverde instructies.
+[14 dagen gratis proberen](https://account.apexquorum.com) Kies in je account ‘Business 14 dagen proberen’. Download het pakket en controleer de handtekening en de images volgens de instructies.
 
 Ontbreekt het pakket in uw account? Vraag de proefversie aan via support@apexquorum.com.
 
@@ -51,3 +51,11 @@ Vóór activering zijn alleen oefengegevens beschikbaar. Maak een organisatie aa
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate
 ```
+
+## Systemen koppelen met System Bridge
+
+Kies voor KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo het juiste profiel. Vul de HTTPS-URL van de agent in bij de webhook en stel de handtekening of het toegangstoken in. Wijzig een testbestelling en controleer deze in SIGNAL.
+
+Gebruik voor BAS het sjabloon voor HTTP-export. Bij Subiekt GT en Comarch Optima past de beheerder het SQL-sjabloon aan de rapportageweergaven aan. De agent heeft alleen leesrechten. Koppel voor andere systemen de JSON-velden in `generic_webhook`.
+
+Open CONNECTORS.md in het pakket. Maak per bron een sleutel aan en bewaar die op de server van de agent. Controleer de tijd en het ordernummer.

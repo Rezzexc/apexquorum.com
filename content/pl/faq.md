@@ -20,6 +20,10 @@ Tak. Przenieś pakiet i podpisany plik license.json do sieci wewnętrznej. Syste
 
 Wysyłaj zdarzenia przez webhook HTTP z kluczem integracji. Przy ponownej wysyłce zachowaj event_id i treść. Sprawdź ceny, identyfikatory produktów i odwołania do zgód.
 
+## Ile trwa podłączenie? Czy trzeba pisać kod?
+
+Zaplanuj około 15 minut na pierwsze zdarzenie, jeśli agent już działa, a pola i uwierzytelnianie pasują do profilu. Nie musisz pisać parsera. W lokalnym ERP uzyskanie dostępu do eksportu i przypisanie pól może potrwać dłużej. Webhook przesyła nowe zdarzenia bez pobierania historii.
+
 ## Czy profil Shopify pobiera historię?
 
 Profile Shopify i WooCommerce odbierają webhooki. Skonfiguruj wysyłkę u źródła lub przez integrację. Sam profil nie pobiera historii.

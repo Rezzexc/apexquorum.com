@@ -20,6 +20,10 @@ Ja. Breng het pakket en het ondertekende bestand license.json over naar uw netwe
 
 Stuur gebeurtenissen via de HTTP-webhook met een integratiesleutel. Houd event_id en inhoud bij herhaling gelijk. Controleer prijzen, artikelcodes en verwijzingen naar goedkeuringen.
 
+## Hoe lang duurt het koppelen? Moet ik zelf code schrijven?
+
+Reken op ongeveer 15 minuten voor de eerste gebeurtenis als de agent draait en de velden en authenticatie bij het profiel passen. Je hoeft dan geen parser te schrijven. Bij een lokaal ERP kunnen exportrechten en veldkoppelingen meer tijd kosten. Webhooks sturen nieuwe gebeurtenissen door zonder oude orders te importeren.
+
 ## Haalt het Shopify-profiel de historie op?
 
 De profielen voor Shopify en WooCommerce ontvangen webhooks. Stel verzending in bij de bron of via een integratie. Het profiel haalt zelf geen historie op.

@@ -14,17 +14,17 @@ Płatność roczna pozwala zaoszczędzić co najmniej 20% w porównaniu z 12 op�
 
 ## Starter
 
-Porównuj sklep i ERP. Jeśli unikniesz straty 20 € na sztuce, pięć sztuk pokryje miesięczny koszt 99 €.
+Zacznij od dwóch systemów, na przykład sklepu i ERP. Sprawdź zamówienia złożone po zmianie ceny.
 
 ## Business
 
-Śledź wniosek, zgodę i wydanie w kilku systemach. Jedna korekta, która pozwoli uniknąć straty 300 €, pokryje miesięczną opłatę 299 €.
+Porównuj wnioski, zgody i wydania z kilku systemów. Licencja określa liczbę źródeł.
 
 ## Enterprise
 
 Napisz na support@apexquorum.com, aby uzgodnić liczbę systemów i otrzymać indywidualną ofertę.
 
-Przykłady obejmują tylko abonament. Uwzględnij też koszt integracji, infrastruktury i pracy zespołu.
+Uwzględnij czas administratora na konfigurację dostępu, eksportów i kopii zapasowych.
 
 ## Co się stanie po wygaśnięciu licencji?
 

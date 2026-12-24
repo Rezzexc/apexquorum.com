@@ -14,17 +14,17 @@ Annual billing saves at least 20% compared with 12 monthly payments.
 
 ## Starter
 
-Compare your store with your ERP. At €20 of confirmed avoidable loss per unit, five units would cover the €99 monthly fee.
+Start with two systems, such as a store and an ERP. Check which orders went through after a price change.
 
 ## Business
 
-Follow a request through approval and dispatch across several systems. If a checked discrepancy saves €300, that covers one month at €299.
+Compare requests, approvals and dispatch records across systems. Your licence sets the source limit.
 
 ## Enterprise
 
 Email support@apexquorum.com to confirm the number of systems and get a tailored quote.
 
-These examples cover subscription fees only. Include integration, infrastructure and staff time in your calculation.
+Budget separately for the administrator’s time to configure access, exports and backups.
 
 ## What happens when my licence expires?
 

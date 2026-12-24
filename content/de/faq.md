@@ -20,6 +20,10 @@ Ja. Übertragen Sie Paket und signierte license.json ins interne Netz. Die Ed255
 
 Senden Sie Ereignisse per HTTP-Webhook mit Integrationsschlüssel. Behalten Sie bei Wiederholungen event_id und Inhalt bei. Prüfen Sie Preise, Artikelkennungen und Freigabeverweise.
 
+## Wie lange dauert die Anbindung? Muss ich programmieren?
+
+Rechnen Sie mit etwa 15 Minuten bis zum ersten Ereignis, wenn der Agent läuft und Felder und Anmeldung zum Profil passen. Ein eigener Parser ist dann überflüssig. Bei lokaler ERP-Software können Exportrechte und Feldzuordnung mehr Zeit kosten. Webhooks liefern neue Ereignisse und laden keine alten Aufträge.
+
 ## Lädt das Shopify-Profil Bestellungen selbst?
 
 Die Profile für Shopify und WooCommerce empfangen Webhooks. Richten Sie den Versand an der Quelle oder über eine Integration ein. Das Profil ruft die Historie nicht selbst ab.

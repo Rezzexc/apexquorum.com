@@ -1,8 +1,8 @@
-# Preisfehler erkennen, bevor sie weitere Marge kosten
+# Woher kommt der Rabatt?
 
-## Finden Sie Bestellungen mit zu niedrigen Preisen und prüfen Sie, wer die Änderung freigegeben hat.
+## Vergleichen Sie den Katalogpreis mit dem Preis im Auftrag.
 
-ApexQuorum verknüpft Daten aus Shop, ERP und Lager auf Ihrem Server. Verfolgen Sie einen Vorgang vom Antrag bis zur tatsächlichen Buchung.
+Öffnen Sie den Verkauf in ApexQuorum. Prüfen Sie, wann der Preis geändert wurde, von wem und mit welcher Freigabe. Dafür müssen Ihre Systeme die entsprechenden Belege liefern.
 
 [14 Tage kostenlos testen](https://account.apexquorum.com)
 
@@ -15,6 +15,12 @@ ApexQuorum verknüpft Daten aus Shop, ERP und Lager auf Ihrem Server. Verfolgen 
 3. Öffnen Sie das Ereignis in SIGNAL. Vergleichen Sie in Divergence Field die abweichenden Einträge.
 
 4. Halten Sie Ihre Entscheidung in Reviews fest. Die Aktion erscheint im Prüfprotokoll.
+
+## Systeme mit System Bridge verbinden
+
+Wählen Sie für KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo das passende Profil. Tragen Sie die HTTPS-Adresse des Agenten im Webhook ein und richten Sie die Signatur oder den Zugriff ein. Ändern Sie einen Testauftrag und prüfen Sie ihn in SIGNAL.
+
+Für BAS gibt es eine HTTP-Exportvorlage. Für Subiekt GT und Comarch Optima passt die Administration die SQL-Vorlage an die Berichtsansichten an. Der Agent liest nur. Für andere Systeme ordnen Sie die JSON-Felder in `generic_webhook` zu.
 
 ## Vier typische Prüffälle
 

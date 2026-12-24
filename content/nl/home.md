@@ -1,8 +1,8 @@
-# Spoor prijsfouten op die uw marge verkleinen
+# Waar komt die korting vandaan?
 
-## Vind bestellingen met een te lage prijs en controleer wie de wijziging heeft goedgekeurd.
+## Vergelijk de catalogusprijs met de prijs op de bestelling.
 
-ApexQuorum vergelijkt gegevens uit uw webshop, ERP en magazijn op uw eigen server. Volg de verwerking van de oorspronkelijke aanvraag tot de uiteindelijke boeking.
+Open de verkoop in ApexQuorum. Controleer wie de prijs wijzigde, wanneer en met welke toestemming. Wat je kunt nagaan hangt af van de gegevens die je systemen doorgeven.
 
 [14 dagen gratis proberen](https://account.apexquorum.com)
 
@@ -15,6 +15,12 @@ ApexQuorum vergelijkt gegevens uit uw webshop, ERP en magazijn op uw eigen serve
 3. Open de gebeurtenis in SIGNAL. Bekijk in Divergence Field welke registraties van elkaar afwijken.
 
 4. Leg uw besluit vast in Reviews. Het auditlog registreert deze handeling.
+
+## Systemen koppelen met System Bridge
+
+Kies voor KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo het juiste profiel. Vul de HTTPS-URL van de agent in bij de webhook en stel de handtekening of het toegangstoken in. Wijzig een testbestelling en controleer deze in SIGNAL.
+
+Gebruik voor BAS het sjabloon voor HTTP-export. Bij Subiekt GT en Comarch Optima past de beheerder het SQL-sjabloon aan de rapportageweergaven aan. De agent heeft alleen leesrechten. Koppel voor andere systemen de JSON-velden in `generic_webhook`.
 
 ## Vier situaties om te onderzoeken
 

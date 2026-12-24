@@ -20,6 +20,10 @@ Oui. Transférez le kit et le fichier license.json signé. La signature Ed25519 
 
 Envoyez les événements par webhook HTTP avec une clé d’intégration. Conservez event_id et le contenu lors d’un nouvel envoi. Vérifiez les prix, les références et les identifiants de validation.
 
+## Combien de temps faut-il prévoir ? Dois-je écrire du code ?
+
+Comptez environ 15 minutes pour le premier événement si l’agent est en service et que les champs et l’authentification correspondent au profil. Pas besoin de programmer un analyseur. Pour un ERP local, les droits d’export et la correspondance des champs peuvent demander plus de temps. Les webhooks transmettent les nouveaux événements sans importer l’historique.
+
 ## Shopify envoie-t-il automatiquement l’historique ?
 
 Les profils Shopify et WooCommerce reçoivent des webhooks. Configurez l’envoi depuis la source ou une intégration. Le profil seul ne récupère pas l’historique.

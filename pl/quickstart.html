@@ -20,7 +20,7 @@
 <a class="secondary login" data-profile="Konto" href="https://account.apexquorum.com/?mode=login&amp;lang=pl">Zaloguj się</a>
 <a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=pl">Rejestracja</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap"><article class="reading"><h1>Szybki start</h1><p>Przygotuj Node.js 24, Docker z Compose w wersji co najmniej 2.24.4, zaufane certyfikaty TLS oraz miejsce na obrazy, dzienniki bazy danych i kopie zapasowe.</p>
-    <section><h2>1. Załóż konto</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=pl">Wypróbuj bezpłatnie przez 14 dni</a> Po rejestracji automatycznie otrzymasz klucz próbny Business. Pobierz pakiet i sprawdź podpis oraz obrazy zgodnie z dołączoną instrukcją.</p>
+    <section><h2>1. Załóż konto</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=pl">Wypróbuj bezpłatnie przez 14 dni</a> W panelu wybierz „Wypróbuj Business przez 14 dni”. Pobierz pakiet i sprawdź podpis oraz obrazy zgodnie z instrukcją.</p>
 <p>Jeśli w panelu nie ma pakietu, poproś o wersję próbną pod adresem <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Przygotuj nowy serwer</h2><p>Załaduj obrazy. W katalogu pakietu wykonaj poniższe polecenia tylko raz. Ogranicz dostęp do <code>.local/distribution</code>. Sprawdź nazwy w certyfikatach i łańcuch zaufania.</p>
 <pre><code>node scripts/init-distribution.mjs
 node scripts/init-tls.mjs</code></pre></section><section><h2>3. Uruchom usługi</h2><p>Dla dostępu lokalnego wykonaj polecenie i otwórz https://127.0.0.1:24332 z zaufanym certyfikatem.</p>
@@ -34,6 +34,8 @@ docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
 <p>Sprawdź, czy <code>migrate</code> zakończył działanie z kodem 0.</p></section><section><h2>4. Aktywuj licencję</h2><p><code>.local/distribution/activation/admin.password</code></p>
 <p>Zaloguj się jako admin hasłem z tego pliku. Zmień hasło i zaloguj się ponownie. Właściciel instalacji wpisuje klucz lub wybiera podpisany plik. Do aktywacji online podaj pełny adres HTTPS usługi w <code>AQ_ACTIVATION_URL</code>.</p>
 <p>Przed aktywacją dostępne są tylko dane szkoleniowe. Utwórz organizację, wybierz pakiety biznesowe i sprawdź w System Bridge podpisane zdarzenie z każdego źródła.</p>
-<pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
+<pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section><section><h2>Podłącz systemy przez System Bridge</h2><p>Dla KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo wybierz profil, wpisz adres HTTPS agenta w ustawieniach webhooka i skonfiguruj podpis lub token dostępu. Zmień zamówienie testowe i sprawdź je w SIGNAL.</p>
+<p>Dla BAS użyj szablonu eksportu HTTP. W systemach Subiekt GT i Comarch Optima administrator dopasowuje szablon SQL do widoków raportowych. Agent ma tylko dostęp do odczytu. Dla pozostałych systemów przypisz pola JSON w <code>generic_webhook</code>.</p>
+<p>Otwórz CONNECTORS.md w pakiecie. Utwórz oddzielny klucz dla każdego źródła i zapisz go na serwerze agenta. Sprawdź czas zdarzenia i numer zamówienia.</p></section></article></main>
 <footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
 <div class="legal-links"><a href="/pl/terms">Warunki korzystania</a><a href="/pl/privacy">Polityka prywatności</a><a href="/pl/refund">Zasady zwrotu środków</a></div></footer></body></html>

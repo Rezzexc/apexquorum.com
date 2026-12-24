@@ -14,17 +14,17 @@ Le paiement annuel réduit le prix d’au moins 20 % par rapport à douze mensua
 
 ## Starter
 
-Comparez votre boutique et votre ERP. Si vous évitez une perte de 20 € par article, cinq articles couvrent les 99 € d’abonnement mensuel.
+Commencez avec deux systèmes, par exemple la boutique et l’ERP. Vérifiez les commandes passées après une modification de prix.
 
 ## Business
 
-Suivez la demande, sa validation et la sortie de stock dans plusieurs systèmes. Une correction qui évite 300 € de pertes couvre un mois à 299 €.
+Rapprochez les demandes, les validations et les sorties de stock. La licence fixe le nombre de sources.
 
 ## Enterprise
 
 Écrivez à support@apexquorum.com pour préciser le nombre de systèmes et obtenir un devis personnalisé.
 
-Ces exemples couvrent uniquement l’abonnement. Ajoutez le coût de l’intégration, de l’infrastructure et du temps de travail.
+Prévoyez du temps pour configurer les accès, les exports et les sauvegardes.
 
 ## Que se passe-t-il à l’échéance ?
 

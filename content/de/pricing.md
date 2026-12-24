@@ -14,17 +14,17 @@ Bei jährlicher Zahlung sparen Sie gegenüber zwölf Monatszahlungen mindestens 
 
 ## Starter
 
-Gleichen Sie Shop und ERP ab. Vermeiden Sie 20 € Verlust pro Stück, decken fünf Stück den Monatspreis von 99 €.
+Beginnen Sie mit zwei Systemen, etwa Shop und ERP. Prüfen Sie die Bestellungen nach einer Preisänderung.
 
 ## Business
 
-Verfolgen Sie Antrag, Freigabe und Ausgabe über mehrere Systeme. Eine Korrektur, die 300 € Verlust verhindert, deckt den Monatspreis von 299 €.
+Vergleichen Sie Anträge, Freigaben und Ausgaben aus mehreren Systemen. Die Lizenz legt die Anzahl der Quellen fest.
 
 ## Enterprise
 
 Schreiben Sie an support@apexquorum.com, um die Anzahl der Systeme abzustimmen und ein individuelles Angebot zu erhalten.
 
-Die Beispiele berücksichtigen nur die Lizenz. Kalkulieren Sie auch Integration, Betrieb und Arbeitszeit ein.
+Planen Sie Zeit für Zugriffsrechte, Exporte und Datensicherung ein.
 
 ## Was passiert bei Ablauf?
 
