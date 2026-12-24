@@ -111,3 +111,17 @@ function redirect(f,target){
 }
 for(const l of ['en','uk'])for(const [key,target] of Object.entries(old))redirect(l+'/'+key+'.html','/'+l+'/'+target);
 for(const [key,target] of Object.entries({...old,cases:'#cases',console:'#demo',benchmarks:'#security',editions:'pricing',rights:'terms',faq:'faq',pricing:'pricing',quickstart:'quickstart',privacy:'privacy',refund:'refund',terms:'terms'}))redirect(key+'.html','/en/'+target);
+const today = new Date().toISOString().split('T')[0];
+const xmlUrls = languages.flatMap(lang => 
+  pages.map(page => {
+    const loc = site + path(lang, page);
+    const alternates = languages.map(l => 
+      `    <xhtml:link rel="alternate" hreflang="${l}" href="${site + path(l, page)}" />`
+    ).join('\n');
+    const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${site + path('en', page)}" />`;
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n${xDefault}\n  </url>`;
+  })
+).join('\n');
+
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xmlUrls}\n</urlset>\n`);
+writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
