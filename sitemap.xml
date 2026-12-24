@@ -1,215 +1,465 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
   <url>
-       <loc>https://apexquorum.com/en/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/en/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/uk/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/uk/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/uk/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/uk/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/en/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://apexquorum.com/uk/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/uk/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/uk/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/uk/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/de/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/de/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/fr/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/fr/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/nl/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
   <url>
-       <loc>https://apexquorum.com/nl/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/pricing</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/pricing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/pricing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/pricing" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/pricing" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/pricing" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/quickstart</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/quickstart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/quickstart" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/quickstart" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/quickstart" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/quickstart" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/faq</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/faq" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/faq" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/faq" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/terms</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/terms" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/terms" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/privacy</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/privacy</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/privacy" />
   </url>
   <url>
-       <loc>https://apexquorum.com/pl/refund</loc>
-       <lastmod>2026-12-24T22:39:16+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://apexquorum.com/pl/refund</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apexquorum.com/en/refund" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/refund" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://apexquorum.com/de/refund" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/refund" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/refund" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/refund" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/refund" />
   </url>
 </urlset>

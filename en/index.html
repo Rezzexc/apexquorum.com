@@ -8,6 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/">
 <link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/">
 <link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/">
+<link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/">
 <link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=d2c774b642ae"><script defer src="/app.js?v=a1d52cc312af"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="/en/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
@@ -16,7 +17,7 @@
   <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
 </svg><span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav"><a href="/en/pricing">Pricing</a><a href="/en/quickstart">Quickstart</a><a href="/en/faq">FAQ</a></nav>
-<select id="lang" aria-label="Language"><option value="/en/" selected>EN</option><option value="/uk/">UK</option><option value="/de/">DE</option><option value="/fr/">FR</option><option value="/nl/">NL</option><option value="/pl/">PL</option></select>
+<label class="locale-picker" title="English"><select id="lang" aria-label="Language"><option value="/en/" selected>EN — English</option><option value="/uk/">UK — Українська</option><option value="/de/">DE — Deutsch</option><option value="/fr/">FR — Français</option><option value="/nl/">NL — Nederlands</option><option value="/pl/">PL — Polski</option></select><span aria-hidden="true">EN</span></label>
 <a class="secondary login" data-profile="Account" href="https://account.apexquorum.com/?mode=login&amp;lang=en">Log in</a>
 <a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=en">Sign up</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap"><section class="hero"><div class="pitch"><h1>Where did that discount come from?</h1><p>Compare the catalogue price with the order.</p><p>Open the sale in ApexQuorum. Check when the price changed, who changed it and whether anyone approved it. What you can verify depends on the records your systems send.</p><a class="primary" href="https://account.apexquorum.com/?mode=signup&amp;lang=en">Try free for 14 days</a></div><div class="demo"><div class="bar"><strong>Divergence Field</strong><small>Example</small></div>
@@ -24,10 +25,10 @@
     <ol><li class=""><time>09:12:01</time><i></i><div><b>Order #421</b><code>SKU 1842</code></div><strong>€120</strong></li><li class="warn"><time>09:13:17</time><i></i><div><b>Price changed</b><code>SKU 1842</code></div><strong>€120 → €12</strong></li><li class=""><time>09:14:09</time><i></i><div><b>Order #428</b><code>SKU 1842</code></div><strong>€12</strong></li></ol>
     <a href="#signal">SIGNAL · Check the approval ↓</a></div></div></section>
    <section class="showcase" id="demo"><article class="feature" id="divergence"><div class="feature-title"><strong>Divergence Field</strong></div>
-    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/overview.png" alt="Divergence Field · Compare the orders" width="3360" height="1880"></button>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/en-overview.png?v=7bd0ce9c8807" alt="Divergence Field · Compare the orders" width="3360" height="1880"></button>
     <button class="pin" style="left:30%;top:61%" aria-label="Check the product ID and unit price on both orders." aria-pressed="false">1</button><button class="pin" style="left:60%;top:48%" aria-label="The catalog price fell by 90% between the two orders." aria-pressed="false">2</button></div></div>
     <div class="explain"><h2>Compare the orders</h2><aside class="check" aria-live="polite">Check the product ID and unit price on both orders.</aside><a href="/en/quickstart">Quickstart →</a></div></article><article class="feature" id="signal"><div class="feature-title"><strong>SIGNAL</strong></div>
-    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/signal.png" alt="SIGNAL · Check the approval" width="3360" height="1880"></button>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/en-signal.png?v=a152a8b1252f" alt="SIGNAL · Check the approval" width="3360" height="1880"></button>
     <button class="pin" style="left:41%;top:53%" aria-label="SIGNAL shows the time, source and result of the change." aria-pressed="false">1</button><button class="pin" style="left:69%;top:65%" aria-label="An update succeeded. The operator’s identity is unverified." aria-pressed="false">2</button></div></div>
     <div class="explain"><h2>Check the approval</h2><aside class="check" aria-live="polite">SIGNAL shows the time, source and result of the change.</aside><a href="/en/quickstart">Quickstart →</a></div></article></section>
    <dialog class="lightbox"><button aria-label="Close">×</button><img alt=""></dialog>
