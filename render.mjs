@@ -81,6 +81,33 @@ for(const lang of languages){
     ${sections.map(([heading,...body])=>page==='faq'?`<details><summary>${title(heading)}</summary>${paragraphs(body)}</details>`:section([heading,...body])).join('')}</article>`;
  }
 
+ const homeMeta = {
+  uk: {
+    title: 'Сервіс виявлення аномалій та аудиту подій',
+    desc: 'Відкрийте стрічку подій в ApexQuorum. Контролюйте дії користувачів, відстежуйте зміни та миттєво виявляйте аномалії в роботі систем.'
+  },
+  en: {
+    title: 'User Anomaly Detection & Event Audit Platform',
+    desc: 'Open the event stream in ApexQuorum. Monitor user actions, track critical changes, and detect operational anomalies across your systems.'
+  },
+  de: {
+    title: 'Plattform für Anomalieerkennung und Ereignis-Audit',
+    desc: 'Öffnen Sie den Ereignis-Stream in ApexQuorum. Überwachen Sie Benutzeraktionen, verfolgen Sie Änderungen und erkennen Sie Anomalien sofort.'
+  },
+  fr: {
+    title: 'Plateforme de détection d’anomalies et d’audit d’événements',
+    desc: 'Ouvrez le flux d’événements dans ApexQuorum. Surveillez les actions des utilisateurs, suivez les modifications et détectez les anomalies.'
+  },
+  nl: {
+    title: 'Platform voor anomaliedetectie en gebeurtenisaudit',
+    desc: 'Open de gebeurtenisstream in ApexQuorum. Monitor gebruikersacties, volg wijzigingen en detecteer direct afwijkingen in uw systemen.'
+  },
+  pl: {
+    title: 'Platforma wykrywania anomalii i audytu zdarzeń',
+    desc: 'Otwórz strumień zdarzeń w ApexQuorum. Monitoruj działania użytkowników, śledź zmiany i natychmiast wykrywaj anomalie w systemach.'
+  }
+};
+ 
  for(const page of pages){
   const content=page==='home'?home():page==='pricing'?pricing():article(page);
   const html=`<!doctype html>
