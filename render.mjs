@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {labels,screens} from './screenshots.js';
 const site='https://apexquorum.com', account='https://account.apexquorum.com';
+const nativeNames={"uk":"Українська","en":"English","de":"Deutsch","fr":"Français","nl":"Nederlands","pl":"Polski"};
 const languages=Object.keys(labels);
 const pages=['home','pricing','quickstart','faq','terms','privacy','refund'];
 const path=(lang,page)=>`/${lang}/${page==='home'?'':page}`;
@@ -45,8 +46,12 @@ for(const lang of languages){
  }
  function feature([screen,image,pins],i){
    const n=10+i*3;
+   const filename=`screenshots/${lang}-${image}`;
+   const png=readFileSync(filename);
+   if(png.readUInt32BE(16)!==3360||png.readUInt32BE(20)!==1880)throw Error(filename+' must be 3360 × 1880');
+   const imageUrl='/'+filename+'?v='+createHash('sha256').update(png).digest('hex').slice(0,12);
    return `<article class="feature" id="${i===0?'divergence':'signal'}"><div class="feature-title"><strong>${screen}</strong></div>
-    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="/screenshots/${image}" alt="${screen} · ${t[n]}" width="3360" height="1880"></button>
+    <div class="frame"><div class="shot"><button class="screen" data-view aria-haspopup="dialog"><img loading="lazy" src="${imageUrl}" alt="${screen} · ${t[n]}" width="3360" height="1880"></button>
     ${pins.map(([x,y],j)=>`<button class="pin" style="left:${x}%;top:${y}%" aria-label="${t[n+j+1]}" aria-pressed="false">${j+1}</button>`).join('')}</div></div>
     <div class="explain"><h2>${t[n]}</h2><aside class="check" aria-live="polite">${t[n+1]}</aside><a href="${url('quickstart')}">${t[1]} →</a></div></article>`;
  }
@@ -83,11 +88,12 @@ for(const lang of languages){
 <title>${esc(title(docs[page]))} | ApexQuorum</title>
 <link rel="canonical" href="${site+url(page)}">
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
 <link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
-<select id="lang" aria-label="${t[4]}">${languages.map(l=>`<option value="${path(l,page)}"${l===lang?' selected':''}>${l.toUpperCase()}</option>`).join('')}</select>
+<label class="locale-picker" title="${nativeNames[lang]}"><select id="lang" aria-label="${t[4]}">${languages.map(l=>`<option value="${path(l,page)}"${l===lang?' selected':''}>${l.toUpperCase()} — ${nativeNames[l]}</option>`).join('')}</select><span aria-hidden="true">${lang.toUpperCase()}</span></label>
 <a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${auth('login')}">${t[3]}</a>
 <a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
