@@ -87,6 +87,13 @@ for(const lang of languages){
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title(docs[page]))} | ApexQuorum</title>
 <meta name="description" content="${esc((docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160))}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexQuorum">
+<meta property="og:title" content="${esc(title(docs[page]))} | ApexQuorum">
+<meta property="og:description" content="${esc((docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160))}">
+<meta property="og:url" content="${site+url(page)}">
+<meta property="og:image" content="${site}/screenshots/${lang}-overview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${site+url(page)}">
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
