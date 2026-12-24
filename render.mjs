@@ -92,7 +92,7 @@ for(const lang of languages){
 <meta property="og:title" content="${esc(title(docs[page]))} | ApexQuorum">
 <meta property="og:description" content="${esc((docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160))}">
 <meta property="og:url" content="${site+url(page)}">
-<meta property="og:image" content="${site}/screenshots/${lang}-overview.png">
+<meta property="og:image" content="${site}/screenshots/overview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${site+url(page)}">
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
