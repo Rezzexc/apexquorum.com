@@ -8,7 +8,7 @@ ApexQuorum verknüpft Daten aus Shop, ERP und Lager auf Ihrem Server. Verfolgen 
 
 ## So funktioniert es
 
-1. Binden Sie die Quellen in AIS Bridge an. Senden Sie je System ein signiertes Testereignis und prüfen Sie den Eingang.
+1. Binden Sie die Quellen in System Bridge an. Senden Sie je System ein signiertes Testereignis und prüfen Sie den Eingang.
 
 2. ApexQuorum prüft jeden Vorgang anhand von Preisverlauf, Freigaben und Lagerbeständen. Abweichungen werden markiert, der manuelle Tabellenvergleich entfällt.
 

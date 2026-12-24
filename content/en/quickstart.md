@@ -46,7 +46,7 @@ Check that `migrate` exited with code 0.
 
 Sign in as admin with the password from the file above. Change it and sign in again. The installation owner enters the trial key or selects the signed file. Online activation requires the issuer’s full HTTPS endpoint in `AQ_ACTIVATION_URL`.
 
-Until activation, only training data is available. Create an organisation, choose business packs and verify a signed event from each source in AIS Bridge.
+Until activation, only training data is available. Create an organisation, choose business packs and verify a signed event from each source in System Bridge.
 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate

@@ -8,7 +8,7 @@ ApexQuorum porównuje dane ze sklepu, systemu ERP i magazynu na Twoim serwerze. 
 
 ## Jak to działa
 
-1. Podłącz źródła w AIS Bridge. Z każdego systemu wyślij podpisane zdarzenie testowe i sprawdź jego odbiór.
+1. Podłącz źródła w System Bridge. Z każdego systemu wyślij podpisane zdarzenie testowe i sprawdź jego odbiór.
 
 2. ApexQuorum automatycznie porównuje każdą operację z historią cen, zatwierdzeń i stanów magazynowych. Wskazuje rozbieżności bez ręcznego porównywania tabel.
 

@@ -8,7 +8,7 @@ ApexQuorum links store, ERP and warehouse records on your own server. Your team 
 
 ## How it works
 
-1. Connect your sources in AIS Bridge. Send a signed sample from each system and check that it arrived.
+1. Connect your sources in System Bridge. Send a signed sample from each system and check that it arrived.
 
 2. ApexQuorum checks each transaction against price history, approvals and stock records. It flags discrepancies so you can skip the manual spreadsheet checks.
 

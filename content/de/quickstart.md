@@ -46,7 +46,7 @@ Prüfen Sie, ob `migrate` mit Code 0 beendet wurde.
 
 Melden Sie sich als admin mit dem Passwort aus dieser Datei an. Ändern Sie es und melden Sie sich erneut an. Der Installationsinhaber gibt den Schlüssel ein oder wählt die signierte Datei. Online muss `AQ_ACTIVATION_URL` die vollständige HTTPS-Adresse des Aktivierungsdienstes enthalten.
 
-Bis zur Aktivierung stehen nur Übungsdaten bereit. Legen Sie eine Organisation an, wählen Sie die Fachpakete aus und prüfen Sie in AIS Bridge ein signiertes Ereignis je Quelle.
+Bis zur Aktivierung stehen nur Übungsdaten bereit. Legen Sie eine Organisation an, wählen Sie die Fachpakete aus und prüfen Sie in System Bridge ein signiertes Ereignis je Quelle.
 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate

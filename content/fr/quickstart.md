@@ -46,7 +46,7 @@ Vérifiez que `migrate` s’est terminé avec le code 0.
 
 Connectez-vous en tant qu’admin avec le mot de passe de ce fichier. Modifiez-le et reconnectez-vous. Le propriétaire de l’installation saisit la clé ou sélectionne le fichier signé. En ligne, renseignez l’adresse HTTPS complète du service dans `AQ_ACTIVATION_URL`.
 
-Seules les données d’exercice sont accessibles avant activation. Créez une organisation, choisissez les modules métier et vérifiez un événement signé par source dans AIS Bridge.
+Seules les données d’exercice sont accessibles avant activation. Créez une organisation, choisissez les modules métier et vérifiez un événement signé par source dans System Bridge.
 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate

@@ -20,10 +20,12 @@ for(const lang of languages){
  mkdirSync(lang,{recursive:true});
  const t=labels[lang],url=p=>path(lang,p);
  const docs=Object.fromEntries(pages.map(p=>[p,read(`content/${lang}/${p}.md`)]));
+ const signup={uk:'Реєстрація',en:'Sign up',de:'Registrieren',fr:'S’inscrire',nl:'Registreren',pl:'Rejestracja'}[lang];
+ const auth=mode=>`${account}/?mode=${mode}&amp;lang=${lang}`;
  const seller=lang==='uk'?'Олександр Новожилов (Oleksandr Novozhylov)':'Oleksandr Novozhylov';
  const inline=s=>esc(s).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replaceAll(email,mail)
    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,text,target)=>{
-     const href=target==='refund.md'?url('refund'):target;
+     const href=target==='refund.md'?url('refund'):target===account?auth('signup'):target;
      if(!href.startsWith('/')&&!href.startsWith('https://'))throw Error(target);
      return `<a href="${href}">${text}</a>`;
    });
@@ -85,10 +87,11 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
 <select id="lang" aria-label="${t[4]}">${languages.map(l=>`<option value="${path(l,page)}"${l===lang?' selected':''}>${l.toUpperCase()}</option>`).join('')}</select>
-<a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${account}">${t[3]}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${auth('login')}">${t[3]}</a>
+<a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
 <footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}</div>
-${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</footer></body></html>\n`;
+<div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);
   if(lang==='en'&&page==='home')writeFileSync('index.html',html);

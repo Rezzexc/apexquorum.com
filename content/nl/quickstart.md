@@ -46,7 +46,7 @@ Controleer of `migrate` met code 0 is afgesloten.
 
 Meld u als admin aan met het wachtwoord uit dit bestand. Wijzig het en meld u opnieuw aan. De installatie-eigenaar voert de sleutel in of kiest het ondertekende bestand. Vul voor online activering de volledige HTTPS-URL van de activeringsdienst in bij `AQ_ACTIVATION_URL`.
 
-Vóór activering zijn alleen oefengegevens beschikbaar. Maak een organisatie aan, kies de gewenste pakketten en controleer in AIS Bridge per bron één ondertekende gebeurtenis.
+Vóór activering zijn alleen oefengegevens beschikbaar. Maak een organisatie aan, kies de gewenste pakketten en controleer in System Bridge per bron één ondertekende gebeurtenis.
 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate

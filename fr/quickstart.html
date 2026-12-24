@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart">
 <link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart">
 <link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart">
-<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=e15736313d8a"><script defer src="/app.js?v=b535f5c8da70"></script></head>
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=d2c774b642ae"><script defer src="/app.js?v=a1d52cc312af"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="/fr/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
   <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
@@ -17,9 +17,10 @@
 </svg><span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav"><a href="/fr/pricing">Tarifs</a><a href="/fr/quickstart" aria-current="page">Démarrage</a><a href="/fr/faq">FAQ</a></nav>
 <select id="lang" aria-label="Langue"><option value="/en/quickstart">EN</option><option value="/uk/quickstart">UK</option><option value="/de/quickstart">DE</option><option value="/fr/quickstart" selected>FR</option><option value="/nl/quickstart">NL</option><option value="/pl/quickstart">PL</option></select>
-<a class="secondary login" data-profile="Compte" href="https://account.apexquorum.com">Connexion</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<a class="secondary login" data-profile="Compte" href="https://account.apexquorum.com/?mode=login&amp;lang=fr">Connexion</a>
+<a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=fr">S’inscrire</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap"><article class="reading"><h1>Démarrage rapide</h1><p>Prévoyez Node.js 24, Docker avec Compose 2.24.4 ou version ultérieure, des certificats TLS de confiance et de l’espace pour les images, les journaux de la base et les sauvegardes.</p>
-    <section><h2>1. Créez votre compte</h2><p><a href="https://account.apexquorum.com">Essayer gratuitement pendant 14 jours</a> Votre clé d’essai Business est délivrée automatiquement à l’inscription. Téléchargez le kit et vérifiez sa signature et ses images selon le guide fourni.</p>
+    <section><h2>1. Créez votre compte</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=fr">Essayer gratuitement pendant 14 jours</a> Votre clé d’essai Business est délivrée automatiquement à l’inscription. Téléchargez le kit et vérifiez sa signature et ses images selon le guide fourni.</p>
 <p>Si le kit ne figure pas dans votre compte, demandez la version d’essai à <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Préparez un serveur neuf</h2><p>Importez les images. Exécutez ces commandes une seule fois dans le dossier du kit. Limitez l’accès à <code>.local/distribution</code>. Vérifiez les noms et la chaîne de confiance des certificats.</p>
 <pre><code>node scripts/init-distribution.mjs
 node scripts/init-tls.mjs</code></pre></section><section><h2>3. Lancez les services</h2><p>Pour un accès local, exécutez cette commande et ouvrez https://127.0.0.1:24332 avec un certificat de confiance.</p>
@@ -32,7 +33,7 @@ AQ_TLS_MODE=auto</code></pre>
 docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
 <p>Vérifiez que <code>migrate</code> s’est terminé avec le code 0.</p></section><section><h2>4. Activez la licence</h2><p><code>.local/distribution/activation/admin.password</code></p>
 <p>Connectez-vous en tant qu’admin avec le mot de passe de ce fichier. Modifiez-le et reconnectez-vous. Le propriétaire de l’installation saisit la clé ou sélectionne le fichier signé. En ligne, renseignez l’adresse HTTPS complète du service dans <code>AQ_ACTIVATION_URL</code>.</p>
-<p>Seules les données d’exercice sont accessibles avant activation. Créez une organisation, choisissez les modules métier et vérifiez un événement signé par source dans AIS Bridge.</p>
+<p>Seules les données d’exercice sont accessibles avant activation. Créez une organisation, choisissez les modules métier et vérifiez un événement signé par source dans System Bridge.</p>
 <pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
 <footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
-<a href="/fr/terms">Conditions d’utilisation</a><a href="/fr/privacy">Politique de confidentialité</a><a href="/fr/refund">Politique de remboursement</a></footer></body></html>
+<div class="legal-links"><a href="/fr/terms">Conditions d’utilisation</a><a href="/fr/privacy">Politique de confidentialité</a><a href="/fr/refund">Politique de remboursement</a></div></footer></body></html>

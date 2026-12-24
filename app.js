@@ -50,10 +50,14 @@ if (dialog) {
 
 // This flag only changes the link. The portal verifies its own HttpOnly cookie.
 const profile = document.querySelector('.login');
+const signup = document.querySelector('.signup');
+const loginUrl = profile.href;
 const originalLabel = profile.textContent;
 function syncProfile(){
  const active = document.cookie.split(';').some(pair=>pair.trim()==='aq_auth=1');
  const title = active ? profile.dataset.profile : originalLabel;
+ signup.hidden=active;
+ profile.href=active?'https://account.apexquorum.com/?lang='+document.documentElement.lang:loginUrl;
  profile.title=title;
  profile.setAttribute('aria-label',title);
  profile.classList.toggle('signed',active);

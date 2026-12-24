@@ -8,7 +8,7 @@ ApexQuorum vergelijkt gegevens uit uw webshop, ERP en magazijn op uw eigen serve
 
 ## Zo werkt het
 
-1. Koppel de bronnen in AIS Bridge. Stuur vanuit elk systeem een ondertekend testbericht en controleer de ontvangst.
+1. Koppel de bronnen in System Bridge. Stuur vanuit elk systeem een ondertekend testbericht en controleer de ontvangst.
 
 2. ApexQuorum toetst elke transactie aan de prijshistorie, goedkeuringen en voorraadgegevens. U ziet afwijkingen zonder zelf tabellen te vergelijken.
 

@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/quickstart">
 <link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/quickstart">
 <link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/quickstart">
-<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=e15736313d8a"><script defer src="/app.js?v=b535f5c8da70"></script></head>
+<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="/style.css?v=d2c774b642ae"><script defer src="/app.js?v=a1d52cc312af"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="/uk/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 36" width="42" height="36" shape-rendering="geometricPrecision">
   <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
@@ -17,9 +17,10 @@
 </svg><span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav"><a href="/uk/pricing">Тарифи</a><a href="/uk/quickstart" aria-current="page">Швидкий старт</a><a href="/uk/faq">Запитання</a></nav>
 <select id="lang" aria-label="Мова"><option value="/en/quickstart">EN</option><option value="/uk/quickstart" selected>UK</option><option value="/de/quickstart">DE</option><option value="/fr/quickstart">FR</option><option value="/nl/quickstart">NL</option><option value="/pl/quickstart">PL</option></select>
-<a class="secondary login" data-profile="Кабінет" href="https://account.apexquorum.com">Увійти</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<a class="secondary login" data-profile="Кабінет" href="https://account.apexquorum.com/?mode=login&amp;lang=uk">Увійти</a>
+<a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=uk">Реєстрація</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap"><article class="reading"><h1>Швидкий старт</h1><p>Потрібні Node.js 24, Docker із Compose від 2.24.4, довірені сертифікати TLS і місце для образів, журналів бази даних та резервних копій.</p>
-    <section><h2>1. Створіть обліковий запис</h2><p><a href="https://account.apexquorum.com">Спробувати безкоштовно на 14 днів</a> Після реєстрації ви автоматично отримаєте пробний ключ Business. Завантажте комплект, перевірте підпис і образи за інструкцією постачання.</p>
+    <section><h2>1. Створіть обліковий запис</h2><p><a href="https://account.apexquorum.com/?mode=signup&amp;lang=uk">Спробувати безкоштовно на 14 днів</a> Після реєстрації ви автоматично отримаєте пробний ключ Business. Завантажте комплект, перевірте підпис і образи за інструкцією постачання.</p>
 <p>Якщо архіву немає в кабінеті, запитайте тестову збірку на <a href="mailto:support@apexquorum.com">support@apexquorum.com</a>.</p></section><section><h2>2. Підготуйте новий сервер</h2><p>Завантажте образи в Docker. У каталозі комплекту один раз виконайте команди нижче. Обмежте доступ до <code>.local/distribution</code>. Перевірте імена в сертифікатах і довіру до них.</p>
 <pre><code>node scripts/init-distribution.mjs
 node scripts/init-tls.mjs</code></pre></section><section><h2>3. Запустіть служби</h2><p>Для локального доступу виконайте команду й відкрийте https://127.0.0.1:24332 з довіреним сертифікатом.</p>
@@ -32,7 +33,7 @@ AQ_TLS_MODE=auto</code></pre>
 docker compose -f compose.yaml -f compose.edge.yaml ps -a</code></pre>
 <p>Перевірте, чи завершилася служба <code>migrate</code> з кодом 0.</p></section><section><h2>4. Активуйте ліцензію</h2><p><code>.local/distribution/activation/admin.password</code></p>
 <p>Увійдіть як admin із паролем із цього файлу. Змініть пароль і ввійдіть знову. Власник інсталяції вводить ключ або обирає підписаний файл. Для онлайн-активації вкажіть повну HTTPS-адресу сервісу активації в <code>AQ_ACTIVATION_URL</code>.</p>
-<p>До активації доступні лише навчальні дані. Створіть організацію, оберіть бізнес-комплекси та перевірте в AIS Bridge підписану подію з кожного джерела.</p>
+<p>До активації доступні лише навчальні дані. Створіть організацію, оберіть бізнес-комплекси та перевірте в System Bridge підписану подію з кожного джерела.</p>
 <pre><code>AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate</code></pre></section></article></main>
 <footer class="wrap"><div>© 2026 ApexQuorum · Олександр Новожилов (Oleksandr Novozhylov) · Миколаїв, Україна (Mykolaiv, Ukraine) · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
-<a href="/uk/terms">Умови користування</a><a href="/uk/privacy">Політика конфіденційності</a><a href="/uk/refund">Умови повернення коштів</a></footer></body></html>
+<div class="legal-links"><a href="/uk/terms">Умови користування</a><a href="/uk/privacy">Політика конфіденційності</a><a href="/uk/refund">Умови повернення коштів</a></div></footer></body></html>

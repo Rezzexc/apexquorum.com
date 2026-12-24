@@ -8,7 +8,7 @@ ApexQuorum rapproche les données de la boutique, de l’ERP et de l’entrepôt
 
 ## Comment ça marche
 
-1. Connectez vos sources dans AIS Bridge. Envoyez un exemple signé depuis chaque système et vérifiez sa réception.
+1. Connectez vos sources dans System Bridge. Envoyez un exemple signé depuis chaque système et vérifiez sa réception.
 
 2. ApexQuorum compare chaque opération à l’historique des prix, aux validations et aux stocks. Les écarts ressortent sans avoir à comparer les tableaux à la main.
 

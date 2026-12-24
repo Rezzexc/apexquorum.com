@@ -46,7 +46,7 @@ Sprawdź, czy `migrate` zakończył działanie z kodem 0.
 
 Zaloguj się jako admin hasłem z tego pliku. Zmień hasło i zaloguj się ponownie. Właściciel instalacji wpisuje klucz lub wybiera podpisany plik. Do aktywacji online podaj pełny adres HTTPS usługi w `AQ_ACTIVATION_URL`.
 
-Przed aktywacją dostępne są tylko dane szkoleniowe. Utwórz organizację, wybierz pakiety biznesowe i sprawdź w AIS Bridge podpisane zdarzenie z każdego źródła.
+Przed aktywacją dostępne są tylko dane szkoleniowe. Utwórz organizację, wybierz pakiety biznesowe i sprawdź w System Bridge podpisane zdarzenie z każdego źródła.
 
 ```ini
 AQ_ACTIVATION_URL=https://account.apexquorum.com/v1/activate
