@@ -129,7 +129,7 @@ for(const page of pages){
 
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
-<link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
+<link rel="icon" href="/apexquorum-light.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
