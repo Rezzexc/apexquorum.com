@@ -118,6 +118,7 @@ for(const page of pages){
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(pageTitle)} | ApexQuorum</title>
 <meta name="description" content="${esc(pageDesc)}">
+${page !== 'home' ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApexQuorum">
 <meta property="og:title" content="${esc(pageTitle)} | ApexQuorum">
@@ -126,7 +127,6 @@ for(const page of pages){
 <meta property="og:image" content="${site}/screenshots/overview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${site+url(page)}">
-
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
 <link rel="icon" href="/apexquorum-light.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
@@ -153,7 +153,7 @@ for(const l of ['en','uk'])for(const [key,target] of Object.entries(old))redirec
 for(const [key,target] of Object.entries({...old,cases:'#cases',console:'#demo',benchmarks:'#security',editions:'pricing',rights:'terms',faq:'faq',pricing:'pricing',quickstart:'quickstart',privacy:'privacy',refund:'refund',terms:'terms'}))redirect(key+'.html','/en/'+target);
 const today = new Date().toISOString().split('T')[0];
 const xmlUrls = languages.flatMap(lang => 
-  pages.map(page => {
+  ['home'].map(page => {
     const loc = site + path(lang, page);
     const alternates = languages.map(l => 
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${site + path(l, page)}" />`
