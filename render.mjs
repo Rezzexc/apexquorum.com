@@ -108,20 +108,25 @@ for(const lang of languages){
   }
 };
  
- for(const page of pages){
+for(const page of pages){
   const content=page==='home'?home():page==='pricing'?pricing():article(page);
+  const pageTitle = page === 'home' ? homeMeta[lang].title : title(docs[page]);
+  const pageDesc = page === 'home'
+    ? homeMeta[lang].desc
+    : (docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160);
   const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title(docs[page]))} | ApexQuorum</title>
-<meta name="description" content="${esc((docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160))}">
+<title>${esc(pageTitle)} | ApexQuorum</title>
+<meta name="description" content="${esc(pageDesc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApexQuorum">
-<meta property="og:title" content="${esc(title(docs[page]))} | ApexQuorum">
-<meta property="og:description" content="${esc((docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160))}">
+<meta property="og:title" content="${esc(pageTitle)} | ApexQuorum">
+<meta property="og:description" content="${esc(pageDesc)}">
 <meta property="og:url" content="${site+url(page)}">
 <meta property="og:image" content="${site}/screenshots/overview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${site+url(page)}">
+
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
 <link rel="icon" href="/apexquorum.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
