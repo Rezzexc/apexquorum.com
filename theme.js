@@ -1,19 +1,24 @@
-// Apply the saved palette before the first paint.
-function restorePalette() {
-  try {
-    const saved = localStorage.getItem('aq-palette');
-    document.documentElement.dataset.palette = ['navy', 'light'].includes(saved) ? saved : 'graphite';
-  } catch { /* The default palette also works without storage. */ }
-}
-restorePalette();
-window.addEventListener('pageshow', restorePalette);
-document.addEventListener('DOMContentLoaded', () => {
-  const picker = document.getElementById('theme');
-  const sync = () => { picker.value = document.documentElement.dataset.palette || 'graphite'; };
-  sync();
-  window.addEventListener('pageshow', sync);
-  picker.addEventListener('change', () => {
-    document.documentElement.dataset.palette = picker.value;
-    try { localStorage.setItem('aq-palette', picker.value); } catch { /* Use this page only. */ }
+(() => {
+  const root = document.documentElement;
+  function apply(palette) {
+    root.dataset.palette = palette === 'light' ? 'light' : 'navy';
+    const button = document.getElementById('theme');
+    if (!button) return;
+    const next = root.dataset.palette === 'light' ? 'navy' : 'light';
+    button.title = button.dataset[next];
+    button.setAttribute('aria-label', button.title);
+  }
+  function restore() {
+    try { apply(localStorage.getItem('aq-palette')); }
+    catch { apply(root.dataset.palette); }
+  }
+  restore();
+  window.addEventListener('pageshow', restore);
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(root.dataset.palette);
+    document.getElementById('theme').addEventListener('click', () => {
+      apply(root.dataset.palette === 'light' ? 'navy' : 'light');
+      try { localStorage.setItem('aq-palette', root.dataset.palette); } catch { /* Session only. */ }
+    });
   });
-});
+})();

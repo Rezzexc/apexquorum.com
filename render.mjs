@@ -114,11 +114,13 @@ for(const page of pages){
   const pageDesc = page === 'home'
     ? homeMeta[lang].desc
     : (docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160);
-  const light={uk:'Світла',en:'Light',de:'Hell',fr:'Clair',nl:'Licht',pl:'Jasny'}[lang];
-  const [theme,graphite,navy]={
-    uk:['Тема','Графітова','Темно-синя'],en:['Theme','Graphite','Midnight blue'],
-    de:['Design','Graphit','Nachtblau'],fr:['Thème','Graphite','Bleu nuit'],
-    nl:['Thema','Grafiet','Nachtblauw'],pl:['Motyw','Grafitowy','Granatowy']
+  const [light,navy]={
+    uk:['Увімкнути світлу тему','Увімкнути темно-синю тему'],
+    en:['Switch to light theme','Switch to midnight blue'],
+    de:['Helles Design aktivieren','Nachtblau aktivieren'],
+    fr:['Activer le thème clair','Activer le thème bleu nuit'],
+    nl:['Licht thema inschakelen','Nachtblauw thema inschakelen'],
+    pl:['Włącz jasny motyw','Włącz granatowy motyw']
   }[lang];
   const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -140,11 +142,14 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
 <label class="locale-picker" title="${nativeNames[lang]}"><select id="lang" aria-label="${t[4]}">${languages.map(l=>`<option value="${path(l,page)}"${l===lang?' selected':''}>${l.toUpperCase()} — ${nativeNames[l]}</option>`).join('')}</select><span aria-hidden="true">${lang.toUpperCase()}</span></label>
+<button id="theme" type="button" data-light="${light}" data-navy="${navy}" aria-label="${light}">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+<path class="moon" d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"/></svg></button>
 <a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${auth('login')}">${t[3]}</a>
 <a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
-<footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}
-<label class="theme-choice">${theme} <select id="theme"><option value="graphite">${graphite}</option><option value="navy">${navy}</option><option value="light">${light}</option></select></label></div>
+<footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}</div>
 <div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);
