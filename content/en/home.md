@@ -1,6 +1,6 @@
 # Business activity monitoring
 
-## ApexQuorum compares records from your online store, CRM and warehouse to show where they disagree.
+## ApexQuorum compares data across your company’s systems to spot discrepancies in business transactions.
 
 An item sold for €120, then for €12 two minutes later. Check who changed the price between orders and whether the discount was approved.
 

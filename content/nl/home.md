@@ -1,6 +1,6 @@
 # Controle van bedrijfsactiviteiten
 
-## ApexQuorum vergelijkt gegevens uit je webshop, CRM en magazijnsysteem en laat zien waar ze verschillen.
+## ApexQuorum vergelijkt gegevens uit verschillende bedrijfssystemen en signaleert afwijkingen in bedrijfsprocessen.
 
 Een artikel is verkocht voor € 120 en twee minuten later voor € 12. Controleer wie de prijs tussen de bestellingen heeft gewijzigd en of de korting was goedgekeurd.
 

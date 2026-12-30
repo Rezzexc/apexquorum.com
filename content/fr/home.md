@@ -1,6 +1,6 @@
 # Contrôle des opérations commerciales
 
-## ApexQuorum compare les données de votre boutique en ligne, de votre CRM et de votre entrepôt pour repérer les écarts.
+## ApexQuorum compare les données des différents systèmes de votre entreprise pour repérer les écarts dans vos opérations.
 
 Le même article se vend 120 €, puis 12 € deux minutes plus tard. Vérifiez qui a changé le prix entre les deux commandes et si la remise a été approuvée.
 

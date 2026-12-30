@@ -1,6 +1,6 @@
 # Kontrolle von Geschäftsvorgängen
 
-## ApexQuorum gleicht Daten aus Onlineshop, CRM und Lagerverwaltung ab und zeigt Abweichungen.
+## ApexQuorum gleicht Daten aus verschiedenen Unternehmenssystemen ab und erkennt Abweichungen in Geschäftsabläufen.
 
 Ein Artikel kostet beim ersten Verkauf 120 €, zwei Minuten später nur noch 12 €. Prüfen Sie, wer den Preis geändert hat und ob der Rabatt genehmigt war.
 

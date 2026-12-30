@@ -114,6 +114,11 @@ for(const page of pages){
   const pageDesc = page === 'home'
     ? homeMeta[lang].desc
     : (docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160);
+  const [theme,graphite,navy]={
+    uk:['Тема','Графітова','Темно-синя'],en:['Theme','Graphite','Midnight blue'],
+    de:['Design','Graphit','Nachtblau'],fr:['Thème','Graphite','Bleu nuit'],
+    nl:['Thema','Grafiet','Nachtblauw'],pl:['Motyw','Grafitowy','Granatowy']
+  }[lang];
   const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(pageTitle)} | ApexQuorum</title>
@@ -129,7 +134,7 @@ ${page !== 'home' ? '<meta name="robots" content="noindex, follow">' : ''}
 <link rel="canonical" href="${site+url(page)}">
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site+path('en',page)}">
-<link rel="icon" href="/apexquorum-light.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
+<script src="${asset('theme.js')}"></script><link rel="icon"  href="/apexquorum-light.svg"><link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>
 <body><header><div class="wrap top">
 <a class="brand" href="${url('home')}" aria-label="ApexQuorum">${logo}<span class="brand-name">PEXQUORUM</span></a>
 <nav id="nav">${pages.slice(1,4).map((p,i)=>`<a href="${url(p)}"${p===page?' aria-current="page"':''}>${t[i]}</a>`).join('')}</nav>
@@ -137,7 +142,8 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="secondary login" data-profile="${({uk:'Кабінет',en:'Account',de:'Konto',fr:'Compte',pl:'Konto',nl:'Account'})[lang]}" href="${auth('login')}">${t[3]}</a>
 <a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
-<footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}</div>
+<footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}
+<label class="theme-choice">${theme} <select id="theme"><option value="graphite">${graphite}</option><option value="navy">${navy}</option></select></label></div>
 <div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);

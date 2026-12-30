@@ -1,6 +1,6 @@
 # Kontrola operacji biznesowych
 
-## ApexQuorum porównuje dane ze sklepu internetowego, systemu CRM i magazynu oraz wskazuje rozbieżności.
+## ApexQuorum porównuje dane z różnych systemów firmy i wykrywa rozbieżności w operacjach biznesowych.
 
 Ten sam produkt sprzedano za 120 €, a dwie minuty później za 12 €. Sprawdź, kto zmienił cenę między zamówieniami i czy rabat został zatwierdzony.
 
