@@ -153,7 +153,7 @@ for(const l of ['en','uk'])for(const [key,target] of Object.entries(old))redirec
 for(const [key,target] of Object.entries({...old,cases:'#cases',console:'#demo',benchmarks:'#security',editions:'pricing',rights:'terms',faq:'faq',pricing:'pricing',quickstart:'quickstart',privacy:'privacy',refund:'refund',terms:'terms'}))redirect(key+'.html','/en/'+target);
 const today = new Date().toISOString().split('T')[0];
 const xmlUrls = languages.flatMap(lang => 
-  ['home'].map(page => {
+  pages.map(page => {
     const loc = site + path(lang, page);
     const alternates = languages.map(l => 
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${site + path(l, page)}" />`
