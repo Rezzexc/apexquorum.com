@@ -1,8 +1,8 @@
-# Woher kommt der Rabatt?
+# Kontrolle von Geschäftsvorgängen
 
-## Vergleichen Sie den Katalogpreis mit dem Preis im Auftrag.
+## ApexQuorum gleicht Daten aus Onlineshop, CRM und Lagerverwaltung ab und zeigt Abweichungen.
 
-Öffnen Sie den Verkauf in ApexQuorum. Prüfen Sie, wann der Preis geändert wurde, von wem und mit welcher Freigabe. Dafür müssen Ihre Systeme die entsprechenden Belege liefern.
+Ein Artikel kostet beim ersten Verkauf 120 €, zwei Minuten später nur noch 12 €. Prüfen Sie, wer den Preis geändert hat und ob der Rabatt genehmigt war.
 
 [14 Tage kostenlos testen](https://account.apexquorum.com)
 

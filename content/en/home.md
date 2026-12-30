@@ -1,8 +1,8 @@
-# Where did that discount come from?
+# Business activity monitoring
 
-## Compare the catalogue price with the order.
+## ApexQuorum compares records from your online store, CRM and warehouse to show where they disagree.
 
-Open the sale in ApexQuorum. Check when the price changed, who changed it and whether anyone approved it. What you can verify depends on the records your systems send.
+An item sold for €120, then for €12 two minutes later. Check who changed the price between orders and whether the discount was approved.
 
 [Try free for 14 days](https://account.apexquorum.com)
 

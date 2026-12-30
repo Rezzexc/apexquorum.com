@@ -1,8 +1,8 @@
-# Waar komt die korting vandaan?
+# Controle van bedrijfsactiviteiten
 
-## Vergelijk de catalogusprijs met de prijs op de bestelling.
+## ApexQuorum vergelijkt gegevens uit je webshop, CRM en magazijnsysteem en laat zien waar ze verschillen.
 
-Open de verkoop in ApexQuorum. Controleer wie de prijs wijzigde, wanneer en met welke toestemming. Wat je kunt nagaan hangt af van de gegevens die je systemen doorgeven.
+Een artikel is verkocht voor € 120 en twee minuten later voor € 12. Controleer wie de prijs tussen de bestellingen heeft gewijzigd en of de korting was goedgekeurd.
 
 [14 dagen gratis proberen](https://account.apexquorum.com)
 

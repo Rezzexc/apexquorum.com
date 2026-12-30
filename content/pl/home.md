@@ -1,8 +1,8 @@
-# Skąd wziął się ten rabat?
+# Kontrola operacji biznesowych
 
-## Porównaj cenę katalogową z ceną na zamówieniu.
+## ApexQuorum porównuje dane ze sklepu internetowego, systemu CRM i magazynu oraz wskazuje rozbieżności.
 
-Otwórz sprzedaż w ApexQuorum. Sprawdź, kto zmienił cenę, kiedy i za czyją zgodą. Zakres kontroli zależy od danych przesłanych przez Twoje systemy.
+Ten sam produkt sprzedano za 120 €, a dwie minuty później za 12 €. Sprawdź, kto zmienił cenę między zamówieniami i czy rabat został zatwierdzony.
 
 [Wypróbuj bezpłatnie przez 14 dni](https://account.apexquorum.com)
 

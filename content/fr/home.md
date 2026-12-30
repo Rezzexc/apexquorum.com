@@ -1,8 +1,8 @@
-# D’où vient cette remise ?
+# Contrôle des opérations commerciales
 
-## Comparez le prix du catalogue à celui de la commande.
+## ApexQuorum compare les données de votre boutique en ligne, de votre CRM et de votre entrepôt pour repérer les écarts.
 
-Ouvrez la vente dans ApexQuorum. Vérifiez qui a changé le prix, à quel moment et avec quel accord. Ces vérifications dépendent des données transmises par vos systèmes.
+Le même article se vend 120 €, puis 12 € deux minutes plus tard. Vérifiez qui a changé le prix entre les deux commandes et si la remise a été approuvée.
 
 [Essayer gratuitement pendant 14 jours](https://account.apexquorum.com)
 
