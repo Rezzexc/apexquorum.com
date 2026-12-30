@@ -114,6 +114,7 @@ for(const page of pages){
   const pageDesc = page === 'home'
     ? homeMeta[lang].desc
     : (docs[page].split('\n').find(l => l.trim() && !l.startsWith('#') && !l.startsWith('-') && !l.startsWith('!')) || title(docs[page])).replace(/[*`[\]]/g, '').slice(0, 160);
+  const light={uk:'Світла',en:'Light',de:'Hell',fr:'Clair',nl:'Licht',pl:'Jasny'}[lang];
   const [theme,graphite,navy]={
     uk:['Тема','Графітова','Темно-синя'],en:['Theme','Graphite','Midnight blue'],
     de:['Design','Graphit','Nachtblau'],fr:['Thème','Graphite','Bleu nuit'],
@@ -143,7 +144,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
 <footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}
-<label class="theme-choice">${theme} <select id="theme"><option value="graphite">${graphite}</option><option value="navy">${navy}</option></select></label></div>
+<label class="theme-choice">${theme} <select id="theme"><option value="graphite">${graphite}</option><option value="navy">${navy}</option><option value="light">${light}</option></select></label></div>
 <div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);

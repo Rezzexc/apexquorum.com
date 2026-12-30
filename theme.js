@@ -1,7 +1,8 @@
 // Apply the saved palette before the first paint.
 function restorePalette() {
   try {
-    document.documentElement.dataset.palette = localStorage.getItem('aq-palette') === 'navy' ? 'navy' : 'graphite';
+    const saved = localStorage.getItem('aq-palette');
+    document.documentElement.dataset.palette = ['navy', 'light'].includes(saved) ? saved : 'graphite';
   } catch { /* The default palette also works without storage. */ }
 }
 restorePalette();
