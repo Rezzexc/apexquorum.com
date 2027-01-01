@@ -22,7 +22,7 @@ Wählen Sie für KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo das 
 
 Für BAS gibt es eine HTTP-Exportvorlage. Für Subiekt GT und Comarch Optima passt die Administration die SQL-Vorlage an die Berichtsansichten an. Der Agent liest nur. Für andere Systeme ordnen Sie die JSON-Felder in `generic_webhook` zu.
 
-## Vier typische Prüffälle
+## Fünf typische Prüffälle
 
 ### Ungeklärter Rabatt
 
@@ -39,6 +39,10 @@ Nach einem Import häufen sich Änderungen. Vergleichen Sie die betroffenen Arti
 ### Preisänderung durch ein Dienstkonto
 
 Wenn die Quelle den Auslöser übermittelt, lässt sich prüfen, wer den Auftrag gestartet hat und welche Artikel freigegeben waren.
+
+### Fehler beim nächtlichen Preisimport
+
+Eine falsche Aufschlagsformel senkte den Preis eines gefragten Artikels von 100 auf 60 € bei Kosten von 75 €. In zehn Minuten gingen acht statt der üblichen zwei Bestellungen ein. Prüfen Sie vor dem Versand in SIGNAL, wann sich der Preis änderte und wann die Bestellungen eingingen.
 
 ## Sicherheit auf Ihrem Server
 

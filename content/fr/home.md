@@ -22,7 +22,7 @@ Pour KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo, choisissez le p
 
 BAS dispose d’un modèle d’export HTTP. Pour Subiekt GT et Comarch Optima, votre administrateur adapte la requête SQL aux vues de reporting. L’agent utilise un accès en lecture seule. Pour les autres outils, associez les champs JSON dans `generic_webhook`.
 
-## Quatre situations à examiner
+## Cinq situations à examiner
 
 ### Une remise inexpliquée
 
@@ -39,6 +39,10 @@ Un import entraîne un nombre inhabituel de modifications. Comparez les référe
 ### Un compte de service modifie les prix
 
 Si la source identifie la personne à l’origine du traitement, vérifiez qui l’a lancé et quels articles étaient concernés par l’autorisation.
+
+### Erreur lors de l’import nocturne des tarifs
+
+Une erreur de calcul de la marge a fait passer le prix d’un article très demandé de 100 à 60 € pour un coût de 75 €. En dix minutes, huit commandes sont arrivées au lieu de deux habituellement. Avant l’expédition, comparez dans SIGNAL les heures de la baisse et des commandes.
 
 ## Sécurité sur votre serveur
 

@@ -22,7 +22,7 @@ Kies voor KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo het juiste 
 
 Gebruik voor BAS het sjabloon voor HTTP-export. Bij Subiekt GT en Comarch Optima past de beheerder het SQL-sjabloon aan de rapportageweergaven aan. De agent heeft alleen leesrechten. Koppel voor andere systemen de JSON-velden in `generic_webhook`.
 
-## Vier situaties om te onderzoeken
+## Vijf situaties om te onderzoeken
 
 ### Een onverklaarde korting
 
@@ -39,6 +39,10 @@ Een import veroorzaakt opvallend veel wijzigingen. Vergelijk de betrokken artike
 ### Een serviceaccount wijzigt prijzen
 
 Als de bron de opdrachtgever vermeldt, kunt u nagaan wie de verwerking startte en welke artikelen onder de goedkeuring vielen.
+
+### Fout bij de nachtelijke prijsimport
+
+Door een fout in de opslagformule daalde de prijs van een populair artikel van € 100 naar € 60 bij een kostprijs van € 75. In tien minuten kwamen er acht bestellingen binnen in plaats van de gebruikelijke twee. Vergelijk in SIGNAL vóór verzending het tijdstip van de prijswijziging met de besteltijden.
 
 ## Beveiliging op uw server
 

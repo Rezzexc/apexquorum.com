@@ -126,7 +126,6 @@ for(const page of pages){
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(pageTitle)} | ApexQuorum</title>
 <meta name="description" content="${esc(pageDesc)}">
-${page !== 'home' ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApexQuorum">
 <meta property="og:title" content="${esc(pageTitle)} | ApexQuorum">
@@ -153,16 +152,20 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);
-  if(lang==='en'&&page==='home')writeFileSync('index.html',html);
+  if(lang==='en')writeFileSync(file(page),html);
+  if(page==='terms'){
+    writeFileSync(lang+'/legal.html',html);
+    if(lang==='en')writeFileSync('legal.html',html);
+  }
  }
 }
 // Keep historic landing links functional after moving the content.
-const old={'use-cases':'#cases','product-tour':'#demo','performance-security':'#security',legal:'terms'};
+const old={'use-cases':'#cases','product-tour':'#demo','performance-security':'#security'};
 function redirect(f,target){
  writeFileSync(f,`<!doctype html><meta charset="utf-8"><title>ApexQuorum</title><meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">ApexQuorum</a>\n`);
 }
 for(const l of ['en','uk'])for(const [key,target] of Object.entries(old))redirect(l+'/'+key+'.html','/'+l+'/'+target);
-for(const [key,target] of Object.entries({...old,cases:'#cases',console:'#demo',benchmarks:'#security',editions:'pricing',rights:'terms',faq:'faq',pricing:'pricing',quickstart:'quickstart',privacy:'privacy',refund:'refund',terms:'terms'}))redirect(key+'.html','/en/'+target);
+for(const [key,target] of Object.entries({...old,cases:'#cases',console:'#demo',benchmarks:'#security',editions:'pricing',rights:'terms'}))redirect(key+'.html','/en/'+target);
 const today = new Date().toISOString().split('T')[0];
 const xmlUrls = languages.flatMap(lang => 
   pages.map(page => {
@@ -177,3 +180,10 @@ const xmlUrls = languages.flatMap(lang =>
 
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xmlUrls}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+
+// Cloudflare Pages uses the home page for unknown paths without a root 404.
+writeFileSync('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>404 | ApexQuorum</title>
+<link rel="stylesheet" href="/style.css"></head><body><main class="band">
+<h1>404</h1><a href="/">ApexQuorum</a><p>${languages.map(l=>`<a lang="${l}" href="/${l}/">${nativeNames[l]}</a>`).join(' · ')}</p></main></body></html>\n`);

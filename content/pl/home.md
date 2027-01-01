@@ -22,7 +22,7 @@ Dla KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo wybierz profil, w
 
 Dla BAS użyj szablonu eksportu HTTP. W systemach Subiekt GT i Comarch Optima administrator dopasowuje szablon SQL do widoków raportowych. Agent ma tylko dostęp do odczytu. Dla pozostałych systemów przypisz pola JSON w `generic_webhook`.
 
-## Cztery sytuacje warte sprawdzenia
+## Pięć sytuacji wartych sprawdzenia
 
 ### Niewyjaśniony rabat
 
@@ -39,6 +39,10 @@ Po imporcie liczba zmian gwałtownie wzrosła. Porównaj listę produktów z pla
 ### Konto serwisowe zmieniło cennik
 
 Jeśli źródło przekazuje dane o inicjatorze, sprawdź, kto uruchomił operację i których produktów dotyczyła zgoda.
+
+### Błąd nocnego importu cen
+
+Błąd we wzorze na narzut obniżył cenę popularnego produktu ze 100 do 60 € przy koszcie 75 €. W ciągu dziesięciu minut wpłynęło osiem zamówień zamiast zwykłych dwóch. Przed wysyłką porównaj w SIGNAL czas zmiany ceny z godzinami złożenia zamówień.
 
 ## Bezpieczeństwo na Twoim serwerze
 

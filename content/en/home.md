@@ -22,7 +22,7 @@ For KeyCRM, SalesDrive, BaseLinker, Shopify, WooCommerce, Odoo, select a profile
 
 Use the HTTP export template for BAS. For Subiekt GT and Comarch Optima, have an administrator match the SQL template to your reporting views. The agent only reads data. For other systems, map JSON fields in `generic_webhook`.
 
-## Four cases worth checking
+## Five cases worth checking
 
 ### An unexpected discount
 
@@ -39,6 +39,10 @@ A single import triggered an unusual number of adjustments. Check the affected i
 ### A service account changed prices
 
 Trace the automated action to its initiating user if the source supplies that link. Check the scope against the approved request.
+
+### An overnight price import went wrong
+
+A markup formula cut the price of a popular item from €100 to €60. It cost €75. Eight orders came in within ten minutes, compared with the usual two. Check the price change and order times in SIGNAL before releasing the shipment.
 
 ## Security on your server
 
