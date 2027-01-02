@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokumentation | ApexQuorum</title>
+<meta name="description" content="Eine Quelle anschließen, eine Preisänderung prüfen und das Ergebnis weitergeben. Die Befehle gelten für eine neue ApexQuorum-Installation unter Linux.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexQuorum">
+<meta property="og:title" content="Dokumentation | ApexQuorum">
+<meta property="og:description" content="Eine Quelle anschließen, eine Preisänderung prüfen und das Ergebnis weitergeben. Die Befehle gelten für eine neue ApexQuorum-Installation unter Linux.">
+<meta property="og:url" content="https://apexquorum.com/de/docs">
+<meta property="og:image" content="https://apexquorum.com/screenshots/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apexquorum.com/de/docs">
+<link rel="alternate" hreflang="en" href="https://apexquorum.com/en/docs">
+<link rel="alternate" hreflang="uk" href="https://apexquorum.com/uk/docs">
+<link rel="alternate" hreflang="de" href="https://apexquorum.com/de/docs">
+<link rel="alternate" hreflang="fr" href="https://apexquorum.com/fr/docs">
+<link rel="alternate" hreflang="nl" href="https://apexquorum.com/nl/docs">
+<link rel="alternate" hreflang="pl" href="https://apexquorum.com/pl/docs">
+<link rel="alternate" hreflang="x-default" href="https://apexquorum.com/en/docs">
+<script src="/theme.js?v=a43579eae973"></script><link rel="icon"  href="/apexquorum-light.svg"><link rel="stylesheet" href="/style.css?v=926cbdcd2615"><script defer src="/app.js?v=1e1e326eedb1"></script></head>
+<body><header><div class="wrap top">
+<a class="brand" href="/de/" aria-label="ApexQuorum"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 44 38" width="42" height="36" shape-rendering="geometricPrecision">
+  <path fill="#F2F4F7" d="M0 36 14 0H20V12L10 36Z"/>
+  <path fill="#3B4759" d="M22 0H28L34 15 25.5 20 22 12Z"/>
+  <path fill="#F59E0B" d="M35 18 42 36H32L29 28H16Z"/>
+</svg><span class="brand-name">PEXQUORUM</span></a>
+<nav id="nav"><a href="/de/pricing">Preise</a><a href="/de/quickstart">Schnellstart</a><a href="/de/faq">FAQ</a></nav>
+<label class="locale-picker" title="Deutsch"><select id="lang" aria-label="Sprache"><option value="/en/docs">EN — English</option><option value="/uk/docs">UK — Українська</option><option value="/de/docs" selected>DE — Deutsch</option><option value="/fr/docs">FR — Français</option><option value="/nl/docs">NL — Nederlands</option><option value="/pl/docs">PL — Polski</option></select><span aria-hidden="true">DE</span></label>
+<button id="theme" type="button" data-light="Helles Design aktivieren" data-navy="Nachtblau aktivieren" aria-label="Helles Design aktivieren">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+<path class="moon" d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"/></svg></button>
+<a class="secondary login" data-profile="Konto" href="https://account.apexquorum.com/?mode=login&amp;lang=de">Anmelden</a>
+<a class="primary signup" href="https://account.apexquorum.com/?mode=signup&amp;lang=de">Registrieren</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main class="wrap"><article class="reading guide"><h1>Dokumentation</h1><p>Eine Quelle anschließen, eine Preisänderung prüfen und das Ergebnis weitergeben. Die Befehle gelten für eine neue ApexQuorum-Installation unter Linux.</p><ol class="guide-index"><li><a href="#part-1">1. Von der Bestellung zur Prüfung</a></li><li><a href="#part-2">2. Installation, Lizenz und Updates</a></li><li><a href="#part-3">3. Quellen mit System Bridge verbinden</a></li><li><a href="#part-4">4. Regeln, Modelle und MAGI</a></li><li><a href="#part-5">5. CCM-Geschäftskontrollen</a></li><li><a href="#part-6">6. Prüfung und Bericht</a></li><li><a href="#part-7">7. HTTP 202, aber kein Prüffall</a></li></ol>
+    <section id="part-1"><h2>1. Von der Bestellung zur Prüfung</h2><p>Nach dem nächtlichen Import kostet ein Artikel 10 statt 100. Suchen Sie die Artikelnummer (SKU) im Protokoll, vergleichen Sie Änderungszeit und Verkauf und prüfen Sie die Freigabe der Aktion. Liegen Stückkosten aus dem Lager vor, vergleichen Sie diese mit dem Verkaufspreis. Eine Abweichung allein belegt kein Fehlverhalten.</p>
+<p>Collector empfängt Ereignisse auf Ihrem Server. Worker gruppiert sie nach Zeit und prüft sie im Hintergrund. Daten und Modelle liegen lokal. Die Online-Aktivierung überträgt Schlüssel und Installations-ID. Ein Bericht an Telegram verlässt Ihren Server.</p>
+<p>ApexQuorum schreibt nicht in Ihre Quelldatenbank, sperrt keine Lieferungen und ersetzt weder Ihr ERP noch ein SIEM für Sicherheitsprotokolle. Shopify und WooCommerce liefern beim Anschluss keine Verkaufshistorie nach. Geben Sie jeder Automatisierung und jedem KI-Agenten eine eigene Dienstkonto-ID. So lassen sich Änderungen mit Importläufen abgleichen.</p></section><section id="part-2"><h2>2. Installation, Lizenz und Updates</h2><p>Ein Testsystem belegte im Leerlauf rund 286 MB RAM. Das ist keine Mindestgröße für den Server. Prüfen Sie RAM und CPU mit „docker stats“ zur Importspitze. Messen Sie Datenwachstum pro Tag und Abbauzeit der Warteschlange. Planen Sie Platz für Images und Sicherungen ein.</p>
+<p>Installieren Sie Node.js 24 und Docker Compose ab 2.24.4. Prüfen Sie die ZIP-Signatur mit dem vertrauenswürdigen öffentlichen Releaseschlüssel. Entpacken und in ApexQuorum wechseln. Bei Fehlern der Prüfung von images.json abbrechen. Beide init-Befehle nur einmal ausführen.</p>
+<pre><code>docker load -i images.tar
+node scripts/distribution-manifest.mjs --verify images.json
+node scripts/init-distribution.mjs
+node scripts/init-tls.mjs</code></pre>
+<p>Dateirechte der Container gemäß FIRST-RUN.uk.md prüfen. Für einen lokalen Test die folgenden Befehle ausführen. migrate muss mit Code 0 enden. Zertifikat unter https://127.0.0.1:24332 prüfen. Als admin mit dem Passwort aus .local/distribution/activation/admin.password anmelden und es sofort ändern.</p>
+<p>Unter Linux mit Eigentümer-UID 1000, Standard-Docker und acl dem Worker Zugriff auf Anmeldedatei und Modelle geben. Bei anderer UID oder Rootless Docker zuerst die Benutzerzuordnung klären. Geheimnisse niemals allgemein lesbar machen.</p>
+<pre><code>id -u
+setfacl -m u:65532:r .local/distribution/sm_feature_login
+setfacl -m u:65532:rwx .local/distribution/models</code></pre>
+<pre><code>docker compose up -d --no-build --pull never
+docker compose ps -a</code></pre>
+<p>Im abgeschotteten Netz vor dem Start in .env AQ_ACTIVATION_URL= leer lassen, AQ_TLS_MODE=manual und AQ_DOMAIN passend zum Zertifikat setzen. Zertifikatskette und Schlüssel unter certs/fullchain.pem und certs/privkey.pem ablegen. Beide Compose-Dateien gemäß HTTPS.md statt des lokalen Starts verwenden.</p>
+<p>Für öffentliche Domains DNS auf den Server richten, TCP 80 und 443 öffnen und AQ_DOMAIN und AQ_TLS_MODE=auto in .env setzen. Caddy beschafft und erneuert das Zertifikat. Für beide Domainmodi gilt folgender Befehl.</p>
+<pre><code>docker compose -f compose.yaml -f compose.edge.yaml up -d --no-build --pull never</code></pre>
+<p>Schlüssel aus account.apexquorum.com eingeben oder dort die Installation ID dieses Servers angeben und license.json in die Konsole laden. Die Ed25519-Signatur bestätigt den Aussteller. Ohne Aktivierung steht die Demo bereit. Nach Ablauf einer bezahlten Lizenz läuft der Empfang sieben Tage weiter, beim Testzugang entfällt diese Frist. Danach pausiert der Empfang echter Daten. Aufbewahrung separat prüfen.</p>
+<p>Vor Updates Sender pausieren. PostgreSQL, .env, .local/distribution und certs extern sichern. Wiederherstellung auf einer Kopie testen. Neue Images laden und prüfen. Compose-Projektname, Volume postgres-data und Geheimnisse beibehalten. Kein erneutes init und kein down -v. migrate, alten Fall und neues Ereignis prüfen, dann Sender starten.</p>
+<p>Bei ausstehenden Migrationen nach Sicherungsprüfung AIS_APPLY_UPGRADE=yes nur für das Update setzen. Neues Paket mit dem passenden Compose-Befehl starten. Danach Schalter entfernen. Bei Fehlern anhalten und migrate-Protokoll prüfen.</p></section><section id="part-3"><h2>3. Quellen mit System Bridge verbinden</h2><p>Arbeitsorganisation anlegen. Unter Systeme ein Profil wählen und Adresse und Schlüssel je Quelle getrennt sichern. Vor dem Test die Prüfwarteschlange für dieses System aktivieren. Alte Signale werden nicht automatisch übernommen.</p>
+<p>Bei Shopify und WooCommerce Originalinhalt, Thema und Signatur des Webhooks an den Agenten weitergeben. Ein Webhook meldet ein Ereignis per HTTP. Bei KeyCRM context.id und context.updated_at prüfen, bei SalesDrive data.id und data.updatedAt, bei BaseLinker order_id und date_confirmed in Unix-Sekunden, bei Odoo id, _model und write_date. Weitere Felder hängen vom Vorgang ab. Für einen Preisrückgang ist der alte Preis erforderlich.</p>
+<p>Vorgang in CONNECTORS.md nachschlagen. agent.json speichern und dem Agenten BRIDGE_SECRET + COLLECTOR_KEY. HTTPS an 127.0.0.1:8787/events weiterleiten. Für BAS bas-export.mjs anpassen, für Subiekt GT / InsERT nexo und Comarch ERP Optima subiekt.sql oder optima.sql auf die Berichtsansichten abstimmen. Nur Leserechte vergeben. Die Vorlagen in bridge-agent erfordern keinen direkten ERP-Zugriff der Konsole.</p>
+<pre><code>node bridge-agent/agent.mjs /etc/apexquorum/agent.json</code></pre>
+<p>Für eigenes JSON Universal HTTP Webhook wählen. Ereignis-ID auf event_id und UTC-Zeit auf occurred_at setzen. Im Beispiel Akteur auf actor_id, Aktion auf action, Ergebnis auf result, Objekt und Artikel auf sku und Vorgangstyp auf operation abbilden. Preise und Währung wie unten zuordnen. Aktuelle Uhrzeit einsetzen. Neue ID je Ereignis, dieselbe ID bei Wiederholung.</p>
+<pre><code>{
+  &quot;event_id&quot;: &quot;price-001&quot;, &quot;occurred_at&quot;: &quot;&lt;UTC ISO 8601>&quot;,
+  &quot;actor_id&quot;: &quot;operator-01&quot;, &quot;action&quot;: &quot;update&quot;, &quot;result&quot;: &quot;success&quot;,
+  &quot;operation&quot;: &quot;price.update&quot;, &quot;sku&quot;: &quot;QA-12&quot;,
+  &quot;old_price&quot;: 100, &quot;new_price&quot;: 10, &quot;currency&quot;: &quot;UAH&quot;
+}</code></pre>
+<p>Für direkte Anfragen an Collector die URL aus dem Assistenten verwenden. Die HMAC-SHA256-Signatur erkennt Veränderungen. Mit dem vollständigen Integrationsschlüssel über die exakten UTF-8-Bytes des JSON berechnen. Als 64 kleine Hexadezimalzeichen einsetzen und dieselben Bytes senden. Keine Kundenkontaktdaten mitsenden.</p>
+<pre><code>POST /v1/webhooks/&lt;integration_id>
+Content-Type: application/json
+Authorization: Bearer &lt;integration_key>
+X-Hub-Signature: sha256=&lt;hex></code></pre></section><section id="part-4"><h2>4. Regeln, Modelle und MAGI</h2><p>Rules prüft Schwellen ohne Training. Bei allgemeinen Webhooks kann Worker erfolgreiche Änderungen in fünf Minuten zählen. Der Preis 100 → 10 zeigt den gemeldeten Vorgang. Daraus folgt keine Auslösung von CCM-P01a.</p>
+<p>Median/MAD vergleicht Messwerte mit dem typischen Wert und der üblichen Streuung. Isolation Forest sucht ungewöhnliche Kombinationen. In den Analyseeinstellungen das System wählen und geeignete Zeitfenster für Training, Validierung und Abschlusstest prüfen. Training mit vorhandener Historie starten. Bei leeren Teilmengen oder zu wenig Trainingsdaten kann die Bewertung fehlen. Eine Stunde Betrieb genügt nicht unbedingt.</p>
+<p>MAGI vergleicht die Regelentscheidung mit den verfügbaren Ergebnissen beider Modelle für dasselbe Zeitfenster. Ein drittes Modell muss nicht trainiert werden. Im Shadow-Modus bleibt die Entscheidung des Bearbeiters unverändert. Meldet nur die Regel eine Abweichung, prüfen Sie den Importplan. Ohne vergleichbare Belege bleibt der Fall offen.</p></section><section id="part-5"><h2>5. CCM-Geschäftskontrollen</h2><p>CCM prüft Vorgänge anhand der Organisationsregeln. Lizenz und Schwellen in den Einstellungen prüfen. Die Felder beschreiben Belege, keine fertige Webhook-Nachricht. Stapel benötigen eine vertrauenswürdige Quelle, ID und Zeit je Eintrag, Fensterende und gegebenenfalls bestätigte Vollständigkeit. Ein Feldname allein schafft kein Vertrauen.</p>
+<h3>CCM-P01a</h3>
+<p>Starke Preisänderung eines Artikels. Erforderlich sind bestätigte Änderung, SKU, positiver Altpreis und neuer Preis in der eingestellten Währung. Bei 15 % liegt 100 → 85 auf der Grenze, 100 → 84 überschreitet sie.</p>
+<h3>CCM-P02</h3>
+<p>Verkauf unter Kosten ist kritisch, zu geringer Aufschlag löst eine Warnung aus. sku, after (Verkaufspreis), cost und currency mit gleicher Steuerbasis und zum Verkauf gültigen Kosten liefern.</p>
+<h3>CCM-P03</h3>
+<p>Prüft Artikelanzahl und mittlere Preissenkung (Median) einer Sammeländerung. Fünf vollständige Minuten für einen actor mit sku, before, after und currency liefern. Folgeänderungen müssen am letzten Preis ansetzen.</p>
+<h3>CCM-P04</h3>
+<p>Erkennt Bestellspitzen nach Preissenkungen. Für eine sku zehn vollständige Minuten Bestellungen, before, after, currency, dropAt (Senkung innerhalb eines Tages), restored (Preis wiederhergestellt) und baseline (übliche Menge) liefern.</p>
+<h3>CCM-R01</h3>
+<p>Prüft den Anteil manueller Rabatte oder Retouren für einen actor. Vollständige Auswahl mit kind und manual auch für automatische Vorgänge sowie baseline zum Vergleich liefern. Ein einzelner Rabatt zeigt keine Häufigkeit.</p>
+<h3>CCM-S01</h3>
+<p>Identische bestätigte initiator und approver zeigen Selbstfreigabe. Für aufgeteilte Rechnungen 24 vollständige Stunden je actor und counterparty mit amount, limit und currency liefern. Genehmigte Raten mit approvedTranche kennzeichnen.</p>
+<h3>CCM-A01</h3>
+<p>Vergleicht die letzte Menge mit dem Median früherer Bewegungen. Mindestens sechs vergleichbare Einträge mit warehouse, sku, kind, unit und quantity liefern. Zur Ausgabeprüfung zusätzlich vollständige ticketCheck-Daten zu Ticketpflicht und Suchergebnis liefern.</p>
+<h3>CCM-A02</h3>
+<p>Sucht Abschreibungen knapp unter dem Limit, deren Summe ein festgelegtes Vielfaches überschreitet. Sieben volle Tage je bestätigtem actor und warehouse mit amount, einheitlichem limit und currency liefern.</p></section><section id="part-6"><h2>6. Prüfung und Bericht</h2><p>In SIGNAL ein Ereignis wählen. Im Beleginspektor Quelle, Zeit und Artikel prüfen. Neuen Fall in der Warteschlange übernehmen. Erst den Vorgang lesen, dann Messwert und Schwelle unter dem Meldegrund vergleichen. Bei Preisbelegen alten und neuen Wert sowie Prozent prüfen. 100 auf 10 bedeutet 90 % Rückgang, keinen belegten Verlust von 90.</p>
+<p>Grund festhalten, etwa Aktionsnummer und Zeitraum. Unbedenklich, verdächtig oder unzureichende Belege wählen. Bei verspäteten Daten vor Wiederöffnung Revisionen vergleichen. Mit passenden Rechten unter Business oder Enterprise PDF zum Drucken oder JSON zur Verarbeitung laden. Vor Telegram-Versand Zielchat prüfen. Prüfprotokoll über Rollen schützen. Die reguläre Ereignisbereinigung löscht es nicht.</p></section><section id="part-7"><h2>7. HTTP 202, aber kein Prüffall</h2><p>202 bestätigt den Empfang. Organisation, System, UTC-Zeit, ID, Aktion, Ergebnis und Zuordnungsversion im Protokoll prüfen. Ein Containerstart ist kein Verkauf. Webhooks ohne Pfad oder HTTP-Status liefern keine Anfragestatistik.</p>
+<p>In Diagnose letztes Worker-Signal, Ereignis- und Fensterwarteschlangen sowie Fehler prüfen. Fensterende abwarten. Schwelle, Rechte, Lizenz und Aktivierungszeit der Warteschlange prüfen. Im isolierten Test bei Schwelle 10 zwölf erfolgreiche Änderungen eines Akteurs mit eigenen IDs in fünf Minuten senden. Nach hoher Änderungsrate suchen. Bei nur einem Ereignis wiederverwendete IDs prüfen.</p></section></article></main>
+<footer class="wrap"><div>© 2026 ApexQuorum · Oleksandr Novozhylov · Mykolaiv, Ukraine · <a href="mailto:support@apexquorum.com">support@apexquorum.com</a></div>
+<div class="legal-links"><a href="/de/docs">Dokumentation</a><a href="/de/terms">Nutzungsbedingungen</a><a href="/de/privacy">Datenschutzerklärung</a><a href="/de/refund">Erstattungsbedingungen</a></div></footer></body></html>

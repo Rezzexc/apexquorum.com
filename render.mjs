@@ -5,7 +5,7 @@ import {labels,screens} from './screenshots.js';
 const site='https://apexquorum.com', account='https://account.apexquorum.com';
 const nativeNames={"uk":"Українська","en":"English","de":"Deutsch","fr":"Français","nl":"Nederlands","pl":"Polski"};
 const languages=Object.keys(labels);
-const pages=['home','pricing','quickstart','faq','terms','privacy','refund'];
+const pages=['home','pricing','quickstart','faq','terms','privacy','refund','docs'];
 const path=(lang,page)=>`/${lang}/${page==='home'?'':page}`;
 const file=page=>page==='home'?'index.html':page+'.html';
 const read=f=>readFileSync(f,'utf8').replaceAll('\r','').trim();
@@ -75,10 +75,26 @@ for(const lang of languages){
    ${paragraphs(sections[2].slice(2))}${sections.slice(3).map(section).join('')}`;
  }
  function section([h,...body]){return `<section><h2>${title(h)}</h2>${paragraphs(body)}</section>`;}
+ const guidePrompt={
+   uk:'Залишилися питання про підключення, правила CCM або роботу MAGI?',
+   en:'Questions about connecting a source, CCM checks or MAGI?',
+   de:'Fragen zum Anschluss einer Quelle, zu CCM oder MAGI?',
+   fr:'Des questions sur la connexion des sources, les contrôles CCM ou MAGI ?',
+   nl:'Vragen over het koppelen van bronnen, CCM of MAGI?',
+   pl:'Masz pytania o podłączenie źródeł, kontrole CCM lub MAGI?'
+ }[lang];
  function article(page){
    const [[h,...intro],...sections]=parts(docs[page]);
-   return `<article class="reading"><h1>${title(h)}</h1>${paragraphs(intro)}
-    ${sections.map(([heading,...body])=>page==='faq'?`<details><summary>${title(heading)}</summary>${paragraphs(body)}</details>`:section([heading,...body])).join('')}</article>`;
+   const guide=page==='docs';
+   const toc=guide?`<ol class="guide-index">${sections.map(([heading],i)=>`<li><a href="#part-${i+1}">${esc(title(heading))}</a></li>`).join('')}</ol>`:'';
+   const more=page==='faq'?`<section class="guide-more"><h2>${guidePrompt}</h2><a href="${url('docs')}">${title(docs.docs)} →</a></section>`:'';
+   const body=sections.map(([heading,...text],i)=>{
+     if(page==='faq')return `<details><summary>${title(heading)}</summary>${paragraphs(text)}</details>`;
+     if(guide)return `<section id="part-${i+1}"><h2>${esc(title(heading))}</h2>${paragraphs(text)}</section>`;
+     return section([heading,...text]);
+   }).join('');
+   return `<article class="reading${guide?' guide':''}"><h1>${title(h)}</h1>${paragraphs(intro)}${toc}
+    ${body}${more}</article>`;
  }
 
  const homeMeta = {
@@ -149,7 +165,7 @@ ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${site+path(l,pa
 <a class="primary signup" href="${auth('signup')}">${signup}</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main class="wrap">${content}</main>
 <footer class="wrap"><div>© 2026 ApexQuorum · ${seller} · ${lang==='uk'?'Миколаїв, Україна (Mykolaiv, Ukraine)':'Mykolaiv, Ukraine'} · ${mail}</div>
-<div class="legal-links">${pages.slice(4).map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
+<div class="legal-links">${['docs',...pages.slice(4,7)].map(p=>`<a href="${url(p)}">${title(docs[p])}</a>`).join('')}</div></footer></body></html>\n`;
   if(/\{\{|undefined|refund\.md/.test(html))throw Error(lang+'/'+page);
   writeFileSync(lang+'/'+file(page),html);
   if(lang==='en')writeFileSync(file(page),html);
